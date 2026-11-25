@@ -25,9 +25,3 @@ Dự án nhóm môn **SE347 – Công nghệ web và ứng dụng**. Đây là w
 8. [[Thiết kế database sơ bộ|Thiet-ke-database-so-bo]]
 9. [[Quy ước API|Quy-uoc-API]]
 10. [[Câu hỏi còn mở|Cau-hoi-con-mo]]
-
-## Cách đọc các trang
-
-- Nội dung **nhóm đã chốt** được ghi thẳng, không có chú thích.
-- Nội dung ghi **(đề xuất)** hoặc **(mặc định)** là gợi ý để nhóm duyệt, có thể đổi.
-- Những gì **chưa biết** được ghi vào trang [[Câu hỏi còn mở|Cau-hoi-con-mo]], không tự điền.
