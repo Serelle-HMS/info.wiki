@@ -22,6 +22,4 @@ Dự án nhóm môn **SE347 – Công nghệ web và ứng dụng**. Đây là w
 5. [[Quy ước Git|Quy-uoc-Git]]
 6. [[Kiến trúc và cấu trúc repo|Kien-truc-va-cau-truc-repo]]
 7. [[Hướng dẫn chạy dự án|Huong-dan-chay-du-an]]
-8. [[Thiết kế database sơ bộ|Thiet-ke-database-so-bo]]
-9. [[Quy ước API|Quy-uoc-API]]
-10. [[Câu hỏi còn mở|Cau-hoi-con-mo]]
+8. [[Quy ước API|Quy-uoc-API]]

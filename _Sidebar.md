@@ -8,6 +8,4 @@
 - [[Quy ước Git|Quy-uoc-Git]]
 - [[Kiến trúc và cấu trúc repo|Kien-truc-va-cau-truc-repo]]
 - [[Hướng dẫn chạy dự án|Huong-dan-chay-du-an]]
-- [[Thiết kế database sơ bộ|Thiet-ke-database-so-bo]]
 - [[Quy ước API|Quy-uoc-API]]
-- [[Câu hỏi còn mở|Cau-hoi-con-mo]]

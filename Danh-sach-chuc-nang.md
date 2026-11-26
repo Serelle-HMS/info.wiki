@@ -1,10 +1,8 @@
 # Danh sách chức năng
 
-Mã **P** là chức năng của bệnh nhân (bóc tách từ UMC Care). Mã **D** là chức năng của bác sĩ (nhóm đề xuất, không có trong UMC Care). Chức năng **P3, P14 và P16 không làm**.
+Mã **P** là chức năng của bệnh nhân, bóc tách từ UMC Care. Mã **D** là chức năng của bác sĩ, do nhóm đề xuất vì không có trong UMC Care.
 
-**Tổng cộng 21 chức năng:** 15 của bệnh nhân (P1, P2, P4 đến P13, P15, P17, P18) và 6 của bác sĩ (D1 đến D6).
-
-Nội dung nhóm đã chốt được ghi thẳng. Nội dung ghi **(đề xuất)** hoặc **(mặc định)** là cách làm tạm thời, nhóm có thể đổi. Các điểm chưa rõ nằm ở [[Câu hỏi còn mở|Cau-hoi-con-mo]].
+Hệ thống gồm **21 chức năng**: 15 của bệnh nhân (P1, P2, P4 đến P13, P15, P17, P18) và 6 của bác sĩ (D1 đến D6). Các mã P3, P14 và P16 không có trong danh sách vì nhóm không thực hiện, xem mục Phạm vi ở [[Mục tiêu và phạm vi|Muc-tieu-va-pham-vi]].
 
 ## Bệnh nhân
 
@@ -13,7 +11,7 @@ Nội dung nhóm đã chốt được ghi thẳng. Nội dung ghi **(đề xuấ
 | Mã | Chức năng | Mô tả |
 |---|---|---|
 | P1 | Đăng ký và đăng nhập | Dùng email và mật khẩu. Không xác minh email khi đăng ký. Có chức năng quên mật khẩu nhưng **chỉ để demo**: nhập email rồi đi thẳng tới trang đặt mật khẩu mới, không gửi email thật. |
-| P2 | Tạo hồ sơ bệnh nhân | Mọi bệnh nhân tự khai hồ sơ, không có nhánh "người đã từng khám". Hồ sơ được lưu, lần sau đăng nhập không phải nhập lại. Bệnh nhân xem và sửa lại hồ sơ trong trang cá nhân. Các trường: họ tên, ngày sinh, giới tính, số điện thoại, email (lấy từ tài khoản), địa chỉ (tỉnh hoặc thành, quận hoặc huyện, phường hoặc xã, số nhà và đường), tiền sử dị ứng (tùy chọn, nhập tự do). Mã số người bệnh do hệ thống tự sinh. Nhóm đã chốt bỏ giấy tờ tùy thân và số thẻ BHYT khỏi hồ sơ. |
+| P2 | Tạo hồ sơ bệnh nhân | Mọi bệnh nhân tự khai hồ sơ, không có nhánh "người đã từng khám". Hồ sơ được lưu, lần sau đăng nhập không phải nhập lại. Bệnh nhân xem và sửa lại hồ sơ trong trang cá nhân. Các trường: họ tên, ngày sinh, giới tính, số điện thoại, email (lấy từ tài khoản), địa chỉ (tỉnh hoặc thành, quận hoặc huyện, phường hoặc xã, số nhà và đường), tiền sử dị ứng (tùy chọn, nhập tự do). Mã số người bệnh do hệ thống tự sinh. Hồ sơ không có giấy tờ tùy thân và số thẻ BHYT. |
 
 ### Đặt khám
 
@@ -22,7 +20,18 @@ Nội dung nhóm đã chốt được ghi thẳng. Nội dung ghi **(đề xuấ
 | P4 | Đặt khám theo ngày | Chọn ngày khám. Không ràng buộc giờ chốt đặt. Đặt trước tối đa 30 ngày. |
 | P5 | Đặt khám theo chuyên khoa hoặc bác sĩ | Chọn chuyên khoa hoặc bác sĩ, rồi chọn khung giờ. Mỗi ngày bác sĩ có 4 khung giờ, mỗi khung khoảng 2 tiếng: 7:00 đến 9:00, 9:00 đến 11:00, 13:00 đến 15:00, 15:00 đến 17:00. Bác sĩ làm từ thứ 2 đến thứ 6. Mỗi khung giờ nhận tối đa 15 bệnh nhân cho mỗi bác sĩ. Đủ 15 người thì khung giờ hết chỗ, không chọn được. Hủy phiếu thì trả lại chỗ. Phiếu chờ thanh toán giữ chỗ đến khi thanh toán hoặc hủy, không tự hết hạn. |
 | P6 | Xác nhận bảo hiểm y tế | Khi đặt khám, bệnh nhân chọn có thẻ BHYT hoặc không có thẻ. Không bắt buộc có thẻ. Chỉ có hai trường hợp này, không có thẻ hết hạn hay thẻ không tồn tại. Bệnh nhân không nhập số thẻ, hệ thống không lưu số thẻ. BHYT không làm thay đổi giá khám. |
-| P7 | Giá khám theo chuyên khoa | Mỗi chuyên khoa có một mức giá (đồng) theo bảng giá của UMC Care, xem mục "Dữ liệu mẫu" ở [[Thiết kế database sơ bộ|Thiet-ke-database-so-bo]]. Giá hiện ở bước chọn và ở màn hình xác nhận đặt khám. BHYT không làm thay đổi giá. Giá theo chuyên khoa là cố định: không có chức năng đổi giá và nhóm không đổi giá sau khi chốt dữ liệu mẫu. |
+| P7 | Giá khám theo chuyên khoa | Mỗi chuyên khoa có một mức giá (đồng), xem bảng giá mẫu bên dưới. Giá hiện ở bước chọn và ở màn hình xác nhận đặt khám. BHYT không làm thay đổi giá. Giá theo chuyên khoa là cố định: không có chức năng đổi giá và không đổi giá sau khi chốt dữ liệu mẫu. |
+
+**Dữ liệu mẫu chuyên khoa.** Chuyên khoa và giá khám tham khảo nguồn công khai của UMC Care. Mỗi chuyên khoa có 2 bác sĩ, tài khoản tạo sẵn.
+
+| Chuyên khoa mẫu | Giá khám |
+|---|---|
+| Tiêu hóa | 150.000 đồng |
+| Nội tiết | 150.000 đồng |
+| Da liễu | 150.000 đồng |
+| Tai mũi họng | 150.000 đồng |
+| Mắt | 150.000 đồng |
+| Thần kinh nhi | 300.000 đồng |
 
 ### Thanh toán và phiếu khám
 
@@ -37,19 +46,11 @@ Nội dung nhóm đã chốt được ghi thẳng. Nội dung ghi **(đề xuấ
 
 | Mã | Chức năng | Mô tả |
 |---|---|---|
-| P12 | Thông báo qua email | Gửi tới email bệnh nhân đã đăng ký. Gồm xác nhận đặt khám, xác nhận hủy, nhắc trước ngày khám 1 ngày và nhắc tái khám khi bác sĩ chỉ định tái khám (D6). Có nút gửi thử email nhắc ngay đặt trên phiếu khám của bệnh nhân, dùng khi demo để khỏi chờ đến ngày thật. Nhóm chưa có tài khoản email để gửi thật, tính sau. |
+| P12 | Thông báo qua email | Gửi tới email bệnh nhân đã đăng ký. Gồm xác nhận đặt khám, xác nhận hủy, nhắc trước ngày khám 1 ngày và nhắc tái khám khi bác sĩ chỉ định tái khám (D6). Có nút gửi thử email nhắc ngay đặt trên phiếu khám của bệnh nhân, dùng khi demo để khỏi chờ đến ngày thật. Tài khoản email dùng để gửi email thật sẽ xác định sau. |
 | P13 | Hồ sơ sức khỏe | Xem kết quả khám và điều trị, kết quả cận lâm sàng, đơn thuốc. Ảnh kết quả là ảnh JPG, thay cho ảnh PACS. Không có giấy ra viện. |
 | P15 | Nhắc lịch uống thuốc | Bệnh nhân chọn thuốc trong đơn thuốc bác sĩ đã kê và đặt giờ nhắc. Hệ thống gửi email theo lịch, trong email ghi luôn danh sách thuốc cần uống. |
 | P17 | Hóa đơn GTGT | Tra cứu và tải hóa đơn. Hệ thống tự tạo file hóa đơn ghi đúng tên bệnh nhân và số tiền của phiếu. File hóa đơn là PDF. |
-| P18 | Bài viết sức khỏe | Danh sách bài viết theo chủ đề và trang xem chi tiết một bài. Bài viết do nhóm viết sẵn và nạp vào dữ liệu mẫu, không có vai trò đăng bài. Thay cho phần hỏi đáp ban đầu của P18. Số lượng từ 10 bài trở lên, chủ đề tính sau. |
-
-### Không làm
-
-| Mã | Chức năng | Lý do |
-|---|---|---|
-| P3 | Quản lý hồ sơ người thân, tra cứu hồ sơ người thân bằng OTP | Nhóm quyết định bỏ. Mỗi tài khoản bệnh nhân chỉ có một hồ sơ. |
-| P14 | Hồ sơ tiêm chủng | Nhóm quyết định bỏ. |
-| P16 | Theo dõi sức khỏe tại nhà | Nhóm quyết định bỏ. |
+| P18 | Bài viết sức khỏe | Danh sách bài viết theo chủ đề và trang xem chi tiết một bài. Bài viết do nhóm viết sẵn và nạp vào dữ liệu mẫu, không có vai trò đăng bài. Thay cho phần hỏi đáp ban đầu của P18. Số lượng từ 10 bài trở lên, chủ đề xác định sau. |
 
 ## Bác sĩ
 
@@ -68,4 +69,4 @@ Nội dung nhóm đã chốt được ghi thẳng. Nội dung ghi **(đề xuấ
 - [Quy định sử dụng UMC Care](https://www.bvdaihoc.com.vn/Content/assets/pdf/Quydinhsudung.pdf)
 - [Nhân Dân: tính năng xác nhận BHYT trên UMC Care](https://nhandan.vn/ocop/benh-vien-dai-hoc-y-duoc-thanh-pho-ho-chi-minh-cap-nhat-tinh-nang-xac-nhan-bao-hiem-y-te-tren-ung-dung-dien-tu-post949771.html)
 
-Danh sách này chỉ dựa trên mô tả công khai. Chi tiết giao diện thật của UMC Care chưa được xem.
+Danh sách chức năng chỉ dựa trên mô tả công khai. Chi tiết giao diện thật của UMC Care chưa được xem.

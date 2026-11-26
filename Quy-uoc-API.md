@@ -1,7 +1,5 @@
 # Quy ước API
 
-Toàn bộ nội dung trang này là **đề xuất**, nhóm duyệt trước khi bắt đầu code.
-
 ## Nguyên tắc chung
 
 - API theo kiểu REST, dữ liệu trao đổi dạng JSON.
@@ -42,18 +40,3 @@ Mọi lỗi trả về cùng một dạng, gồm một mã lỗi ngắn và mộ
 - Các API ngoài đăng ký và đăng nhập đều yêu cầu đã đăng nhập.
 - Bệnh nhân chỉ xem và sửa dữ liệu của chính mình.
 - Bác sĩ chỉ xem dữ liệu liên quan đến lịch hẹn của mình.
-
-## Nhóm tài nguyên theo chức năng
-
-| Nhóm | Chức năng liên quan |
-|---|---|
-| Tài khoản và đăng nhập | P1, D1 |
-| Hồ sơ bệnh nhân | P2, P6 |
-| Chuyên khoa, bác sĩ, khung giờ | P4, P5, P7, D2 |
-| Lịch hẹn | P4, P5, P9, P10, P11, D3, D4 |
-| Thanh toán và hóa đơn | P8, P10, P17 |
-| Kết quả khám, đơn thuốc, tái khám | P13, D5, D6 |
-| Lịch nhắc uống thuốc | P15 |
-| Bài viết sức khỏe | P18 |
-
-Danh sách đường dẫn chi tiết sẽ viết khi thiết kế API chính thức.

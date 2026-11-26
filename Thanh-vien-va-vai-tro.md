@@ -1,11 +1,13 @@
 # Thành viên và vai trò
 
-Nhóm có 5 thành viên. Danh sách lấy từ tài khoản đã có trên Jira. Mảng phụ trách ghi theo thế mạnh mỗi người đã cho biết.
+Nhóm có 5 thành viên. Danh sách lấy từ tài khoản đã có trên Jira. Mảng phụ trách được xác định theo thế mạnh mỗi người đã cung cấp.
+
+## Bảng thành viên và điểm mạnh
 
 | Thành viên | Vai trò trong nhóm | Mảng phụ trách |
 |---|---|---|
-| Võ Hữu Bảo Long | Nhóm trưởng | Khởi tạo nền tảng (trong ngày 25/11/2026) và tạo kiểm thử tự động (hai việc này không có ticket trên Jira). Làm một phần chức năng, cả giao diện lẫn máy chủ |
-| Trần Đức Mạnh | Thành viên | Giao diện. Rất giỏi thiết kế UX/UI, có tính thẩm mỹ rất tốt |
+| Võ Hữu Bảo Long | Nhóm trưởng | Khởi tạo nền tảng (trong ngày 25/11/2026) và tạo kiểm thử tự động. Hai việc này không có ticket trên Jira. Làm một phần chức năng, cả giao diện lẫn máy chủ |
+| Trần Đức Mạnh | Thành viên | Giao diện. Thế mạnh là thiết kế UX/UI, có tính thẩm mỹ rất tốt |
 | Nguyễn Quốc Thịnh | Thành viên | Máy chủ (Node.js, PostgreSQL) |
 | Pham Nguyen | Thành viên | Giao diện (React) |
 | Thanh Minh Dang Le | Thành viên | Máy chủ (Node.js, PostgreSQL) |
@@ -23,5 +25,3 @@ Mỗi chức năng có hai việc nhỏ là giao diện và máy chủ. Việc n
 | Võ Hữu Bảo Long | Cả hai (4 giao diện, 4 máy chủ) | 4 việc nhỏ | 4 việc nhỏ | 8 |
 
 Tổng cộng 42 việc nhỏ (22 ở Sprint 1, 20 ở Sprint 2).
-
-Quy trình làm việc xem ở [[Quy trình Scrum|Quy-trinh-Scrum]].

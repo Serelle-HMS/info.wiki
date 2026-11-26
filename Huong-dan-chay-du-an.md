@@ -1,13 +1,31 @@
 # Hướng dẫn chạy dự án
 
-**Chưa có nội dung.** Dự án hiện chưa có mã nguồn. Mã nguồn sẽ nằm ở repo `web` trong tổ chức Serelle-HMS. Trang này sẽ được viết khi nhóm bắt đầu code.
+Trang này sẽ được bổ sung khi nền tảng dự án hoàn tất. Mã nguồn nằm ở repo `web` trong tổ chức Serelle-HMS.
 
-Khi có mã nguồn, trang này sẽ gồm:
+## Yêu cầu môi trường
 
-1. Yêu cầu môi trường (phiên bản Node.js, PostgreSQL).
-2. Cách lấy mã nguồn và cài đặt.
-3. Cấu hình biến môi trường.
-4. Cách khởi tạo database và nạp dữ liệu giả định.
-5. Cách chạy API và giao diện.
-6. Tài khoản mẫu để đăng nhập thử (bệnh nhân và bác sĩ).
-7. Các lỗi thường gặp.
+Sẽ bổ sung. Gồm phiên bản Node.js và PostgreSQL cần cài.
+
+## Cách lấy mã nguồn và cài đặt
+
+Sẽ bổ sung.
+
+## Cấu hình biến môi trường
+
+Sẽ bổ sung.
+
+## Khởi tạo database và nạp dữ liệu giả định
+
+Sẽ bổ sung.
+
+## Chạy API và giao diện
+
+Sẽ bổ sung.
+
+## Tài khoản mẫu
+
+Sẽ bổ sung. Gồm tài khoản bệnh nhân và bác sĩ để đăng nhập thử.
+
+## Các lỗi thường gặp
+
+Sẽ bổ sung.
