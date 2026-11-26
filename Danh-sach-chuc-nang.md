@@ -18,7 +18,7 @@ Hệ thống gồm **21 chức năng**: 15 của bệnh nhân (P1, P2, P4 đến
 | Mã | Chức năng | Mô tả |
 |---|---|---|
 | P4 | Đặt khám theo ngày | Chọn ngày khám. Không ràng buộc giờ chốt đặt. Đặt trước tối đa 30 ngày. |
-| P5 | Đặt khám theo chuyên khoa hoặc bác sĩ | Chọn chuyên khoa hoặc bác sĩ, rồi chọn khung giờ. Mỗi ngày bác sĩ có 4 khung giờ, mỗi khung khoảng 2 tiếng: 7:00 đến 9:00, 9:00 đến 11:00, 13:00 đến 15:00, 15:00 đến 17:00. Bác sĩ làm từ thứ 2 đến thứ 6. Mỗi khung giờ nhận tối đa 15 bệnh nhân cho mỗi bác sĩ. Đủ 15 người thì khung giờ hết chỗ, không chọn được. Hủy phiếu thì trả lại chỗ. Phiếu chờ thanh toán giữ chỗ đến khi thanh toán hoặc hủy, không tự hết hạn. |
+| P5 | Đặt khám theo chuyên khoa hoặc bác sĩ | Chọn chuyên khoa hoặc bác sĩ, rồi chọn khung giờ. Mỗi ngày bác sĩ có 4 khung giờ, mỗi khung khoảng 2 tiếng: 7:00 đến 9:00, 9:00 đến 11:00, 13:00 đến 15:00, 15:00 đến 17:00. Bác sĩ làm từ thứ 2 đến thứ 6. Mỗi khung giờ nhận tối đa 15 bệnh nhân cho mỗi bác sĩ. Đủ 15 người thì khung giờ hết chỗ, không chọn được. Hủy phiếu thì trả lại chỗ. Phiếu chờ thanh toán giữ chỗ đến khi thanh toán hoặc hủy, không tự hết hạn. Phiếu chờ thanh toán được tạo khi bệnh nhân bấm xác nhận ở màn hình xác nhận đặt khám. |
 | P6 | Xác nhận bảo hiểm y tế | Khi đặt khám, bệnh nhân chọn có thẻ BHYT hoặc không có thẻ. Không bắt buộc có thẻ. Chỉ có hai trường hợp này, không có thẻ hết hạn hay thẻ không tồn tại. Bệnh nhân không nhập số thẻ, hệ thống không lưu số thẻ. BHYT không làm thay đổi giá khám. |
 | P7 | Giá khám theo chuyên khoa | Mỗi chuyên khoa có một mức giá (đồng), xem bảng giá mẫu bên dưới. Giá hiện ở bước chọn và ở màn hình xác nhận đặt khám. BHYT không làm thay đổi giá. Giá theo chuyên khoa là cố định: không có chức năng đổi giá và không đổi giá sau khi chốt dữ liệu mẫu. |
 
@@ -61,7 +61,7 @@ Hệ thống gồm **21 chức năng**: 15 của bệnh nhân (P1, P2, P4 đến
 | D3 | Danh sách lịch hẹn | Xem lịch hẹn theo ngày và thông tin bệnh nhân, gồm tiền sử dị ứng. |
 | D4 | Cập nhật trạng thái lượt khám | Đã đến, đang khám, hoàn tất, vắng. |
 | D5 | Nhập kết quả khám | Nhập kết quả khám, đơn thuốc và ảnh JPG đính kèm. Bệnh nhân xem lại ở P13. |
-| D6 | Lịch sử khám và tái khám | Xem lịch sử khám của bệnh nhân, gồm tiền sử dị ứng. Chỉ định tái khám để hệ thống gửi nhắc ở P12. |
+| D6 | Lịch sử khám và tái khám | Xem lịch sử khám của bệnh nhân, gồm cả các lượt khám với bác sĩ khác và tiền sử dị ứng. Chỉ định tái khám để hệ thống gửi nhắc ở P12. |
 
 ## Nguồn tham khảo UMC Care
 

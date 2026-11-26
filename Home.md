@@ -10,7 +10,7 @@ Dự án nhóm môn **SE347 – Công nghệ web và ứng dụng**. Đây là w
 | Công nghệ | TypeScript, React, Node.js, PostgreSQL |
 | Quy trình | Scrum, 2 sprint, mỗi sprint 7 ngày |
 | Thời gian code | Sprint 1 từ 27/11/2026, Sprint 2 đến 10/12/2026, đệm đến hạn 13/12/2026 |
-| Công cụ | Jira (project SCRUM), GitHub (mã nguồn ở repo `web`) |
+| Công cụ | Jira (project SE), GitHub (mã nguồn ở repo `web`) |
 | Trạng thái | Giai đoạn khởi động (25/11/2026). Chưa viết mã nguồn. |
 
 ## Mục lục

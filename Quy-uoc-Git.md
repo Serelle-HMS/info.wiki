@@ -11,13 +11,13 @@ Mẫu tên nhánh: `<loại>/<mã Jira của việc nhỏ>-<mô tả ngắn bằ
 
 | Loại nhánh | Cách đặt tên | Ví dụ |
 |---|---|---|
-| Chức năng | `feature/<mã Jira>-<mô tả ngắn>` | `feature/SCRUM-34-booking-by-date-ui` |
-| Sửa lỗi | `fix/<mã Jira>-<mô tả ngắn>` | `fix/SCRUM-57-email-sending-error` |
+| Chức năng | `feature/<mã Jira>-<mô tả ngắn>` | `feature/SE-34-booking-by-date-ui` |
+| Sửa lỗi | `fix/<mã Jira>-<mô tả ngắn>` | `fix/SE-57-email-sending-error` |
 | Tài liệu | `docs/<mô tả ngắn>` | `docs/update-wiki` |
 
 Phần mô tả ngắn viết bằng tiếng Anh, chữ thường, các từ nối bằng dấu gạch ngang.
 
-Ví dụ P4 có hai việc nhỏ: `SCRUM-34` (giao diện) và `SCRUM-35` (máy chủ). Hai người nhận hai việc làm trên hai nhánh khác nhau.
+Ví dụ P4 có hai việc nhỏ: `SE-34` (giao diện) và `SE-35` (máy chủ). Hai người nhận hai việc làm trên hai nhánh khác nhau.
 
 ### Nguyên tắc tạo nhánh
 
@@ -31,7 +31,7 @@ Ví dụ P4 có hai việc nhỏ: `SCRUM-34` (giao diện) và `SCRUM-35` (máy 
 
 Mẫu: `<loại>(<phạm vi>): <mô tả ngắn bằng tiếng Anh> [<mã Jira>]`
 
-Ví dụ: `feat(booking): add booking by date [SCRUM-34]`
+Ví dụ: `feat(booking): add booking by date [SE-34]`
 
 | Loại | Dùng khi |
 |---|---|
@@ -54,7 +54,7 @@ Commit nhỏ, mỗi commit làm một việc.
 ## Pull request
 
 1. Mở pull request vào `main` khi việc nhỏ đã xong.
-2. Tiêu đề viết bằng tiếng Anh, theo mẫu của commit, ví dụ `feat(booking): add booking by date [SCRUM-34]`. Tiêu đề và mô tả ghi rõ mã Jira của việc nhỏ.
+2. Tiêu đề viết bằng tiếng Anh, theo mẫu của commit, ví dụ `feat(booking): add booking by date [SE-34]`. Tiêu đề và mô tả ghi rõ mã Jira của việc nhỏ.
 3. Cần ít nhất 1 thành viên khác duyệt. Không tự duyệt pull request của mình.
 4. Sau khi được duyệt, gộp bằng squash merge, rồi xóa nhánh.
 5. Chuyển ticket trên Jira sang trạng thái tương ứng.

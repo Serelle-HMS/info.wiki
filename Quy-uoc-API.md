@@ -40,3 +40,4 @@ Mọi lỗi trả về cùng một dạng, gồm một mã lỗi ngắn và mộ
 - Các API ngoài đăng ký và đăng nhập đều yêu cầu đã đăng nhập.
 - Bệnh nhân chỉ xem và sửa dữ liệu của chính mình.
 - Bác sĩ chỉ xem dữ liệu liên quan đến lịch hẹn của mình.
+- Ngoại lệ ở chức năng D6: bác sĩ xem được lịch sử khám của bệnh nhân có lịch hẹn với mình, kể cả các lượt khám với bác sĩ khác. Ngoại lệ chỉ áp dụng cho việc xem lịch sử. Nhập kết quả khám (D5) và cập nhật trạng thái lượt khám (D4) vẫn chỉ dành cho bác sĩ của lịch hẹn đó.

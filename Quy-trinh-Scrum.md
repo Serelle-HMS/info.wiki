@@ -1,6 +1,6 @@
 # Quy trình Scrum
 
-Nhóm làm việc theo Scrum. Công việc được quản lý trên Jira, project **SCRUM**.
+Nhóm làm việc theo Scrum. Công việc được quản lý trên Jira, project **SE**.
 
 ## Lịch sprint
 
