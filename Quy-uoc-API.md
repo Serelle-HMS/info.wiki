@@ -28,7 +28,7 @@
 | 401 | Chưa đăng nhập |
 | 403 | Đã đăng nhập nhưng không có quyền |
 | 404 | Không tìm thấy |
-| 409 | Xung đột, ví dụ khung giờ đã đủ 15 người |
+| 409 | Xung đột, ví dụ khung giờ đã đủ 15 người hoặc bệnh nhân đã có phiếu trùng ngày và khung giờ |
 | 500 | Lỗi máy chủ |
 
 ## Lỗi

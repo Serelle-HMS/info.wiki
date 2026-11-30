@@ -39,7 +39,7 @@ Công việc được chia theo chức năng, mỗi chức năng tách thành ha
 - **Epic** (5 việc lớn): Tài khoản và hồ sơ bệnh nhân (P1, P2); Đặt khám (P4 đến P7); Thanh toán và phiếu khám (P8 đến P11); Thông báo và hồ sơ sức khỏe (P12, P13, P15, P17, P18); Chức năng bác sĩ (D1 đến D6).
 - **Story** (21 chức năng): một chức năng trong [[Danh sách chức năng|Danh-sach-chuc-nang]]. Tiêu đề bắt đầu bằng mã chức năng, ví dụ `P4 – Đặt khám theo ngày`. Story nằm trong sprint của nó.
 - **Subtask** (42 việc nhỏ): mỗi Story có hai việc `Giao diện` (React) và `Máy chủ` (API Node.js và cơ sở dữ liệu PostgreSQL). Subtask có người nhận. Chức năng xong khi cả hai việc nhỏ xong và chạy được từ đầu đến cuối.
-- Mô tả của Story lấy từ trang danh sách chức năng. Mô tả của Subtask nói rõ phần việc.
+- Mô tả của Story có 7 mục: mục tiêu, kiến thức cần biết, file liên quan, công việc cần làm, đầu ra, tiêu chí chấp nhận (Acceptance Criteria) và tài liệu tham chiếu. Nội dung chức năng lấy từ [[Danh sách chức năng|Danh-sach-chuc-nang]]. Mô tả của Subtask nói rõ phần việc.
 
 ### Cách chia người
 
