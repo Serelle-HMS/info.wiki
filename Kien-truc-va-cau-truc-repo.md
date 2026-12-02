@@ -47,6 +47,32 @@ Bộ công cụ được chọn theo hướng **đơn giản, dễ học**, vì 
 
 ## Cấu trúc repo
 
-Repo `web` chia thành hai thư mục `client/` (React, Vite) và `server/` (Express, Prisma), kèm `package.json` ở gốc có lệnh `npm run dev` chạy cả hai (xem [[Danh sách API|Danh-sach-API]] mục 1). Chi tiết cây thư mục con sẽ cập nhật sau khi đẩy nền tảng lên nhánh `main`.
+Repo `web` chia thành hai thư mục `client/` (React, Vite) và `server/` (Express, Prisma), kèm `package.json` ở gốc có lệnh `npm run dev` chạy cả hai (xem [[Danh sách API|Danh-sach-API]] mục 1):
+
+```text
+web/
+├── client/
+│   └── src/
+│       ├── api/          # Fetch client (cookie) và gọi API
+│       ├── components/   # Component dùng chung theo Figma Foundations
+│       ├── contexts/     # Trạng thái đăng nhập (AuthContext)
+│       ├── lib/          # Ngày giờ Việt Nam, định dạng tiền
+│       ├── pages/        # Màn hình theo chức năng
+│       └── routes.tsx    # Bảng định tuyến P0..D5c và phân quyền
+├── server/
+│   ├── prisma/
+│   │   ├── schema.prisma # 13 bảng dữ liệu chính
+│   │   ├── migrations/   # Migration khởi tạo
+│   │   └── seed/         # Khung seed đọc từ thư mục data/*.json
+│   └── src/
+│       ├── config/       # Hằng số phòng khám và tài khoản nhận tiền
+│       ├── jobs/         # Khởi tạo node-cron
+│       ├── lib/          # Prisma, JWT/bcrypt, lỗi chuẩn, phân trang, time, mailer
+│       ├── middlewares/  # requireAuth, requireRole, validate (Zod), errorHandler
+│       └── modules/      # Thư mục theo mã chức năng (p1-auth .. d6a-patients)
+├── .env.example
+├── .nvmrc
+└── package.json
+```
 
 Mã nguồn nằm ở repo **`web`** trong tổ chức Serelle-HMS, tạo ngày 25/11/2026. Repo `info` chỉ dùng cho wiki và README của nhóm.

@@ -10,7 +10,7 @@ Quy tắc chung cho mọi API vẫn theo [[Quy ước API|Quy-uoc-API]]. Nghiệ
 |---|---|
 | Cấu trúc repo `web` | Hai thư mục `client/` (React, Vite) và `server/` (Express, Prisma) trong cùng repo. File `package.json` ở gốc có lệnh `npm run dev` chạy cả hai |
 | Node.js | Node 22 LTS, dùng npm |
-| Cơ sở dữ liệu khi làm | Mỗi người chạy PostgreSQL 16 trên máy mình bằng Docker Compose, chạy kèm Mailpit để xem email thử. Không dùng chung database |
+| Cơ sở dữ liệu khi làm | Mỗi người cài PostgreSQL 16+ trực tiếp trên máy mình (không dùng Docker), chạy kèm Mailpit bản chạy trực tiếp để xem email thử. Không dùng chung database |
 | Cổng | Giao diện chạy cổng 5173, API chạy cổng 3000. Vite chuyển tiếp `/api` sang cổng 3000 nên không cần cấu hình CORS |
 | Đăng nhập | JWT lưu trong cookie httpOnly tên `serelle_token`, hạn 7 ngày |
 | Bảng và dữ liệu mẫu | Long tạo **toàn bộ bảng chính** (mục 4) và khung dữ liệu mẫu ngay trong việc khởi tạo nền tảng. Các việc khác chỉ thêm cột khi thật cần |
