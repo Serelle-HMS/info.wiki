@@ -41,6 +41,7 @@ Công việc được chia theo chức năng, mỗi chức năng tách thành ha
 - **Subtask** (51 việc nhỏ): mỗi Story có hai việc `Giao diện` (React) và `Máy chủ` (API Node.js và cơ sở dữ liệu PostgreSQL). Riêng P0 chỉ có việc `Giao diện` vì nội dung là dữ liệu tĩnh; P12 có thêm hai việc cho trang Thông báo trong ứng dụng. Subtask có người nhận. Chức năng xong khi các việc nhỏ của nó xong và chạy được từ đầu đến cuối.
 - Mô tả của Story có 7 mục: mục tiêu, kiến thức cần biết, file liên quan, công việc cần làm, đầu ra, tiêu chí chấp nhận (Acceptance Criteria) và tài liệu tham chiếu. Nội dung chức năng lấy từ [[Danh sách chức năng|Danh-sach-chuc-nang]]. Mô tả của Subtask nói rõ phần việc.
 - **Việc `Giao diện` làm đúng theo khung Figma v2** ghi trong ticket và theo [[Thiết kế giao diện|Thiet-ke-giao-dien]]: không tự thiết kế lại bố cục, màu hay câu chữ. Thấy Figma thiếu một trạng thái thì dựng bằng component có sẵn và báo nhóm trưởng.
+- **API do nhóm trưởng chốt** ở [[Danh sách API|Danh-sach-API]]: đường dẫn, tham số, tên trường, giá trị cố định và mã lỗi. Việc `Giao diện` và việc `Máy chủ` cùng làm theo trang đó, không tự thống nhất riêng giữa hai người. Thấy thiếu hoặc vướng thì báo nhóm trưởng để bổ sung vào trang.
 
 ### Cách chia người
 

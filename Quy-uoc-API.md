@@ -1,5 +1,7 @@
 # Quy ước API
 
+Trang này ghi quy tắc chung. Đường dẫn, tham số và tên trường của từng API do nhóm trưởng chốt ở [[Danh sách API|Danh-sach-API]].
+
 ## Nguyên tắc chung
 
 - API theo kiểu REST, dữ liệu trao đổi dạng JSON.
