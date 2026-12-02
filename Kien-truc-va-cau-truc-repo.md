@@ -28,7 +28,7 @@ Trình duyệt (React)  <-->  API (Node.js, TypeScript)  <-->  PostgreSQL
 
 ## Bộ công cụ
 
-Bộ công cụ được chọn theo hướng **đơn giản, dễ học**, vì từ 27/11 đến hạn 13/12 cả nhóm chỉ có chưa đầy 3 tuần.
+Bộ công cụ được chọn theo hướng **đơn giản, dễ học**, vì từ 27/11 đến hạn 21/12/2026 cả nhóm chỉ có khoảng 3 tuần.
 
 | Hạng mục | Công cụ | Lý do |
 |---|---|---|
@@ -36,7 +36,8 @@ Bộ công cụ được chọn theo hướng **đơn giản, dễ học**, vì 
 | Truy vấn database | Prisma | Khai báo bảng trong một file, có migration và kiểu TypeScript, dễ viết file dữ liệu mẫu |
 | Xác thực | JWT lưu trong cookie httpOnly, mật khẩu băm bằng bcrypt | Đủ cho hai vai trò, không cần lưu phiên ở máy chủ |
 | Dựng giao diện | React với Vite | Khởi động nhanh, cấu hình ít |
-| Thư viện giao diện | Tailwind CSS | Dễ đặt màu chủ đạo xanh lá sáng thành màu dùng chung |
+| Thư viện giao diện | Tailwind CSS | Khai báo bộ màu Men ngọc, kiểu chữ và bo góc thành theme dùng chung, theo [[Thiết kế giao diện\|Thiet-ke-giao-dien]] |
+| Icon | lucide-react | Cùng bộ icon Lucide dùng trong Figma |
 | Gửi email | Nodemailer | Phổ biến, đơn giản. Nhóm chưa có tài khoản email để gửi thật. Trong lúc chờ có thể dùng hộp thư thử chạy trên máy, ví dụ Mailpit |
 | Tác vụ nền (nhắc lịch, nhắc thuốc) | node-cron | Đủ cho quy mô này, chạy chung với máy chủ |
 | Lưu ảnh JPG kết quả khám | Tải file lên thư mục trên máy chủ (multer), database lưu đường dẫn | Đơn giản, không cần dịch vụ ngoài |

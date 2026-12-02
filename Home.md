@@ -6,20 +6,22 @@ Dự án nhóm môn **SE347 – Công nghệ web và ứng dụng**. Đây là w
 |---|---|
 | Tên hệ thống | SERELLE |
 | Vai trò người dùng | Bệnh nhân, Bác sĩ |
-| Phạm vi | 21 chức năng: 15 của bệnh nhân, 6 của bác sĩ |
+| Phạm vi | 25 chức năng: 16 của bệnh nhân, 9 của bác sĩ |
 | Công nghệ | TypeScript, React, Node.js, PostgreSQL |
-| Quy trình | Scrum, 2 sprint, mỗi sprint 7 ngày |
-| Thời gian code | Sprint 1 từ 27/11/2026, Sprint 2 đến 10/12/2026, đệm đến hạn 13/12/2026 |
+| Quy trình | Scrum, 2 sprint |
+| Thời gian code | Sprint 1 đến 10/12/2026, Sprint 2 từ 11/12 đến 17/12/2026, đệm đến hạn 21/12/2026 |
+| Thiết kế | Figma, ba trang `v2` với bộ màu Men ngọc. Xem [[Thiết kế giao diện|Thiet-ke-giao-dien]] |
 | Công cụ | Jira (project SE), GitHub (mã nguồn ở repo `web`) |
-| Trạng thái | Giai đoạn khởi động (25/11/2026). Chưa viết mã nguồn. |
+| Trạng thái | Thiết kế giao diện xong ngày 02/12/2026. Repo `web` mới có commit khởi tạo, nền tảng chưa khởi tạo. |
 
 ## Mục lục
 
 1. [[Mục tiêu và phạm vi|Muc-tieu-va-pham-vi]]
 2. [[Danh sách chức năng|Danh-sach-chuc-nang]]
-3. [[Thành viên và vai trò|Thanh-vien-va-vai-tro]]
-4. [[Quy trình Scrum|Quy-trinh-Scrum]]
-5. [[Quy ước Git|Quy-uoc-Git]]
-6. [[Kiến trúc và cấu trúc repo|Kien-truc-va-cau-truc-repo]]
-7. [[Hướng dẫn chạy dự án|Huong-dan-chay-du-an]]
-8. [[Quy ước API|Quy-uoc-API]]
+3. [[Thiết kế giao diện|Thiet-ke-giao-dien]]
+4. [[Thành viên và vai trò|Thanh-vien-va-vai-tro]]
+5. [[Quy trình Scrum|Quy-trinh-Scrum]]
+6. [[Quy ước Git|Quy-uoc-Git]]
+7. [[Kiến trúc và cấu trúc repo|Kien-truc-va-cau-truc-repo]]
+8. [[Hướng dẫn chạy dự án|Huong-dan-chay-du-an]]
+9. [[Quy ước API|Quy-uoc-API]]

@@ -4,30 +4,30 @@ Nhóm làm việc theo Scrum. Công việc được quản lý trên Jira, proje
 
 ## Lịch sprint
 
-Hai sprint, mỗi sprint 7 ngày. Hạn hoàn thành dự án là **13/12/2026**. Ba ngày 11 đến 13/12 không có ticket, dùng làm thời gian đệm.
+Hạn hoàn thành dự án là **21/12/2026** (trước đây là 13/12/2026). Sprint 1 được kéo dài đến 10/12 vì nền tảng chưa khởi tạo xong khi sprint bắt đầu.
 
 | Giai đoạn | Bắt đầu | Kết thúc |
 |---|---|---|
-| Sprint 1 | 27/11/2026 | 03/12/2026 |
-| Sprint 2 | 04/12/2026 | 10/12/2026 |
-| Đệm (sửa lỗi, nạp dữ liệu mẫu, chạy thử toàn bộ) | 11/12/2026 | 13/12/2026 |
+| Sprint 1 | 27/11/2026 | 10/12/2026 |
+| Sprint 2 | 11/12/2026 | 17/12/2026 |
+| Đệm (sửa lỗi, nạp dữ liệu mẫu, chạy thử toàn bộ) | 18/12/2026 | 21/12/2026 |
 
 ### Nội dung từng sprint
 
 | Sprint | Mục tiêu | Chức năng |
 |---|---|---|
-| Sprint 1 | Luồng đặt khám cơ bản của bệnh nhân và phần xem lịch của bác sĩ | P1, P2, P4, P5, P6, P7, P8, P9, D1, D2, D3 (11 chức năng) |
-| Sprint 2 | Phần còn lại: lịch sử, hủy phiếu, email, hồ sơ sức khỏe, nhắc thuốc, hóa đơn, bài viết, bác sĩ khám bệnh | P10, P11, P12, P13, P15, P17, P18, D4, D5, D6 (10 chức năng) |
+| Sprint 1 | Trang công khai, luồng đặt khám cơ bản của bệnh nhân, phần xem lịch và danh sách bệnh nhân của bác sĩ | P0, P1, P2, P4, P5, P6, P7, P8, P9, D1, D2, D3, D6a (13 chức năng) |
+| Sprint 2 | Phần còn lại: lịch hẹn, hủy phiếu, thông báo, kết quả khám, nhắc thuốc, hóa đơn, bài viết, bác sĩ khám bệnh, đơn thuốc và kết quả cận lâm sàng | P10, P11, P12, P13, P15, P17, P18, D4, D5, D6, D5b, D5c (12 chức năng) |
 
-Việc **khởi tạo nền tảng** (dựng dự án, cơ sở dữ liệu, khung giao diện, dữ liệu mẫu) và việc **tạo kiểm thử tự động** do nhóm trưởng thực hiện, nên không có ticket trên Jira và không tính là một sprint. Nền tảng dự kiến xong trong ngày 25/11/2026, trước khi Sprint 1 bắt đầu. Kiểm thử tự động thực hiện sau.
+Việc **khởi tạo nền tảng** (dựng dự án, cơ sở dữ liệu, khung giao diện, dữ liệu mẫu) và việc **tạo kiểm thử tự động** do nhóm trưởng thực hiện, nên không có ticket trên Jira và không tính là một sprint. Các việc chức năng bắt đầu sau khi nền tảng được đẩy lên nhánh `main`. Kiểm thử tự động thực hiện sau.
 
 ## Các sự kiện
 
 | Sự kiện | Khi nào | Mục đích |
 |---|---|---|
-| Sprint Planning | Ngày đầu mỗi sprint (27/11 và 04/12) | Chọn công việc từ backlog cho sprint, chia task |
+| Sprint Planning | Ngày đầu mỗi sprint (27/11 và 11/12) | Chọn công việc từ backlog cho sprint, chia task |
 | Daily Scrum | Mỗi ngày, ngắn gọn | Mỗi người nói đã làm gì, sẽ làm gì, vướng gì |
-| Sprint Review | Ngày cuối mỗi sprint (03/12 và 10/12) | Xem lại phần đã làm xong |
+| Sprint Review | Ngày cuối mỗi sprint (10/12 và 17/12) | Xem lại phần đã làm xong |
 | Sprint Retrospective | Sau Sprint Review | Rút kinh nghiệm cho sprint sau |
 
 Giờ và hình thức họp do nhóm tự sắp xếp, không quy định ở đây.
@@ -36,19 +36,20 @@ Giờ và hình thức họp do nhóm tự sắp xếp, không quy định ở �
 
 Công việc được chia theo chức năng, mỗi chức năng tách thành hai việc nhỏ là giao diện và máy chủ.
 
-- **Epic** (5 việc lớn): Tài khoản và hồ sơ bệnh nhân (P1, P2); Đặt khám (P4 đến P7); Thanh toán và phiếu khám (P8 đến P11); Thông báo và hồ sơ sức khỏe (P12, P13, P15, P17, P18); Chức năng bác sĩ (D1 đến D6).
-- **Story** (21 chức năng): một chức năng trong [[Danh sách chức năng|Danh-sach-chuc-nang]]. Tiêu đề bắt đầu bằng mã chức năng, ví dụ `P4 – Đặt khám theo ngày`. Story nằm trong sprint của nó.
-- **Subtask** (42 việc nhỏ): mỗi Story có hai việc `Giao diện` (React) và `Máy chủ` (API Node.js và cơ sở dữ liệu PostgreSQL). Subtask có người nhận. Chức năng xong khi cả hai việc nhỏ xong và chạy được từ đầu đến cuối.
+- **Epic** (6 việc lớn): Trang công khai (P0); Tài khoản và hồ sơ bệnh nhân (P1, P2); Đặt khám (P4 đến P7); Thanh toán và phiếu khám (P8 đến P11); Thông báo và kết quả khám (P12, P13, P15, P17, P18); Chức năng bác sĩ (D1 đến D6, D5b, D5c, D6a).
+- **Story** (25 chức năng): một chức năng trong [[Danh sách chức năng|Danh-sach-chuc-nang]]. Tiêu đề bắt đầu bằng mã chức năng, ví dụ `P4 – Chọn ngày khám`. Story nằm trong sprint của nó.
+- **Subtask** (51 việc nhỏ): mỗi Story có hai việc `Giao diện` (React) và `Máy chủ` (API Node.js và cơ sở dữ liệu PostgreSQL). Riêng P0 chỉ có việc `Giao diện` vì nội dung là dữ liệu tĩnh; P12 có thêm hai việc cho trang Thông báo trong ứng dụng. Subtask có người nhận. Chức năng xong khi các việc nhỏ của nó xong và chạy được từ đầu đến cuối.
 - Mô tả của Story có 7 mục: mục tiêu, kiến thức cần biết, file liên quan, công việc cần làm, đầu ra, tiêu chí chấp nhận (Acceptance Criteria) và tài liệu tham chiếu. Nội dung chức năng lấy từ [[Danh sách chức năng|Danh-sach-chuc-nang]]. Mô tả của Subtask nói rõ phần việc.
+- **Việc `Giao diện` làm đúng theo khung Figma v2** ghi trong ticket và theo [[Thiết kế giao diện|Thiet-ke-giao-dien]]: không tự thiết kế lại bố cục, màu hay câu chữ. Thấy Figma thiếu một trạng thái thì dựng bằng component có sẵn và báo nhóm trưởng.
 
 ### Cách chia người
 
 Cả 5 thành viên cùng nhận việc chức năng, chia theo thế mạnh đã ghi ở [[Thành viên và vai trò|Thanh-vien-va-vai-tro]]:
 
 - Việc `Giao diện` giao cho Trần Đức Mạnh và Pham Nguyen. Việc `Máy chủ` giao cho Nguyễn Quốc Thịnh và Thanh Minh Dang Le.
-- Võ Hữu Bảo Long làm cả hai loại việc (4 giao diện, 4 máy chủ), vì giao diện và máy chủ với nhóm trưởng mạnh như nhau.
+- Võ Hữu Bảo Long làm cả hai loại việc (5 giao diện, 4 máy chủ), vì giao diện và máy chủ với nhóm trưởng mạnh như nhau. Nhóm trưởng nhận ít việc chức năng hơn vì còn làm nền tảng và kiểm thử tự động.
 - Với mỗi chức năng, người làm giao diện và người làm máy chủ là hai người khác nhau.
-- Số việc nhỏ gần bằng nhau: Mạnh 9, Thịnh 9, Pham Nguyen 8, Thanh Minh 8, Long 8.
+- Số việc nhỏ gần bằng nhau: Mạnh 11, Thịnh 11, Pham Nguyen 10, Thanh Minh 10, Long 9.
 
 Nền tảng và kiểm thử tự động là việc riêng của nhóm trưởng, không tính vào các con số trên.
 
@@ -60,3 +61,4 @@ Một ticket được coi là xong khi:
 2. Đã được ít nhất một thành viên khác xem xét (review). Điều này trùng với quy tắc pull request ở [[Quy ước Git|Quy-uoc-Git]].
 3. Đã gộp vào nhánh chính và ứng dụng vẫn chạy được.
 4. Đã được thử thủ công theo kịch bản sử dụng. Khi đã có kiểm thử tự động thì các kiểm thử đó cũng phải chạy qua.
+5. Với việc `Giao diện`: màn hình khớp khung Figma v2 (bố cục, chữ, màu, câu chữ) ở chiều rộng 1440 px và 1280 px.

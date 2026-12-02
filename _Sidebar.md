@@ -3,6 +3,7 @@
 - [[Trang chủ|Home]]
 - [[Mục tiêu và phạm vi|Muc-tieu-va-pham-vi]]
 - [[Danh sách chức năng|Danh-sach-chuc-nang]]
+- [[Thiết kế giao diện|Thiet-ke-giao-dien]]
 - [[Thành viên và vai trò|Thanh-vien-va-vai-tro]]
 - [[Quy trình Scrum|Quy-trinh-Scrum]]
 - [[Quy ước Git|Quy-uoc-Git]]
