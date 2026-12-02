@@ -8,7 +8,7 @@ Trang này ghi quy tắc chung. Đường dẫn, tham số và tên trường c�
 - Mọi đường dẫn bắt đầu bằng `/api`.
 - Tên tài nguyên dùng danh từ số nhiều, viết thường, nối bằng dấu gạch ngang. Ví dụ: `appointments`, `time-slots`, `medication-reminders`.
 - Tên trường trong JSON viết theo kiểu camelCase.
-- Ngày giờ theo chuẩn ISO 8601. Máy chủ lưu theo UTC, giao diện hiển thị theo giờ Việt Nam.
+- Ngày giờ theo chuẩn ISO 8601 (lưu UTC, hiển thị giờ Việt Nam). Riêng ngày khám, ngày sinh và ngày tái khám gửi dạng `YYYY-MM-DD`, hiểu theo giờ Việt Nam (xem [[Danh sách API|Danh-sach-API]]).
 - Tiền là số nguyên, đơn vị đồng (VND).
 
 ## Phương thức HTTP
@@ -39,7 +39,7 @@ Mọi lỗi trả về cùng một dạng, gồm một mã lỗi ngắn và mộ
 
 ## Xác thực và phân quyền
 
-- Các API ngoài đăng ký và đăng nhập đều yêu cầu đã đăng nhập.
+- Mọi API đều yêu cầu đã đăng nhập, trừ các API công khai ghi rõ trong [[Danh sách API|Danh-sach-API]] (đăng ký, đăng nhập, đặt lại mật khẩu, tỉnh/thành, chuyên khoa, bác sĩ, bài viết).
 - Bệnh nhân chỉ xem và sửa dữ liệu của chính mình.
 - Bác sĩ chỉ xem dữ liệu liên quan đến lịch hẹn của mình.
-- Ngoại lệ ở chức năng D6: bác sĩ xem được lịch sử khám của bệnh nhân có lịch hẹn với mình, kể cả các lượt khám với bác sĩ khác. Ngoại lệ chỉ áp dụng cho việc xem lịch sử. Nhập kết quả khám (D5) và cập nhật trạng thái lượt khám (D4) vẫn chỉ dành cho bác sĩ của lịch hẹn đó.
+- Ngoại lệ ở chức năng D6 và mục "Lần khám trước" ở D3, D5 (kèm ảnh kết quả của các lượt đó): bác sĩ xem được lịch sử khám của bệnh nhân của mình (theo [[Danh sách API|Danh-sach-API]] mục 5.34), kể cả các lượt khám với bác sĩ khác. Ngoại lệ chỉ áp dụng cho việc xem lịch sử. Nhập kết quả khám (D5) và cập nhật trạng thái lượt khám (D4) vẫn chỉ dành cho bác sĩ của lịch hẹn đó.

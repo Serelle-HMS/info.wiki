@@ -38,6 +38,7 @@ Bộ công cụ được chọn theo hướng **đơn giản, dễ học**, vì 
 | Dựng giao diện | React với Vite | Khởi động nhanh, cấu hình ít |
 | Thư viện giao diện | Tailwind CSS | Khai báo bộ màu Men ngọc, kiểu chữ và bo góc thành theme dùng chung, theo [[Thiết kế giao diện\|Thiet-ke-giao-dien]] |
 | Icon | lucide-react | Cùng bộ icon Lucide dùng trong Figma |
+| Hiển thị bài viết (P18) | react-markdown | Hiển thị nội dung bài viết lưu dạng Markdown |
 | Gửi email | Nodemailer | Phổ biến, đơn giản. Nhóm chưa có tài khoản email để gửi thật. Trong lúc chờ có thể dùng hộp thư thử chạy trên máy, ví dụ Mailpit |
 | Tác vụ nền (nhắc lịch, nhắc thuốc) | node-cron | Đủ cho quy mô này, chạy chung với máy chủ |
 | Lưu ảnh JPG kết quả khám | Tải file lên thư mục trên máy chủ (multer), database lưu đường dẫn | Đơn giản, không cần dịch vụ ngoài |
@@ -46,6 +47,6 @@ Bộ công cụ được chọn theo hướng **đơn giản, dễ học**, vì 
 
 ## Cấu trúc repo
 
-Cấu trúc thư mục được xác định khi khởi tạo nền tảng. Nội dung mục này sẽ được cập nhật theo kết quả đó.
+Repo `web` chia thành hai thư mục `client/` (React, Vite) và `server/` (Express, Prisma), kèm `package.json` ở gốc có lệnh `npm run dev` chạy cả hai (xem [[Danh sách API|Danh-sach-API]] mục 1). Chi tiết cây thư mục con sẽ cập nhật sau khi đẩy nền tảng lên nhánh `main`.
 
 Mã nguồn nằm ở repo **`web`** trong tổ chức Serelle-HMS, tạo ngày 25/11/2026. Repo `info` chỉ dùng cho wiki và README của nhóm.

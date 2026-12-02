@@ -70,7 +70,7 @@ Chi tiết ở [[Quy trình Scrum|Quy-trinh-Scrum]].
 
 **Ảnh minh họa.** Ảnh bác sĩ, sảnh chờ, phòng khám và tranh màu nước trong thiết kế được tạo bằng AI cho bản demo, không phải người và nơi có thật. Nếu đưa vào dùng thật, phải thay bằng ảnh thật và được người trong ảnh đồng ý.
 
-**Cách trình diễn.** Chạy trên máy của nhóm, nếu còn thời gian thì đưa lên mạng. Khi trình diễn chỉ dùng 1 bệnh nhân, có sẵn lịch sử khám. Trên phiếu khám và trang Thông báo có nút gửi thử email nhắc ngay, để không phải chờ đến ngày thật.
+**Cách trình diễn.** Chạy trên máy trưởng nhóm, không đưa lên mạng. Dữ liệu mẫu có sẵn 10 bệnh nhân có lịch sử khám (xem [[Danh sách API|Danh-sach-API]]). Trên phiếu khám và trang Thông báo có nút gửi thử email nhắc ngay, để không phải chờ đến ngày thật.
 
 ### 4.3 Phụ thuộc
 
