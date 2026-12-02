@@ -9,7 +9,7 @@ Hệ thống gồm **25 chức năng**:
 
 Các mã P3, P14 và P16 không có trong danh sách vì nhóm không thực hiện, xem mục Phạm vi ở [[Mục tiêu và phạm vi|Muc-tieu-va-pham-vi]].
 
-Cột **Màn Figma** ghi tên khung trên các trang `v2` của Figma. Link từng khung ở [[Thiết kế giao diện|Thiet-ke-giao-dien]]. Giao diện làm đúng theo khung Figma; phần nghiệp vụ làm đúng theo bảng dưới đây.
+Cột **Màn Figma** ghi tên khung tương ứng trên Figma. Link từng khung ở [[Thiết kế giao diện|Thiet-ke-giao-dien]]. Giao diện làm đúng theo khung Figma; phần nghiệp vụ làm đúng theo bảng dưới đây.
 
 **Trang công khai và trang cần đăng nhập.** Trang chủ (P0), Hướng dẫn đặt lịch (P0) và Bài viết sức khỏe (P18) xem được khi chưa đăng nhập. Mọi màn khác cần đăng nhập.
 

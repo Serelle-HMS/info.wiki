@@ -40,7 +40,7 @@ Công việc được chia theo chức năng, mỗi chức năng tách thành ha
 - **Story** (25 chức năng): một chức năng trong [[Danh sách chức năng|Danh-sach-chuc-nang]]. Tiêu đề bắt đầu bằng mã chức năng, ví dụ `P4 – Chọn ngày khám`. Story nằm trong sprint của nó.
 - **Subtask** (51 việc nhỏ): mỗi Story có hai việc `Giao diện` (React) và `Máy chủ` (API Node.js và cơ sở dữ liệu PostgreSQL). Riêng P0 chỉ có việc `Giao diện` vì nội dung là dữ liệu tĩnh; P12 có thêm hai việc cho trang Thông báo trong ứng dụng. Subtask có người nhận. Chức năng xong khi các việc nhỏ của nó xong và chạy được từ đầu đến cuối.
 - Mô tả của Story có 7 mục: mục tiêu, kiến thức cần biết, file liên quan, công việc cần làm, đầu ra, tiêu chí chấp nhận (Acceptance Criteria) và tài liệu tham chiếu. Nội dung chức năng lấy từ [[Danh sách chức năng|Danh-sach-chuc-nang]]. Mô tả của Subtask nói rõ phần việc.
-- **Việc `Giao diện` làm đúng theo khung Figma v2** ghi trong ticket và theo [[Thiết kế giao diện|Thiet-ke-giao-dien]]: không tự thiết kế lại bố cục, màu hay câu chữ. Thấy Figma thiếu một trạng thái thì dựng bằng component có sẵn và báo nhóm trưởng.
+- **Việc `Giao diện` làm đúng theo khung Figma** ghi trong ticket và theo [[Thiết kế giao diện|Thiet-ke-giao-dien]]: không tự thiết kế lại bố cục, màu hay câu chữ. Thấy Figma thiếu một trạng thái thì dựng bằng component có sẵn và báo nhóm trưởng.
 - **API do nhóm trưởng chốt** ở [[Danh sách API|Danh-sach-API]]: đường dẫn, tham số, tên trường, giá trị cố định và mã lỗi. Việc `Giao diện` và việc `Máy chủ` cùng làm theo trang đó, không tự thống nhất riêng giữa hai người. Thấy thiếu hoặc vướng thì báo nhóm trưởng để bổ sung vào trang.
 
 ### Cách chia người
@@ -62,4 +62,4 @@ Một ticket được coi là xong khi:
 2. Đã được ít nhất một thành viên khác xem xét (review). Điều này trùng với quy tắc pull request ở [[Quy ước Git|Quy-uoc-Git]].
 3. Đã gộp vào nhánh chính và ứng dụng vẫn chạy được.
 4. Đã được thử thủ công theo kịch bản sử dụng. Khi đã có kiểm thử tự động thì các kiểm thử đó cũng phải chạy qua.
-5. Với việc `Giao diện`: màn hình khớp khung Figma v2 (bố cục, chữ, màu, câu chữ) ở chiều rộng 1440 px và 1280 px.
+5. Với việc `Giao diện`: màn hình khớp khung Figma (bố cục, chữ, màu, câu chữ) ở chiều rộng 1440 px và 1280 px.

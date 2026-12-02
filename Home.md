@@ -10,7 +10,7 @@ Dự án nhóm môn **SE347 – Công nghệ web và ứng dụng**. Đây là w
 | Công nghệ | TypeScript, React, Node.js, PostgreSQL |
 | Quy trình | Scrum, 2 sprint |
 | Thời gian code | Sprint 1 đến 10/12/2026, Sprint 2 từ 11/12 đến 17/12/2026, đệm đến hạn 21/12/2026 |
-| Thiết kế | Figma, ba trang `v2` với bộ màu Men ngọc. Xem [[Thiết kế giao diện|Thiet-ke-giao-dien]] |
+| Thiết kế | Figma, bộ màu Men ngọc (3 trang: `Foundations & Components`, `Luồng bệnh nhân`, `Luồng bác sĩ`). Xem [[Thiết kế giao diện|Thiet-ke-giao-dien]] |
 | Công cụ | Jira (project SE), GitHub (mã nguồn ở repo `web`) |
 | Trạng thái | Thiết kế giao diện xong ngày 02/12/2026. Repo `web` mới có commit khởi tạo, nền tảng chưa khởi tạo. |
 

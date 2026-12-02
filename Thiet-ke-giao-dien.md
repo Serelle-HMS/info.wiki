@@ -5,15 +5,14 @@ Trang này là nơi người làm việc **Giao diện** tra cứu khi dựng m�
 ## 1. Nguồn thiết kế
 
 - File Figma: [Serelle UX/UI prototype](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype)
-- Chỉ dùng ba trang `v2`:
+- File gồm ba trang:
 
 | Trang Figma | Nội dung |
 |---|---|
-| [v2 · Foundations](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=276-2) | Biến màu, kiểu chữ, logo, icon, component |
-| [v2 · Bệnh nhân](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=276-3) | Mọi màn của khách và bệnh nhân |
-| [v2 · Bác sĩ](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=276-4) | Mọi màn của bác sĩ |
+| [Foundations & Components](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=276-2) | Biến màu, kiểu chữ, logo, icon, component |
+| [Luồng bệnh nhân](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=276-3) | Mọi màn của khách và bệnh nhân |
+| [Luồng bác sĩ](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=276-4) | Mọi màn của bác sĩ |
 
-- Ba trang cũ (`Foundations & Components`, `Patient Flow`, `Doctor Flow`) **không còn dùng**.
 - Prototype bấm thử được: luồng "Luồng bệnh nhân" bắt đầu ở P0 Khách, luồng "Luồng bác sĩ" bắt đầu ở D0.
 - **Phân xử khi khác nhau:** về giao diện thì theo Figma, về nghiệp vụ thì theo [[Danh sách chức năng|Danh-sach-chuc-nang]]. Thấy Figma thiếu một trạng thái (ví dụ lỗi nhập liệu) thì dựng theo component có sẵn và báo nhóm trưởng.
 - **Kích thước:** chỉ làm cho máy tính. Thiết kế ở khung 1440 px, phải hiển thị đúng từ 1280 px trở lên. Không làm giao diện điện thoại.
@@ -97,21 +96,21 @@ Hai phông, đều có trên Google Fonts và hỗ trợ tiếng Việt: **Fraun
 
 | Kiểu (tên trong Figma) | Phông | Cỡ / chiều cao dòng | Dùng cho |
 |---|---|---|---|
-| v2/Display/56 | Fraunces Light | 56 / 64 | Khẩu hiệu trang chủ |
-| v2/Heading/40 | Fraunces Regular | 40 / 48 | Tiêu đề trang lớn |
-| v2/Heading/32 | Fraunces Regular | 32 / 40 | Tiêu đề trang |
-| v2/Heading/24 | Fraunces Regular | 24 / 32 | Tiêu đề khối |
-| v2/Heading/20 | Fraunces SemiBold | 20 / 28 | Tiêu đề thẻ |
-| v2/Number/36 | Fraunces Regular | 36 / 40 | Số thứ tự, số ngày |
-| v2/Title/18 | Be Vietnam Pro SemiBold | 18 / 26 | Tên bác sĩ, tên bệnh nhân |
-| v2/Title/16 | Be Vietnam Pro SemiBold | 16 / 24 | Tiêu đề hàng |
-| v2/Body/16 | Be Vietnam Pro Regular | 16 / 26 | Nội dung |
-| v2/Body/16 Medium | Be Vietnam Pro Medium | 16 / 26 | Nút cỡ lớn |
-| v2/Body/14 | Be Vietnam Pro Regular | 14 / 22 | Nội dung phụ |
-| v2/Body/14 Medium | Be Vietnam Pro Medium | 14 / 22 | Nút cỡ vừa, nhãn ô nhập |
-| v2/Body/14 SemiBold | Be Vietnam Pro SemiBold | 14 / 22 | Giá trị nổi bật |
-| v2/Caption/12 | Be Vietnam Pro Regular | 12 / 18 | Chú thích |
-| v2/Caption/12 Medium | Be Vietnam Pro Medium | 12 / 18 | Chip |
+| Display/56 | Fraunces Light | 56 / 64 | Khẩu hiệu trang chủ |
+| Heading/40 | Fraunces Regular | 40 / 48 | Tiêu đề trang lớn |
+| Heading/32 | Fraunces Regular | 32 / 40 | Tiêu đề trang |
+| Heading/24 | Fraunces Regular | 24 / 32 | Tiêu đề khối |
+| Heading/20 | Fraunces SemiBold | 20 / 28 | Tiêu đề thẻ |
+| Number/36 | Fraunces Regular | 36 / 40 | Số thứ tự, số ngày |
+| Title/18 | Be Vietnam Pro SemiBold | 18 / 26 | Tên bác sĩ, tên bệnh nhân |
+| Title/16 | Be Vietnam Pro SemiBold | 16 / 24 | Tiêu đề hàng |
+| Body/16 | Be Vietnam Pro Regular | 16 / 26 | Nội dung |
+| Body/16 Medium | Be Vietnam Pro Medium | 16 / 26 | Nút cỡ lớn |
+| Body/14 | Be Vietnam Pro Regular | 14 / 22 | Nội dung phụ |
+| Body/14 Medium | Be Vietnam Pro Medium | 14 / 22 | Nút cỡ vừa, nhãn ô nhập |
+| Body/14 SemiBold | Be Vietnam Pro SemiBold | 14 / 22 | Giá trị nổi bật |
+| Caption/12 | Be Vietnam Pro Regular | 12 / 18 | Chú thích |
+| Caption/12 Medium | Be Vietnam Pro Medium | 12 / 18 | Chip |
 
 Không có chữ nào nhỏ hơn 12 px. Đoạn văn bài viết rộng tối đa 680 px.
 
@@ -137,7 +136,7 @@ Không có chữ nào nhỏ hơn 12 px. Đoạn văn bài viết rộng tối đ
 
 ## 6. Component
 
-Mọi component nằm ở trang `v2 · Foundations`. Nên dựng thành component React cùng tên để dùng lại.
+Mọi component nằm ở trang `Foundations & Components`. Nên dựng thành component React cùng tên để dùng lại.
 
 | Component | Biến thể chính |
 |---|---|

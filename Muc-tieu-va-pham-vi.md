@@ -33,7 +33,7 @@ Thực hiện toàn bộ **25 chức năng** trong [[Danh sách chức năng|Dan
 - 16 chức năng của bệnh nhân và khách: P0, P1, P2, P4 đến P13, P15, P17, P18.
 - 9 chức năng của bác sĩ: D1 đến D6, D5b, D5c, D6a.
 
-Ngày 02/12/2026 nhóm bổ sung P0 (trang công khai) và ba màn của bác sĩ là D5b, D5c, D6a, theo bản thiết kế Figma v2.
+Ngày 02/12/2026 nhóm bổ sung P0 (trang công khai) và ba màn của bác sĩ là D5b, D5c, D6a, theo bản thiết kế Figma.
 
 **Không thực hiện:**
 
@@ -60,7 +60,7 @@ Chi tiết ở [[Quy trình Scrum|Quy-trinh-Scrum]].
 
 **Thiết bị và giao diện.** Chỉ làm web cho **máy tính**: thiết kế ở khung 1440 px và phải hiển thị đúng từ chiều rộng 1280 px trở lên. Không làm giao diện điện thoại và không làm ứng dụng di động riêng.
 
-**Thiết kế.** Ba trang `v2` trong Figma là bản chuẩn về bố cục, màu, chữ và câu chữ. Khi wiki và Figma khác nhau, phần nghiệp vụ theo wiki, phần giao diện theo Figma. Ba trang Figma cũ không còn dùng.
+**Thiết kế.** File Figma (gồm 3 trang `Foundations & Components`, `Luồng bệnh nhân`, `Luồng bác sĩ`) là bản chuẩn về bố cục, màu, chữ và câu chữ. Khi wiki và Figma khác nhau, phần nghiệp vụ theo wiki, phần giao diện theo Figma.
 
 ### 4.2 Giả định
 
