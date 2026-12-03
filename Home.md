@@ -12,7 +12,7 @@ Dự án nhóm môn **SE347 – Công nghệ web và ứng dụng**. Đây là w
 | Thời gian code | Sprint 1 đến 10/12/2026, Sprint 2 từ 11/12 đến 17/12/2026, đệm đến hạn 21/12/2026 |
 | Thiết kế | Figma, bộ màu Men ngọc (3 trang: `Foundations & Components`, `Luồng bệnh nhân`, `Luồng bác sĩ`). Xem [[Thiết kế giao diện|Thiet-ke-giao-dien]] |
 | Công cụ | Jira (project SE), GitHub (mã nguồn ở repo `web`) |
-| Trạng thái | Thiết kế giao diện xong ngày 02/12/2026. Repo `web` mới có commit khởi tạo, nền tảng chưa khởi tạo. |
+| Trạng thái | Nền tảng đã khởi tạo ngày 03/12/2026. Sprint 1 đang code. |
 
 ## Mục lục
 
@@ -27,3 +27,4 @@ Dự án nhóm môn **SE347 – Công nghệ web và ứng dụng**. Đây là w
 9. [[Hướng dẫn chạy dự án|Huong-dan-chay-du-an]]
 10. [[Quy ước API|Quy-uoc-API]]
 11. [[Danh sách API|Danh-sach-API]]
+12. [[Bản đồ công việc|Ban-do-cong-viec]]

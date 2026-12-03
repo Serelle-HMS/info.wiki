@@ -143,3 +143,4 @@ npm test
   - Cổng `3000` hoặc `5173`: đóng tiến trình Node/Vite cũ đang chạy rồi chạy lại `npm run dev`.
 - **Prisma báo thiếu client (`Module '@prisma/client' has no exported member...`):** Chạy `npx prisma generate` ở thư mục gốc của repo.
 - **Không gửi được email thử (`ECONNREFUSED 127.0.0.1:1025`):** Bật `mailpit` ở một cửa sổ terminal riêng trước khi chạy `npm run mail:test` hoặc thử tính năng gửi email.
+- **Mailpit bị Windows Smart App Control chặn (`mailpit.exe` không chạy được):** Cài bản phát hành qua `winget install axllent.mailpit`. Nếu vẫn bị Smart App Control chặn, tạm dùng Gmail của nhóm bằng cách cấu hình `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` (App Password) trong file `.env`. Không tắt Smart App Control nếu không thật sự cần vì Windows không cho bật lại trừ khi cài lại hệ điều hành.

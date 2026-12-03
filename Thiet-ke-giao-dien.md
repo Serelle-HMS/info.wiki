@@ -60,7 +60,7 @@ Mọi cặp chữ và nền ở trên đạt chuẩn tương phản WCAG AA (t�
 | Hoàn tất, Đã thanh toán, Còn chỗ, Không dị ứng | success |
 | Chờ thanh toán, Sắp đầy, Chưa khai | warning |
 | Vắng, Đã hủy, Dị ứng | danger |
-| Hết chỗ, Đã qua | Nền mist, chữ muted, không bấm được |
+| Hết chỗ, Đã qua | Nền surface, viền border/default (`line`), chữ muted, không bấm được (khớp Figma `280:66`) |
 
 **Gợi ý khai báo trong Tailwind** (Tailwind 3, `tailwind.config.ts`; nếu dùng Tailwind 4 thì khai báo tương đương trong `@theme`):
 
@@ -163,10 +163,25 @@ Icon dùng bộ **Lucide** (`lucide-react`), nét 1,75.
 
 - **Tranh màu nước:** đôi bàn tay (trang chủ), hàng cây (trên footer), ảnh bài viết, tranh trang đăng nhập, tranh 4 bước hướng dẫn, tranh màn trống. Đặt trên nền trang với chế độ hòa trộn `multiply` (CSS `mix-blend-mode: multiply`) để nền giấy trắng của tranh hòa vào nền men ngọc.
 - **Ảnh chụp:** chân dung 4 bác sĩ, sảnh chờ, phòng khám. Không dùng `multiply`.
-- Lấy ảnh: chọn lớp ảnh trong Figma, Export dạng JPG hoặc PNG, đặt vào thư mục tài nguyên tĩnh của giao diện.
-- Ảnh bác sĩ và phòng khám do AI tạo cho bản demo, không phải người và nơi có thật.
+- Lấy ảnh: toàn bộ 18 tệp ảnh nền tảng (logo SVG, 6 ảnh chụp, 9 tranh màu nước, `qr-demo.png`) đã xuất sẵn vào `client/public/images/` (xem bảng đường dẫn ở [[Quy ước mã nguồn|Quy-uoc-ma-nguon]] mục 6).
+- Ảnh bác sĩ và phòng khám là ảnh minh họa cho bản demo, không phải người và nơi có thật.
 
-## 8. Khung Figma theo chức năng
+## 8. Quy ước bổ sung khi dựng màn hình từ Figma
+
+Khi triển khai từng màn, áp dụng các quy tắc đã chốt sau để thống nhất với [[Danh sách API|Danh-sach-API]]:
+
+- **Ảnh kết quả khám (`P13`, `M5`, `D3`, `D5`, `D5c`, `MD1`):** theo mục 5.9, tên ảnh hiển thị chính là `image.name` (tên tệp bỏ đuôi). Không dựng tiêu đề riêng, chip trạng thái hay khối kết luận riêng cho từng ảnh trên `M5`, `MD1`, `P13`, `D3`, `D5`, `D5c`; phần kết luận đọc ở ô `"Kết quả cận lâm sàng"` (`labResults`) của lượt khám.
+- **Màu chip `Hết chỗ` và `Đã qua`:** theo Figma `280:66` (`bg-surface border border-line text-ink-muted`), đã đồng bộ sẵn trong `StatusChip` và `labels.ts`.
+- **Ô ngày bị khóa ở `P5b` (`DateChip`):** trạng thái thứ 4 (chưa vẽ trên Figma) dùng nền `bg-mist`, viền `border-line`, chữ `text-ink-muted`, dòng dưới ghi `"Hết chỗ"` hoặc `"Đã qua"`, trạng thái `disabled` (đã dựng sẵn trong component `DateChip`).
+- **Ba trường hợp ở `P10` (chưa vẽ trên Figma, theo mục 5.24 và 5.26):** `"Đã đến"` hiện 2 nút `"Xem phiếu khám"`, `"Xem hóa đơn"`; `"Vắng"` chỉ hiện `"Xem hóa đơn"` (không hoàn tiền); phiếu chờ thanh toán đã quá giờ nằm ở nhóm `Đã qua`, chip `"Chờ thanh toán"`, ẩn `"Thanh toán ngay"` và chỉ còn nút `"Hủy phiếu"`.
+- **Ô `Phường / Xã` ở `P2`:** dùng `Input` nhập tay theo mục 5.10, dù khung Figma `289:1203` vẽ biểu tượng `Select`.
+- **Tab `"Ví điện tử"` ở `P8`:** hiển thị cùng ảnh `/images/qr-demo.png`, thêm dòng `"Ví SERELLE Pay (demo)"`, giữ nguyên 3 nút bên dưới.
+- **Đích bấm thông báo ở `P12/P15`:** thông báo `MEDICATION_REMINDER` (`target.type = REMINDER`) cuộn tới và tô sáng lịch nhắc tương ứng ở cột phải cùng trang; `RESULT` mở `/ket-qua-kham` chọn đúng lượt khám đó; `APPOINTMENT` mở hộp phiếu khám `M6`.
+- **Tên nút gửi thử email:** giữ đúng chữ trên từng khung Figma (`P9`: `"Gửi thử email nhắc"`; trang Thông báo: `"Gửi thử email nhắc lịch"` và `"Gửi thử email nhắc uống thuốc"`).
+- **Đầu trang `D6`:** chỉ nối `", có thẻ BHYT"` khi `todayAppointment?.hasInsurance === true`; chip lượt khám dùng đúng chữ Figma `"Lượt của tôi"` và `"Bác sĩ khác, chỉ xem"`.
+- **Hóa đơn `P17`:** chỉ dựng dưới dạng hộp thoại `Modal` (`M2`) mở từ `P9`/`P10`, không có trang riêng `/hoa-don/:id`.
+
+## 9. Khung Figma theo chức năng
 
 Link mở thẳng khung trong Figma.
 

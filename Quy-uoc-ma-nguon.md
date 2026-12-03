@@ -78,12 +78,111 @@ Nền tảng đã dựng sẵn khung chạy được để các ticket Sprint 1 
 
 ## 6. Quy ước phía giao diện (`client/`)
 
-- **Gọi API:** luôn gọi qua `apiClient` (`client/src/api/client.ts`) kết hợp TanStack Query (`useQuery`, `useMutation`), không gọi `fetch` rải rác trong component.
-- **Query key:** đặt dạng mảng phản ánh tài nguyên và tham số, ví dụ `['specialties']`, `['appointments', id]`, `['doctor', 'appointments', date]`.
-- **Kiểu dữ liệu:** import trực tiếp từ `client/src/api/types.ts`, không tự khai báo lại kiểu trả về của API.
-- **Component dùng chung:** dùng các component trong `client/src/components/` (`Button`, `Input`, `Select`, `Modal`, `Toast`, `StatusChip`, `AllergyAlert`, `EmptyState`, `Header`, `DoctorSidebar`, `Footer`, `Stepper`), không tự dựng lại biến thể trùng lặp.
-- **Trạng thái màn hình và lỗi biểu mẫu:** xử lý đủ 3 trạng thái đang tải, lỗi và trống (dùng `EmptyState`); hiển thị `err.fields` của `ApiError` ngay dưới từng ô `Input` (xem mẫu `client/src/pages/_template/ExamplePage.tsx`).
-- **Dữ liệu giả tạm (`VITE_USE_MOCKS`):** khi API máy chủ chưa sẵn sàng, tạo file `client/.env.local` (đã nằm trong `.gitignore`) với `VITE_USE_MOCKS=true` và thêm file mock tương ứng trong `client/src/api/mocks/` theo đúng kiểu trong `types.ts`. Tắt mock để kiểm tra với máy chủ thật trước khi mở PR.
+### 6.1 Các bước tạo trang mới
+
+1. Tham khảo mẫu `client/src/pages/_template/ExamplePage.tsx` (không sửa và không gắn trực tiếp `_template/` vào route).
+2. Tạo file trang mới trong `client/src/pages/` theo `PascalCase` (hoặc thư mục con theo luồng, ví dụ `client/src/pages/booking/SpecialtyPage.tsx`, `client/src/pages/doctor/SchedulePage.tsx`).
+3. Mở `client/src/routes.tsx`, tìm đúng dòng có comment `// SE-xx`, thay `<PlaceholderPage ... />` bằng trang mới của bạn. Không tự thêm/đổi đường dẫn hay quyền `roles` ngoài bảng đã chốt.
+4. Luôn gọi API qua `apiClient` (`client/src/api/client.ts`) kết hợp TanStack Query (`useQuery`, `useMutation`) và import kiểu trực tiếp từ `client/src/api/types.ts`. Không gọi `fetch` trực tiếp trong component và không tự khai báo lại kiểu trả về của API.
+5. Kiểm tra hiển thị ở cả hai chiều rộng **1440 px** và **1280 px**, không tràn ngang.
+
+### 6.2 Bảng `queryKey` chuẩn và quy tắc làm mới cache (`invalidateQueries`)
+
+Mọi màn hình dùng thống nhất cùng một `queryKey` cho mỗi tài nguyên để khi mutation hoàn tất có thể làm mới đúng dữ liệu liên quan:
+
+| Tài nguyên / API | `queryKey` chuẩn | Làm mới (`invalidateQueries`) sau mutation nào |
+|---|---|---|
+| Phiên đăng nhập (`GET /api/auth/me`) | `['auth', 'me']` (`AUTH_QUERY_KEY`) | Đăng nhập, đăng ký, đăng xuất, lưu hồ sơ P2 lần đầu |
+| Hồ sơ bệnh nhân (`GET /api/me/profile`) | `['me', 'profile']` | `PUT /api/me/profile` (cùng `['auth', 'me']`) |
+| Danh sách tỉnh/thành (`GET /api/locations/provinces`) | `['locations', 'provinces']` | Không cần (dữ liệu tĩnh, đặt `staleTime: Infinity`) |
+| Danh sách chuyên khoa (`GET /api/specialties`) | `['specialties']` | Không cần (tĩnh theo phiên) |
+| Bác sĩ theo khoa (`GET /api/specialties/:id/doctors`) | `['specialties', specialtyId, 'doctors']` | Không cần |
+| Dải ngày bác sĩ (`GET /api/doctors/:id/dates`) | `['doctors', doctorId, 'dates']` | `POST /api/appointments`, `POST /api/appointments/:id/cancel` |
+| Khung giờ bác sĩ (`GET /api/doctors/:id/slots?date=`) | `['doctors', doctorId, 'slots', date]` | `POST /api/appointments`, `POST /api/appointments/:id/cancel` |
+| Chi tiết một phiếu (`GET /api/appointments/:id`) | `['appointments', id]` | `POST /api/appointments/:id/pay`, `POST /api/appointments/:id/cancel` |
+| Thông tin thanh toán (`GET /api/appointments/:id/payment-info`) | `['appointments', id, 'payment-info']` | `POST /api/appointments/:id/pay` |
+| Danh sách lịch hẹn (`GET /api/appointments?status=`) | `['appointments', 'list', status]` | `POST /api/appointments`, `.../pay`, `.../cancel` (invalidate prefix `['appointments']`) |
+| Hóa đơn (`GET /api/appointments/:id/invoice`) | `['appointments', id, 'invoice']` | `POST /api/appointments/:id/cancel` |
+| Thông báo (`GET /api/me/notifications`) | `['notifications', 'list']` | `POST /api/me/notifications/read-all`, `.../pay` |
+| Số chưa đọc (`GET /api/me/notifications/unread-count`) | `['notifications', 'unread-count']` | `POST /api/me/notifications/read-all`, `.../pay` |
+| Kết quả khám (`GET /api/me/exam-results`, `/:id`) | `['exam-results']`, `['exam-results', appointmentId]` | Không có mutation phía bệnh nhân |
+| Nhắc uống thuốc (`GET /api/me/medication-reminders`) | `['medication-reminders']` | `POST`, `PATCH`, `DELETE /api/me/medication-reminders*` |
+| Bài viết (`GET /api/articles?specialtyId=`, `/:slug`) | `['articles', specialtyId ?? 'all']`, `['articles', 'detail', slug]` | Không có mutation |
+| Hồ sơ bác sĩ (`GET /api/doctor/me`) | `['doctor', 'me']` | `PATCH .../visit-status`, `PUT .../exam-result` |
+| Lịch tuần bác sĩ (`GET /api/doctor/schedule?weekStart=`) | `['doctor', 'schedule', weekStart]` | Không có mutation phía bác sĩ |
+| Lịch hẹn theo ngày (`GET /api/doctor/appointments?date=`, `/:id`) | `['doctor', 'appointments', date]`, `['doctor', 'appointments', 'detail', id]` | `PATCH .../visit-status`, `PUT .../exam-result` (invalidate prefix `['doctor', 'appointments']`) |
+| Kết quả lượt khám (`GET /api/doctor/appointments/:id/exam-result`) | `['doctor', 'exam-result', appointmentId]` | `PUT .../exam-result`, `POST/DELETE .../images` |
+| Danh sách & hồ sơ BN (`GET /api/doctor/patients`, `/:patientId`) | `['doctor', 'patients', { q, filter, page }]`, `['doctor', 'patients', patientId]` | `PUT .../exam-result`, `POST/DELETE .../images` (invalidate prefix `['doctor', 'patients']`) |
+| Đơn thuốc & Cận lâm sàng (`D5b`, `D5c`) | `['doctor', 'prescriptions', { q, filter, page }]`, `['doctor', 'lab-results', { filter, page }]` | `PUT .../exam-result`, `POST/DELETE .../images` |
+
+### 6.3 Cách dùng dữ liệu giả tạm (`VITE_USE_MOCKS`)
+
+Khi API máy chủ tương ứng chưa merge vào `main`, tạo file `client/.env.local` (đã nằm trong `.gitignore`):
+
+```env
+VITE_USE_MOCKS=true
+# Tùy chọn: bật giả lập lỗi 409 TOO_MANY_PENDING khi thử P6/P7
+# VITE_MOCK_TOO_MANY_PENDING=true
+```
+
+- Nền tảng đã có sẵn mock cho toàn bộ API Sprint 1 trong `client/src/api/mocks/` (`specialties.mock.ts`, `appointment.mock.ts`, `sprint1.mock.ts`) và đăng ký trong `resolveMockResponse()` ở `client/src/api/mocks/index.ts`.
+- Khi cần thêm mock cho API Sprint 2, tạo file `<chuc-nang>.mock.ts` dùng đúng kiểu trong `client/src/api/types.ts` và thêm nhánh khớp `method` + `pathname` trong `client/src/api/mocks/index.ts`.
+- **Bắt buộc:** tắt `VITE_USE_MOCKS` (đặt `false` hoặc xóa `client/.env.local`) và kiểm thử lại với máy chủ thật trước khi mở PR.
+
+### 6.4 Danh sách component dùng chung (`client/src/components/`)
+
+Toàn bộ 22 component giao diện thuần đã có sẵn và export tại `client/src/components/index.ts`. Các màn hình import và truyền props trực tiếp, **không tự dựng lại biến thể trùng lặp**:
+
+| Nhóm | Component | Màn hình sử dụng |
+|---|---|---|
+| Thương hiệu & khung | `Logo`, `Header`, `Footer`, `DoctorSidebar` | Khung `Layouts.tsx`, `P0`, `P0b`, `P18`, toàn bộ cổng bác sĩ |
+| Nút & biểu mẫu | `Button`, `Input`, `Select`, `DateField`, `TimeField`, `RadioCard`, `Checkbox`, `Toggle` | Mọi biểu mẫu (`P1`, `P2`, `P6/P7`, `P8`, `P15`, `D3`, `D5`, `D6a`, `D5b`, `D5c`) |
+| Đặt khám & phiếu | `Stepper`, `BookingSummary`, `DoctorCard`, `DateChip`, `TimeSlot`, `ExamTicket` | `P5a`, `P5b`, `P6/P7`, `P8`, `P9`, `M6`, `P10` |
+| Trạng thái & phản hồi | `StatusChip`, `DemoChip`, `AllergyAlert`, `EmptyState`, `Toast` (`useToast`), `Modal` | Toàn bộ màn bệnh nhân và bác sĩ |
+
+### 6.5 Ảnh tĩnh (`client/public/images/`) và quy tắc `mix-blend-multiply`
+
+Tất cả ảnh giao diện nền tảng đã xuất sẵn từ Figma (< 400 KB/ảnh):
+
+- **Logo SVG:** `/images/brand-mark-forest.svg`, `/images/brand-mark-ivory.svg` (dùng qua `<Logo />`).
+- **Ảnh chụp (KHÔNG dùng `mix-blend-multiply`):**
+  - Bác sĩ: `/images/doctors/bs-nguyen-van-an.jpg`, `bs-tran-thi-binh.jpg`, `bs-le-hoang-cuong.jpg`, `bs-hoang-minh-duc.jpg`.
+  - Phòng khám: `/images/clinic/sanh-cho.jpg`, `phong-kham.jpg`.
+- **Tranh màu nước (BẮT BUỘC gắn class `mix-blend-multiply` trên nền `bg-canvas` hoặc `bg-surface`):**
+  - `/images/illustrations/doi-ban-tay.png` (`P0`), `hang-cay-footer.png` (`Footer`), `tranh-dang-nhap.png` (`P1`/`P1a`/`P1b`), `tranh-buoc-1.png`..`tranh-buoc-4.png` (`P0b`), `tranh-trong-lich-hen.png` (`P10 Trống`), `tranh-trong-ket-qua.png` (`P13 Trống`).
+- **Ảnh QR demo (`P8`):** `/images/qr-demo.png`.
+- Ảnh bìa bài viết (`client/public/images/articles/*.jpg`) thuộc phạm vi `SE-65`.
+
+### 6.6 Quy tắc hiển thị 11 mã lỗi nghiệp vụ và lỗi phiên `401`/`403`/`404`
+
+Hiển thị lỗi trường biểu mẫu (`err.fields`) ngay dưới từng ô `Input`/`Select`. Với các mã lỗi nghiệp vụ chung, áp dụng thống nhất bảng sau:
+
+| Mã lỗi | HTTP | Màn hình | Cách hiển thị thống nhất |
+|---|---|---|---|
+| `SLOT_FULL` | 409 | `P6/P7` (`SE-38`) | Hộp cảnh báo `bg-danger-bg text-danger-text` trên nút xác nhận + nút `"Chọn khung giờ khác"` về `P5b` |
+| `DUPLICATE_BOOKING` | 409 | `P6/P7` (`SE-38`) | Hộp cảnh báo `bg-danger-bg` ngay trên nút xác nhận (hiện nguyên `err.message`) |
+| `TOO_MANY_PENDING` | 409 | `P6/P7` (`SE-38`) | Hộp cảnh báo `bg-danger-bg` kèm link `"Xem lịch hẹn"` (`/lich-hen`) |
+| `SLOT_PASSED` | 400 | `P6/P7` (`SE-38`), `P8` (`SE-42`) | Hộp cảnh báo `bg-danger-bg` + khóa nút thanh toán (`P8`) hoặc quay về `P5b` (`P6/P7`) |
+| `DATE_NOT_ALLOWED` | 400 | `P5b`, `P6/P7`, `P8` | Hộp cảnh báo `bg-danger-bg` hoặc `Toast` tone `error` |
+| `PROFILE_REQUIRED` | 403 | `P5a`, `P6/P7` (`SE-36`, `SE-38`) | Chuyển sang `/ho-so` (`P2`) kèm `Toast` info `"Vui lòng tạo hồ sơ bệnh nhân trước khi đặt khám."` |
+| `EMAIL_TAKEN` | 409 | `P1a` (`SE-30`) | `Input.error` ngay dưới ô Email |
+| `INVALID_CREDENTIALS` | 401 | `P1` (`SE-30`) | Hộp lỗi `bg-danger-bg` ngay trên nút `"Đăng nhập"` |
+| `FILE_INVALID` | 400 | `D5` (`SE-68`) | Dòng lỗi `text-danger-text text-caption-12` dưới khung kéo thả ảnh + `Toast` error |
+| `NOT_CANCELLABLE` | 409 | `M1`/`M1b`/`M1c` (`SE-54`) | `Toast` error + đóng modal và làm mới lại danh sách lịch hẹn |
+| `401` / `403` / `404` | 401/403/404 | Mọi trang cần đăng nhập | `401` đã được `UnauthorizedSessionBridge` xử lý tự động về `/dang-nhap` + Toast `"Phiên đăng nhập đã hết hạn"`; `403`/`404` tài nguyên hiện `EmptyState` kèm nút quay về trang chính |
+
+### 6.7 Quy tắc trạng thái màn hình
+
+Mọi màn hình có gọi API đều phải xử lý đủ 3 trạng thái ngoài trạng thái có dữ liệu:
+1. **Đang tải:** skeleton hoặc spinner gọn trong vùng nội dung; nút gửi biểu mẫu bật `isLoading`.
+2. **Trống:** dùng component `EmptyState` (có tranh `mix-blend-multiply` cho `P10 Trống`, `P13 Trống`, hoặc vòng icon `64px` cho tab/danh sách rỗng và tìm không thấy).
+3. **Lỗi tải API:** khung lỗi rõ ràng bằng tiếng Việt kèm nút `"Thử lại"` gọi `refetch()`.
+
+### 6.8 Quy tắc nút Sprint 2 trên màn hình Sprint 1
+
+Với các điều khiển thuộc Sprint 2 nhưng xuất hiện trên màn hình Sprint 1 — gồm nút `"Hủy phiếu"` ở `P8` (`SE-42`), nút `"Gửi thử email nhắc"` và `"Xem hóa đơn"` ở `P9` (`SE-44`), và ô chọn `"Trạng thái lượt khám"` ở `D3` (`SE-50`):
+- Ở Sprint 1: dựng sẵn đúng giao diện và vị trí theo Figma ở trạng thái `disabled` kèm thuộc tính `title="Có ở Sprint 2"`.
+- Ở Sprint 2: các ticket tương ứng (`SE-54`, `SE-56`, `SE-62`, `SE-66`) bỏ `disabled` và nối API thật vào đúng vị trí đó.
 
 ## 7. Quy ước đặt tên và bảo mật tệp tải lên
 

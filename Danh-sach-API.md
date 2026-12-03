@@ -16,7 +16,8 @@ Quy tắc chung cho mọi API vẫn theo [[Quy ước API|Quy-uoc-API]]. Nghiệ
 | Bảng và dữ liệu mẫu | Long tạo **toàn bộ bảng chính** (mục 4) và khung dữ liệu mẫu ngay trong việc khởi tạo nền tảng. Các việc khác chỉ thêm cột khi thật cần |
 | Mốc nền tảng | Nền tảng (bảng, dữ liệu mẫu, đăng nhập, khung giao diện) được đẩy lên `main` trước hết ngày 04/12/2026 |
 | Nơi chạy demo | Máy trưởng nhóm, không đưa lên mạng |
-| Gửi email thật | Dùng một Gmail riêng của nhóm, gửi qua mật khẩu ứng dụng (App Password). Trước khi có tài khoản này thì dùng Mailpit |
+| Gửi email thật | Dùng một Gmail riêng của nhóm, gửi qua mật khẩu ứng dụng (App Password). Trong quá trình phát triển cục bộ dùng Mailpit |
+| Ảnh giao diện | Đặt trong `client/public/images/` (logo SVG, ảnh bác sĩ, phòng khám, tranh màu nước, `qr-demo.png`) |
 
 ## 2. Quy ước chung
 
@@ -166,7 +167,7 @@ Dòng tiêu đề của mỗi chức năng ghi việc Máy chủ làm API và vi
 | `POST /api/auth/login` | email, password | 200 `{ user }`, đặt cookie | `INVALID_CREDENTIALS` |
 | `POST /api/auth/logout` | | 204, xóa cookie | |
 | `GET /api/auth/me` | | 200 `{ user }` | `UNAUTHENTICATED` |
-| `POST /api/auth/reset-password` · Công khai | email, newPassword | 200 | `NOT_FOUND` |
+| `POST /api/auth/reset-password` · Công khai | email, newPassword | 200 `{ message }` | `NOT_FOUND` |
 
 `user` gồm: `id, email, role, fullName, avatarUrl, hasProfile`.
 
@@ -287,6 +288,8 @@ Các email tự động không có API: xác nhận đặt khám (sau khi thanh 
 | `GET /api/me/exam-results/:appointmentId` | | 200 `{ appointmentId, date, timeSlot, specialty {id, name}, doctor {id, fullName, title, room}, resultText, labResults, images: [{ id, name, fileName, size, url }], prescription: [{ id, name, dosage, instructions }], followUpDate }` | `NOT_FOUND` |
 | `GET /api/files/exam-images/:imageId` | | Tệp ảnh JPG | `FORBIDDEN` |
 
+Endpoint `GET /api/files/exam-images/:imageId` do `SE-59` (module `p13-exam-results`, khớp `server/src/app.ts`) triển khai duy nhất và kiểm tra quyền cho cả bệnh nhân lẫn bác sĩ theo 5.9 và 5.34. `SE-69` (D5) chỉ gọi/hiển thị URL ảnh, không khai báo lại route này.
+
 **P15 · Nhắc uống thuốc** · Máy chủ SE-61 (Thanh Minh) · Giao diện SE-60 (Pham)
 
 | API | Gửi lên | Trả về | Lỗi riêng |
@@ -308,8 +311,8 @@ Các email tự động không có API: xác nhận đặt khám (sau khi thanh 
 
 | API | Gửi lên | Trả về | Lỗi riêng |
 |---|---|---|---|
-| `GET /api/articles?specialtyId=` · Công khai | | 200 `[{ id, slug, title, excerpt, coverImageUrl, specialty {id, name}, readingMinutes, publishedAt, isFeatured }]` | |
-| `GET /api/articles/:slug` · Công khai | | 200 bài viết, có thêm `content` (Markdown), `specialty {id, name, price, doctors: [{ id, fullName, title, avatarUrl }]}` cho khối đặt lịch cuối bài, và `relatedArticles`: tối đa 3 bài cùng chuyên khoa, cùng dạng phần tử danh sách | `NOT_FOUND` |
+| `GET /api/articles?specialtyId=` · Công khai | | 200 `{ counts: { all, bySpecialty: [{ specialtyId, count }] }, items: [{ id, slug, title, excerpt, coverImageUrl, specialty {id, name}, readingMinutes, publishedAt, isFeatured }] }`. `counts` luôn tính trên toàn bộ bài viết, không phụ thuộc `specialtyId` | |
+| `GET /api/articles/:slug` · Công khai | | 200 bài viết, có thêm `content` (Markdown), `specialty {id, name, price, doctors: [{ id, fullName, title, avatarUrl }]}` cho khối đặt lịch cuối bài, và `relatedArticles`: tối đa 3 bài, ưu tiên cùng chuyên khoa (mới nhất trước), nếu thiếu thì bù bài mới nhất của chuyên khoa khác, không lặp lại chính bài đang xem | `NOT_FOUND` |
 
 **D4 · Trạng thái lượt khám** · Máy chủ SE-67 (Thanh Minh) · Giao diện SE-66 (Long)
 
@@ -330,7 +333,7 @@ Các email tự động không có API: xác nhận đặt khám (sau khi thanh 
 
 Mọi API của D5 chỉ dùng với phiếu đã thanh toán của chính bác sĩ đó; phiếu chờ thanh toán hoặc đã hủy trả `VALIDATION_ERROR`. `followUpDate` phải sau ngày khám, rơi vào Thứ 2 đến Thứ 6 và không quá 180 ngày. `prescription` gửi lên thay toàn bộ đơn cũ.
 
-Ảnh được tải lên ngay khi chọn, đúng như khung D5 hiện tên tệp và dung lượng. Cột phải của D5 (lần khám trước) lấy từ `GET /api/doctor/appointments/:id` của D3.
+Ảnh được tải lên ngay khi chọn, đúng như khung D5 hiện tên tệp và dung lượng. Cột phải của D5 (lần khám trước) lấy từ `GET /api/doctor/appointments/:id` của D3. Route phục vụ tệp ảnh `GET /api/files/exam-images/:imageId` do `SE-59` (`p13-exam-results`) triển khai; `SE-69` chỉ trả URL và không đăng ký lại route này.
 
 **D6 · Hồ sơ bệnh nhân** · Máy chủ SE-71 (Thịnh) · Giao diện SE-70 (Long)
 

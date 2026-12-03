@@ -39,7 +39,7 @@ Bộ công cụ được chọn theo hướng **đơn giản, dễ học**, vì 
 | Thư viện giao diện | Tailwind CSS | Khai báo bộ màu Men ngọc, kiểu chữ và bo góc thành theme dùng chung, theo [[Thiết kế giao diện\|Thiet-ke-giao-dien]] |
 | Icon | lucide-react | Cùng bộ icon Lucide dùng trong Figma |
 | Hiển thị bài viết (P18) | react-markdown | Hiển thị nội dung bài viết lưu dạng Markdown |
-| Gửi email | Nodemailer | Phổ biến, đơn giản. Nhóm chưa có tài khoản email để gửi thật. Trong lúc chờ có thể dùng hộp thư thử chạy trên máy, ví dụ Mailpit |
+| Gửi email | Nodemailer | Phổ biến, đơn giản. Dùng một Gmail riêng của nhóm qua mật khẩu ứng dụng (App Password); trong lúc phát triển cục bộ dùng Mailpit |
 | Tác vụ nền (nhắc lịch, nhắc thuốc) | node-cron | Đủ cho quy mô này, chạy chung với máy chủ |
 | Lưu ảnh JPG kết quả khám | Tải file lên thư mục trên máy chủ (multer), database lưu đường dẫn | Đơn giản, không cần dịch vụ ngoài |
 | Tạo file hóa đơn PDF | PDFKit. Cần nhúng một font hỗ trợ tiếng Việt có dấu | Tạo PDF bằng code, ghi đúng tên và số tiền |
