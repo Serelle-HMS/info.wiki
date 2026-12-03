@@ -9,8 +9,8 @@ Quy tắc chung cho mọi API vẫn theo [[Quy ước API|Quy-uoc-API]]. Nghiệ
 | Hạng mục | Đã chốt |
 |---|---|
 | Cấu trúc repo `web` | Hai thư mục `client/` (React, Vite) và `server/` (Express, Prisma) trong cùng repo. File `package.json` ở gốc có lệnh `npm run dev` chạy cả hai |
-| Node.js | Node 22 LTS, dùng npm |
-| Cơ sở dữ liệu khi làm | Mỗi người cài PostgreSQL 16+ trực tiếp trên máy mình (không dùng Docker), chạy kèm Mailpit bản chạy trực tiếp để xem email thử. Không dùng chung database |
+| Node.js | Node 26 LTS, dùng npm |
+| Cơ sở dữ liệu khi làm | Mỗi người cài PostgreSQL 19 trực tiếp trên máy mình (không dùng Docker), chạy kèm Mailpit bản chạy trực tiếp để xem email thử. Không dùng chung database |
 | Cổng | Giao diện chạy cổng 5173, API chạy cổng 3000. Vite chuyển tiếp `/api` sang cổng 3000 nên không cần cấu hình CORS |
 | Đăng nhập | JWT lưu trong cookie httpOnly tên `serelle_token`, hạn 7 ngày |
 | Bảng và dữ liệu mẫu | Long tạo **toàn bộ bảng chính** (mục 4) và khung dữ liệu mẫu ngay trong việc khởi tạo nền tảng. Các việc khác chỉ thêm cột khi thật cần |
@@ -142,8 +142,8 @@ Tên bảng là tên model Prisma. Long tạo các bảng này khi khởi tạo 
 | Điểm | Đã chốt |
 |---|---|
 | API tạo phiếu | SE-37 (Thịnh) làm `POST /api/appointments`. Phần kiểm tra ngày, khung giờ, trùng phiếu và đếm chỗ nằm trong một giao dịch. SE-39 (Thanh Minh) làm sau SE-37 và thêm phần BHYT vào chính API đó: trường `hasInsurance` bắt buộc, được lưu và trả về |
-| Nội dung dữ liệu mẫu | Long dựng khung. Thịnh viết 6 chuyên khoa và 12 bác sĩ (SE-37, SE-41). Long viết từ 10 bài viết trở lên (SE-65). Thanh Minh tạo 10 bệnh nhân mẫu có sẵn lịch sử khám, kết quả, đơn thuốc và ảnh, xong trong Sprint 1 để D3 và D6a có dữ liệu (SE-81) |
-| Hàm dùng chung | Hàm dựng dữ liệu một phiếu do Thịnh viết (SE-45). Hàm tạo thông báo do Thanh Minh viết (SE-76). Hàm gửi email do Thịnh viết (SE-57). Các việc khác gọi lại các hàm này, không viết riêng |
+| Nội dung dữ liệu mẫu | Long dựng khung. Thịnh viết 6 chuyên khoa và 12 bác sĩ (SE-37, SE-41). Long viết từ 10 bài viết trở lên (SE-65). Thanh Minh tạo 10 bệnh nhân mẫu có sẵn lịch sử khám, kết quả, đơn thuốc và ảnh, xong trong Sprint 1 để D3 và D6a có dữ liệu (SE-81). **Hạn nộp nội dung dữ liệu mẫu: 06/12/2026, dạng file JSON trong `server/prisma/seed/data/`.** |
+| Hàm dùng chung | Nền tảng viết khung chạy được cho `toAppointmentDto`, `createNotification`, `sendEmail` (cùng `toSummary`, `isDoctorsPatient` và `PROVINCES`). Thịnh hoàn thiện `toAppointmentDto` (SE-45) và `sendEmail` (SE-57). Thanh Minh hoàn thiện `createNotification` (SE-76). Các việc khác gọi lại các hàm này, không viết riêng và không đổi chữ ký hàm |
 | Tài khoản demo | Bệnh nhân: `benhnhan@serelle.test`. Bác sĩ: `bs.<mã khoa><số>@serelle.test`, ví dụ `bs.tieuhoa1@serelle.test`, `bs.tieuhoa2@serelle.test`. Mật khẩu chung: `serelle123` |
 
 ## 6. API theo chức năng

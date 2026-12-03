@@ -55,8 +55,8 @@ Commit nhỏ, mỗi commit làm một việc.
 
 1. Mở pull request vào `main` khi việc nhỏ đã xong.
 2. Tiêu đề viết bằng tiếng Anh, theo mẫu của commit, ví dụ `feat(booking): add booking by date [SE-34]`. Tiêu đề và mô tả ghi rõ mã Jira của việc nhỏ.
-3. Cần ít nhất 1 thành viên khác duyệt. Không tự duyệt pull request của mình.
-4. Sau khi được duyệt, gộp bằng squash merge, rồi xóa nhánh.
+3. Cần ít nhất 1 thành viên khác duyệt **và CI (`Lint, Typecheck, Build, Test & Migration`) chạy xanh**. Không tự duyệt pull request của mình.
+4. Sau khi được duyệt và CI qua, gộp bằng squash merge, rồi xóa nhánh.
 5. Chuyển ticket trên Jira sang trạng thái tương ứng.
 
 ### Nguyên tắc mở pull request
@@ -64,6 +64,7 @@ Commit nhỏ, mỗi commit làm một việc.
 - Mở khi việc nhỏ đã đáp ứng đủ tiêu chí chấp nhận trong ticket và người làm đã tự chạy thử.
 - Mở sau khi đã cập nhật nhánh theo `main` mới nhất và không còn xung đột (xem mục Xung đột).
 - Mỗi pull request chỉ chứa một việc nhỏ.
+- Mỗi người chỉ sửa trong thư mục module hoặc màn hình của việc mình nhận; nếu cần sửa file dùng chung (`rules.ts`, `types.ts`, `app.ts`, `schema.prisma`), phải **ghi rõ trong mô tả pull request**.
 - Chưa xong mà cần góp ý sớm thì mở ở trạng thái Draft và ghi rõ trong mô tả.
 
 ## Xung đột

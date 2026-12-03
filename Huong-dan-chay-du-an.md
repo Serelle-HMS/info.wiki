@@ -4,19 +4,47 @@ Hướng dẫn cài đặt và chạy dự án **SERELLE** trên máy cá nhân.
 
 ## 1. Yêu cầu môi trường
 
-- **Node.js 22 LTS** (kèm `npm`), phiên bản được ghi sẵn trong file `.nvmrc` ở gốc repo.
-- **PostgreSQL 16 trở lên** cài trực tiếp trên máy cá nhân (mỗi thành viên dùng database cục bộ trên máy mình, không dùng chung).
-- **Mailpit** (bản chạy trực tiếp, không cần Docker) để xem email thử khi phát triển: tải tại [github.com/axllent/mailpit/releases](https://github.com/axllent/mailpit/releases) (hoặc trên Windows cài qua `winget install axllent.mailpit`).
+- **Node.js 26 LTS** (kèm `npm`), phiên bản được ghi sẵn trong file `.nvmrc` ở gốc repo.
+- **PostgreSQL 19** cài trực tiếp trên máy cá nhân (bản thống nhất chung của cả nhóm; mỗi thành viên dùng database cục bộ trên máy mình, không dùng chung).
+- **Mailpit** (bản chạy trực tiếp, không cần Docker) để xem email thử khi phát triển: tải tại [github.com/axllent/mailpit/releases](https://github.com/axllent/mailpit/releases) (giải nén `mailpit.exe` vào thư mục nằm trong `PATH` hoặc cài qua `winget install axllent.mailpit`).
 
 ## 2. Lấy mã nguồn và cài đặt
 
 ```bash
 git clone https://github.com/Serelle-HMS/web.git
 cd web
-npm install
+npm ci
 ```
 
-## 3. Cấu hình biến môi trường
+*(Lệnh `npm ci` tự chạy `postinstall` để sinh Prisma Client và cài git hook Husky.)*
+
+## 3. Tạo database `serelle` trong PostgreSQL 19
+
+### Tạo database bằng pgAdmin
+
+1. Mở **pgAdmin 4** và kết nối vào server **PostgreSQL 19** cục bộ.
+2. Trong cây thư mục bên trái, mở **Databases** → nhấp chuột phải vào database **`postgres`** → chọn **Query Tool**.
+3. Chạy câu lệnh:
+
+```sql
+CREATE DATABASE serelle;
+```
+
+*(Hoặc chạy tương đương qua terminal `psql -U postgres -c "CREATE DATABASE serelle;"`.)*
+
+### Cách đặt lại mật khẩu user `postgres` nếu lỡ quên (Windows)
+
+1. Mở file `C:\Program Files\PostgreSQL\19\data\pg_hba.conf` bằng trình soạn thảo chạy với quyền Administrator.
+2. Tại các dòng kết nối cục bộ (`127.0.0.1/32` và `::1/128`), tạm đổi cột phương thức xác thực từ `scram-sha-256` sang `trust`, sau đó lưu file.
+3. Mở **Services** (`services.msc`), tìm dịch vụ **`postgresql-x64-19`** và bấm **Restart**.
+4. Mở terminal và đổi mật khẩu (không cần nhập mật khẩu cũ):
+   ```bash
+   "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -c "ALTER USER postgres WITH PASSWORD 'mat_khau_moi';"
+   ```
+5. Mở lại `pg_hba.conf`, đổi phương thức xác thực từ `trust` về lại **`scram-sha-256`** và lưu file.
+6. **Restart** lại dịch vụ **`postgresql-x64-19`** trong `services.msc`.
+
+## 4. Cấu hình biến môi trường
 
 Sao chép file mẫu `.env.example` thành `.env` ở thư mục gốc của repo (`.env` đã nằm trong `.gitignore`, không commit lên Git):
 
@@ -24,12 +52,12 @@ Sao chép file mẫu `.env.example` thành `.env` ở thư mục gốc của rep
 cp .env.example .env
 ```
 
-*(Trên Windows PowerShell có thể dùng `Copy-Item .env.example .env`.)*
+*(Trên Windows PowerShell dùng `Copy-Item .env.example .env`.)*
 
-Mở file `.env` và sửa `DATABASE_URL` theo tài khoản/mật khẩu PostgreSQL trên máy bạn:
+Mở file `.env` và đổi `MAT_KHAU_CUA_BAN` thành mật khẩu user `postgres` bạn đã đặt (nếu mật khẩu chứa ký tự `@`, `#`, `/` thì cần mã hóa URL tương ứng `%40`, `%23`, `%2F`):
 
 ```env
-DATABASE_URL="postgresql://postgres:<mật_khẩu_của_bạn>@localhost:5432/serelle?schema=public"
+DATABASE_URL="postgresql://postgres:MAT_KHAU_CUA_BAN@localhost:5432/serelle"
 JWT_SECRET="change-me-to-a-long-random-secret"
 SMTP_HOST="localhost"
 SMTP_PORT=1025
@@ -39,36 +67,38 @@ TZ="Asia/Ho_Chi_Minh"
 PORT=3000
 ```
 
-Tạo database trống tên `serelle` trong PostgreSQL (bằng pgAdmin hoặc lệnh `psql`):
-
-```sql
-CREATE DATABASE serelle;
-```
-
-## 4. Khởi tạo bảng và nạp dữ liệu mẫu
+## 5. Khởi tạo bảng và nạp dữ liệu mẫu
 
 Chạy từ thư mục gốc của repo:
 
 ```bash
-npx prisma migrate dev
-npm run seed
+npm run db:setup
 ```
 
-- `npx prisma migrate dev`: tạo toàn bộ 13 bảng theo `server/prisma/schema.prisma` và sinh Prisma Client.
+Lệnh này chạy tuần tự `prisma migrate dev` và `npm run seed`:
+- `prisma migrate dev`: áp toàn bộ migration tạo 13 bảng theo `server/prisma/schema.prisma` và sinh Prisma Client.
 - `npm run seed`: đọc các file JSON trong `server/prisma/seed/data/` để nạp 6 chuyên khoa, 12 bác sĩ và tài khoản bệnh nhân mẫu. Có thể chạy lại nhiều lần không bị trùng dữ liệu.
 
-## 5. Chạy Mailpit, API và giao diện
+## 6. Chạy Mailpit, kiểm tra email thử và khởi động ứng dụng
 
-Mở một cửa sổ terminal riêng chạy Mailpit (nếu đang test gửi email):
+Mở một cửa sổ terminal riêng để bật Mailpit:
 
 ```bash
 mailpit
 ```
 
 - Cổng SMTP nhận mail thử: `localhost:1025`
-- Giao diện xem hộp thư thử: `http://localhost:8025`
+- Giao diện web xem hộp thư thử: `http://localhost:8025`
 
-Ở cửa sổ terminal trong thư mục repo `web`, chạy đồng thời cả máy chủ API và giao diện:
+Kiểm tra nhanh cấu hình gửi email từ thư mục gốc repo:
+
+```bash
+npm run mail:test
+```
+
+Mở `http://localhost:8025`, xác nhận có thư tiêu đề **`SERELLE · Email thử`** gửi tới `benhnhan@serelle.test`.
+
+Sau đó chạy đồng thời máy chủ API và giao diện:
 
 ```bash
 npm run dev
@@ -78,7 +108,7 @@ npm run dev
 - Máy chủ API (Express): `http://localhost:3000`
 - Mọi đường dẫn `/api/*` gọi từ cổng `5173` được Vite tự động chuyển tiếp sang cổng `3000`.
 
-## 6. Tài khoản mẫu để đăng nhập
+## 7. Tài khoản mẫu để đăng nhập
 
 Mở `http://localhost:5173/dang-nhap` và dùng mật khẩu chung **`serelle123`**:
 
@@ -92,19 +122,24 @@ Mở `http://localhost:5173/dang-nhap` và dùng mật khẩu chung **`serelle12
 | Bác sĩ (Mắt) | `bs.mat1@serelle.test`, `bs.mat2@serelle.test` | |
 | Bác sĩ (Thần kinh) | `bs.thankinh1@serelle.test`, `bs.thankinh2@serelle.test` | |
 
-## 7. Các lệnh kiểm tra trước khi commit
+## 8. Các lệnh kiểm tra trước khi commit và mở PR
 
-Husky và `lint-staged` tự chạy ESLint + Prettier khi bạn `git commit`. Bạn cũng có thể chạy thủ công:
+Husky và `lint-staged` tự chạy ESLint + Prettier khi bạn `git commit`. Trước khi mở PR, chạy đủ các lệnh kiểm tra sau:
 
 ```bash
 npm run lint
-npm run format:check
+npm run typecheck
 npm run build
+npm test
 ```
 
-## 8. Các lỗi thường gặp
+## 9. Lỗi thường gặp
 
-- **`P1000` / `password authentication failed` khi chạy `prisma migrate dev`:** Kiểm tra lại tên user, mật khẩu và cổng PostgreSQL trong `DATABASE_URL` ở file `.env`.
-- **`database "serelle" does not exist`:** Cần tạo database `serelle` trong PostgreSQL trước khi chạy migrate.
-- **`EADDRINUSE` ở cổng `3000` hoặc `5173`:** Đóng tiến trình đang chiếm cổng cũ rồi chạy lại `npm run dev`.
-- **Không gửi được email thử (`ECONNREFUSED 127.0.0.1:1025`):** Đảm bảo đã bật `mailpit` trước khi thử tính năng gửi email.
+- **Sai mật khẩu PostgreSQL (`P1000` / `password authentication failed`):** Kiểm tra lại mật khẩu trong `DATABASE_URL` ở `.env` (chú ý mã hóa URL nếu có `@ # /`), hoặc đặt lại mật khẩu user `postgres` theo mục 3.
+- **Chưa tạo database `serelle` (`database "serelle" does not exist`):** Mở pgAdmin → Query Tool trên database `postgres` và chạy `CREATE DATABASE serelle;`.
+- **Quên tạo file `.env` (`Environment variable not found: DATABASE_URL` hoặc lỗi `JWT_SECRET`):** Chạy `cp .env.example .env` ở thư mục gốc và điền đúng mật khẩu PostgreSQL.
+- **Cổng `5432`, `3000` hoặc `5173` bị chiếm (`EADDRINUSE`):**
+  - Cổng `5432`: kiểm tra dịch vụ `postgresql-x64-19` trong `services.msc` (tránh chạy song song nhiều phiên bản PostgreSQL trên cùng cổng).
+  - Cổng `3000` hoặc `5173`: đóng tiến trình Node/Vite cũ đang chạy rồi chạy lại `npm run dev`.
+- **Prisma báo thiếu client (`Module '@prisma/client' has no exported member...`):** Chạy `npx prisma generate` ở thư mục gốc của repo.
+- **Không gửi được email thử (`ECONNREFUSED 127.0.0.1:1025`):** Bật `mailpit` ở một cửa sổ terminal riêng trước khi chạy `npm run mail:test` hoặc thử tính năng gửi email.

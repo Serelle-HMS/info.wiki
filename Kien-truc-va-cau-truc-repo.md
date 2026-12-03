@@ -6,8 +6,8 @@
 |---|---|
 | Ngôn ngữ | TypeScript |
 | Giao diện | React |
-| Máy chủ | Node.js |
-| Cơ sở dữ liệu | PostgreSQL |
+| Máy chủ | Node.js 26 LTS |
+| Cơ sở dữ liệu | PostgreSQL 19 |
 
 ## Kiến trúc tổng quan
 
@@ -53,25 +53,28 @@ Repo `web` chia thành hai thư mục `client/` (React, Vite) và `server/` (Exp
 web/
 ├── client/
 │   └── src/
-│       ├── api/          # Fetch client (cookie) và gọi API
-│       ├── components/   # Component dùng chung theo Figma Foundations
+│       ├── api/          # Fetch client (cookie), types.ts và mocks/ (VITE_USE_MOCKS)
+│       ├── components/   # Component dùng chung theo Figma Foundations & Components
 │       ├── contexts/     # Trạng thái đăng nhập (AuthContext)
-│       ├── lib/          # Ngày giờ Việt Nam, định dạng tiền
-│       ├── pages/        # Màn hình theo chức năng
+│       ├── lib/          # rules.ts, labels.ts, errorMessages.ts, time.ts
+│       ├── pages/        # Màn hình theo chức năng và _template/ExamplePage.tsx
 │       └── routes.tsx    # Bảng định tuyến P0..D5c và phân quyền
 ├── server/
 │   ├── prisma/
 │   │   ├── schema.prisma # 13 bảng dữ liệu chính
 │   │   ├── migrations/   # Migration khởi tạo
 │   │   └── seed/         # Khung seed đọc từ thư mục data/*.json
+│   ├── uploads/          # Ảnh JPG kết quả khám (KHÔNG phục vụ static)
 │   └── src/
-│       ├── config/       # Hằng số phòng khám và tài khoản nhận tiền
+│       ├── config/       # Hằng số phòng khám, ngân hàng (clinic.ts) và rules.ts
+│       ├── data/         # provinces.ts (34 tỉnh/thành sau sắp xếp 2025)
 │       ├── jobs/         # Khởi tạo node-cron
-│       ├── lib/          # Prisma, JWT/bcrypt, lỗi chuẩn, phân trang, time, mailer
+│       ├── lib/          # prisma, auth, errors, pagination, time, mailer, dto, notify, email, summary, access
 │       ├── middlewares/  # requireAuth, requireRole, validate (Zod), errorHandler
-│       └── modules/      # Thư mục theo mã chức năng (p1-auth .. d6a-patients)
+│       └── modules/      # _template/ và thư mục theo mã chức năng (p1-auth .. d6a-patients)
+├── .github/              # CI workflow (Node 26 + PostgreSQL 19), PR template, CODEOWNERS
 ├── .env.example
-├── .nvmrc
+├── .nvmrc                # 26
 └── package.json
 ```
 
