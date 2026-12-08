@@ -121,7 +121,7 @@ Tên bảng là tên model Prisma. Long tạo các bảng này khi khởi tạo 
 | 5.18 | Hóa đơn | Số hóa đơn cấp khi thanh toán thành công. Không có dòng thuế. Phiếu đã hoàn tiền không xem được hóa đơn | SE-63, SE-62 |
 | 5.19 | Phân trang D5b, D5c | 10 dòng mỗi trang, giống D6a | SE-83, SE-85 |
 | 5.20 | Phạm vi D5c | Lượt khám có nhập kết quả cận lâm sàng hoặc có ít nhất một ảnh | SE-85 |
-| 5.21 | 4 bác sĩ trên trang chủ | Dữ liệu tĩnh viết trong code giao diện; tên và ảnh khớp với dữ liệu mẫu. P0 không có việc máy chủ | SE-74 |
+| 5.21 | Nội dung trang chủ | Viết trong code giao diện, không gọi API. Trang chủ không có khối bác sĩ hay phòng khám. P0 không có việc máy chủ | SE-74 |
 | 5.22 | Nội dung bài viết | Lưu dạng Markdown, giao diện hiển thị bằng `react-markdown` | SE-65, SE-64 |
 | 5.23 | Chuyên khoa và bác sĩ | Hai API danh sách này công khai, để P0 và P18 dùng lại được | SE-37 |
 | 5.24 | Phiếu chờ thanh toán | Mỗi bệnh nhân có tối đa **1** phiếu chờ thanh toán. Đặt thêm thì trả `TOO_MANY_PENDING`. Phiếu đã quá giờ thì **không thanh toán được**: khung giờ hôm nay đã kết thúc trả `SLOT_PASSED`, ngày khám đã qua trả `DATE_NOT_ALLOWED`, áp dụng cho cả `payment-info` và `pay`. Ở P10, phiếu này nằm trong nhóm Đã qua, ẩn nút "Thanh toán ngay" và chỉ còn "Hủy phiếu" | SE-37, SE-43, SE-52 |

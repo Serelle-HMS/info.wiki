@@ -1,6 +1,6 @@
 # Thiết kế giao diện
 
-Trang này là nơi người làm việc **Giao diện** tra cứu khi dựng màn hình: lấy màu, chữ, khoảng cách và link khung Figma của từng chức năng. Thiết kế đã xong ngày 02/12/2026, người làm giao diện **không tự thiết kế lại** bố cục, màu hay câu chữ.
+Trang này là nơi người làm việc **Giao diện** tra cứu khi dựng màn hình: lấy màu, chữ, khoảng cách và link khung Figma của từng chức năng. Thiết kế hoàn tất ngày 02/12/2026; bộ màu **Giấy và mực** và **Trang chủ động** được cập nhật ngày 08/12/2026. Người làm giao diện **không tự thiết kế lại** bố cục, màu hay câu chữ.
 
 ## 1. Nguồn thiết kế
 
@@ -18,44 +18,46 @@ Trang này là nơi người làm việc **Giao diện** tra cứu khi dựng m�
 - **Kích thước:** chỉ làm cho máy tính. Thiết kế ở khung 1440 px, phải hiển thị đúng từ 1280 px trở lên. Không làm giao diện điện thoại.
 - Lấy số đo và mã màu của một khung: mở khung trong Figma, bật **Dev Mode** (phím Shift + D).
 
-## 2. Bộ màu Men ngọc
+## 2. Bộ màu Giấy và mực
 
-Màu chính là xanh rừng, nền là xanh men ngọc nhạt, lấy cảm hứng từ gốm men ngọc. Không dùng xanh dương, xám lạnh hay bảng màu mặc định của Tailwind. Mọi màu trong Figma đều là biến, tên biến dưới đây trùng với Figma.
+Cả web dùng một tông xám trắng và đen, trùng với Trang chủ, nên khi chuyển từ Trang chủ sang Đăng nhập hay Đặt khám màu không đổi. Xám hơi ấm (đỏ và xanh lá nhỉnh hơn xanh dương một chút) để không bị ám xanh. Không có màu nhấn: điểm nhấn chỉ là độ đậm và cỡ chữ. Màu trạng thái (xanh lá, vàng, đỏ, tím) giữ nguyên vì mang ý nghĩa. Không dùng xanh dương, xám lạnh hay bảng màu mặc định của Tailwind. Mọi màu trong Figma đều là biến, tên biến dưới đây trùng với Figma.
+
+Tên biến `brand/forest`, `brand/sage`, `brand/jade` được giữ từ bản trước để code không phải đổi tên; giá trị hiện là màu đen và xám.
 
 | Biến Figma | Mã màu | Dùng cho |
 |---|---|---|
-| color/brand/forest | #14392C | Màu chính: nút chính, chữ tiêu đề, sidebar bác sĩ, footer, cuống phiếu khám |
-| color/brand/forest-hover | #0E2C22 | Nút chính khi rê chuột |
-| color/brand/forest-raised | #24503F | Mục đang chọn trên sidebar, đường kẻ trên nền xanh rừng |
-| color/brand/sage | #D3E2D6 | Nền ô đang chọn, nền avatar |
-| color/brand/sage-50 | #E3ECE4 | Nền ô ngày, hàng đang chọn, thanh nhắc |
-| color/brand/jade | #2E6B57 | Điểm nhấn phụ: chữ "Hôm nay", số bước 01–04, badge trên chuông |
-| color/brand/jade-soft | #D5E7DE | Nền nhãn "Mới" |
-| color/brand/jade-text | #23584A | Chữ trên nền jade-soft |
-| color/bg/canvas | #ECF1EA | Nền trang |
-| color/bg/surface | #FAFCF8 | Nền thẻ, modal, ô nhập |
-| color/bg/mist | #E1E9DF | Tag, đầu bảng, chip trung tính, khung giờ bị khóa |
-| color/border/default | #D3DDD0 | Đường kẻ, viền thẻ |
-| color/border/strong | #7F907C | Viền ô nhập, nút viền |
-| color/text/primary | #1E2621 | Chữ chính |
-| color/text/secondary | #56625A | Chữ phụ |
-| color/text/muted | #5C685F | Placeholder, chữ mờ |
-| color/text/on-brand | #FAFCF8 | Chữ trên nền xanh rừng |
-| color/text/on-brand-muted | #B7C9BB | Chữ phụ trên nền xanh rừng |
+| color/brand/forest | #111111 | Màu chính: nút chính, chữ tiêu đề, logo, sidebar bác sĩ, footer, cuống phiếu khám |
+| color/brand/forest-hover | #2B2B29 | Nút chính khi rê chuột |
+| color/brand/forest-raised | #2B2B29 | Mục đang chọn trên sidebar, đường kẻ trên nền đen |
+| color/brand/sage | #DCDCD8 | Nền ô đang chọn, nền avatar |
+| color/brand/sage-50 | #EDEDEA | Nền ô ngày, hàng đang chọn, thanh nhắc |
+| color/brand/jade | #111111 | Số bước 01–04, chữ "Hôm nay", badge trên chuông |
+| color/brand/jade-soft | #DCDCD8 | Nền nhãn "Mới" |
+| color/brand/jade-text | #111111 | Chữ trên nền jade-soft |
+| color/bg/canvas | #E8E8E6 | Nền trang |
+| color/bg/surface | #F7F7F5 | Nền thẻ, modal, ô nhập |
+| color/bg/mist | #DEDEDB | Tag, đầu bảng, chip trung tính, khung giờ bị khóa |
+| color/border/default | #D2D2CE | Đường kẻ, viền thẻ |
+| color/border/strong | #858580 | Viền ô nhập, nút viền |
+| color/text/primary | #111111 | Chữ chính |
+| color/text/secondary | #555551 | Chữ phụ |
+| color/text/muted | #5A5A56 | Placeholder, chữ mờ |
+| color/text/on-brand | #F7F7F5 | Chữ trên nền đen |
+| color/text/on-brand-muted | #B5B5B0 | Chữ phụ trên nền đen |
 | color/status/success-text / -bg | #2E6A4C / #E2EEE4 | Hoàn tất, Đã thanh toán, Còn chỗ, Không dị ứng |
 | color/status/warning-text / -bg | #7E5300 / #F5E8CC | Chờ thanh toán, Sắp đầy, Chưa khai |
 | color/status/danger-text / -bg | #9B3426 / #F6E0DA | Dị ứng, Vắng, Đã hủy, nút hủy |
 | color/status/progress-text / -bg | #5A3D6B / #ECE3F0 | Đang khám |
-| color/overlay/scrim | #1E2621, độ mờ 45 % | Nền mờ sau modal |
+| color/overlay/scrim | #111111, độ mờ 45 % | Nền mờ sau modal |
 
-Mọi cặp chữ và nền ở trên đạt chuẩn tương phản WCAG AA (từ 4,5:1 với chữ thường).
+Mọi cặp chữ và nền ở trên đạt chuẩn tương phản WCAG AA (từ 4,5:1 với chữ thường); viền ô nhập đạt 3:1 trở lên.
 
 **Màu của chip trạng thái**
 
 | Trạng thái | Cách tô |
 |---|---|
 | Chờ khám, Đã hoàn tiền | Nền mist, chữ secondary |
-| Đã đến | Không nền, viền và chữ xanh rừng |
+| Đã đến | Không nền, viền và chữ màu chính (`brand/forest`) |
 | Đang khám | progress |
 | Hoàn tất, Đã thanh toán, Còn chỗ, Không dị ứng | success |
 | Chờ thanh toán, Sắp đầy, Chưa khai | warning |
@@ -68,14 +70,14 @@ Mọi cặp chữ và nền ở trên đạt chuẩn tương phản WCAG AA (t�
 theme: {
   extend: {
     colors: {
-      forest: { DEFAULT: '#14392C', hover: '#0E2C22', raised: '#24503F' },
-      sage: { DEFAULT: '#D3E2D6', 50: '#E3ECE4' },
-      jade: { DEFAULT: '#2E6B57', soft: '#D5E7DE', text: '#23584A' },
-      canvas: '#ECF1EA',
-      surface: '#FAFCF8',
-      mist: '#E1E9DF',
-      line: { DEFAULT: '#D3DDD0', strong: '#7F907C' },
-      ink: { DEFAULT: '#1E2621', secondary: '#56625A', muted: '#5C685F', 'on-brand': '#FAFCF8', 'on-brand-muted': '#B7C9BB' },
+      forest: { DEFAULT: '#111111', hover: '#2B2B29', raised: '#2B2B29' },
+      sage: { DEFAULT: '#DCDCD8', 50: '#EDEDEA' },
+      jade: { DEFAULT: '#111111', soft: '#DCDCD8', text: '#111111' },
+      canvas: '#E8E8E6',
+      surface: '#F7F7F5',
+      mist: '#DEDEDB',
+      line: { DEFAULT: '#D2D2CE', strong: '#858580' },
+      ink: { DEFAULT: '#111111', secondary: '#555551', muted: '#5A5A56', 'on-brand': '#F7F7F5', 'on-brand-muted': '#B5B5B0' },
       success: { text: '#2E6A4C', bg: '#E2EEE4' },
       warning: { text: '#7E5300', bg: '#F5E8CC' },
       danger: { text: '#9B3426', bg: '#F6E0DA' },
@@ -84,6 +86,7 @@ theme: {
     fontFamily: {
       display: ['Fraunces', 'serif'],
       sans: ['"Be Vietnam Pro"', 'sans-serif'],
+      home: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', 'sans-serif'],
     },
     borderRadius: { sm: '6px', md: '10px', lg: '16px', xl: '24px' },
   },
@@ -92,11 +95,11 @@ theme: {
 
 ## 3. Kiểu chữ
 
-Hai phông, đều có trên Google Fonts và hỗ trợ tiếng Việt: **Fraunces** cho tiêu đề và số lớn, **Be Vietnam Pro** cho mọi chữ còn lại. Không dùng Inter hay phông mặc định của trình duyệt.
+Ba phông, đều có trên Google Fonts và hỗ trợ tiếng Việt: **Fraunces** cho tiêu đề và số lớn, **Be Vietnam Pro** cho mọi chữ còn lại, và **Plus Jakarta Sans** riêng cho Trang chủ. Không dùng Inter hay phông mặc định của trình duyệt.
 
 | Kiểu (tên trong Figma) | Phông | Cỡ / chiều cao dòng | Dùng cho |
 |---|---|---|---|
-| Display/56 | Fraunces Light | 56 / 64 | Khẩu hiệu trang chủ |
+| Display/56 | Fraunces Light | 56 / 64 | Tiêu đề hiển thị lớn |
 | Heading/40 | Fraunces Regular | 40 / 48 | Tiêu đề trang lớn |
 | Heading/32 | Fraunces Regular | 32 / 40 | Tiêu đề trang |
 | Heading/24 | Fraunces Regular | 24 / 32 | Tiêu đề khối |
@@ -114,15 +117,27 @@ Hai phông, đều có trên Google Fonts và hỗ trợ tiếng Việt: **Fraun
 
 Không có chữ nào nhỏ hơn 12 px. Đoạn văn bài viết rộng tối đa 680 px.
 
+**Kiểu chữ riêng của Trang chủ** (Plus Jakarta Sans, xem [[Trang chủ động|Trang-chu-dong]]):
+
+| Thành phần | Kiểu | Cỡ / chiều cao dòng |
+|---|---|---|
+| Chữ SERELLE khổng lồ (trong Rive) | ExtraBold 800, giãn chữ -4 % | 248 |
+| Logo trên menu | ExtraBold 800, giãn chữ -2 % | 20 / 24 |
+| Menu viên thuốc | SemiBold 600, chữ hoa, giãn chữ 0,06 em | 12 / 16 |
+| Nút "Đặt lịch khám" | SemiBold 600 | 16 / 20 |
+| Câu giới thiệu | Medium 500, giãn chữ -1 % | 24 / 30 (co theo màn hình, tối thiểu 18) |
+| Liên kết "Xem cách đặt lịch" | SemiBold 600, giãn chữ 0,08 em | 12 / 16 |
+| Câu tuyên ngôn | Medium 500, giãn chữ -2 % | 56 / 66 (co theo màn hình, tối thiểu 36) |
+
 ## 4. Khoảng cách, bo góc, bố cục
 
 - **Khoảng cách** chỉ dùng: 4, 8, 12, 16, 24, 32, 48, 64 px.
 - **Bo góc:** sm 6, md 10, lg 16, xl 24, pill (bo tròn hẳn).
-- **Bên bệnh nhân:** menu ngang ở trên (cao 80), nội dung rộng 1200 px căn giữa. Màn đặt khám chia hai cột: nội dung bên trái, thẻ "Lịch khám của bạn" bên phải.
-- **Bên bác sĩ:** sidebar trái rộng 264, nền xanh rừng; thanh trên cùng có ô tìm bệnh nhân.
+- **Bên bệnh nhân:** menu viên thuốc ở trên (cao 80), nội dung rộng 1200 px căn giữa. Màn đặt khám chia hai cột: nội dung bên trái, thẻ "Lịch khám của bạn" bên phải.
+- **Bên bác sĩ:** sidebar trái rộng 264, nền đen (`brand/forest`); thanh trên cùng có ô tìm bệnh nhân.
 - **Thẻ:** nền surface, viền 1 px border/default, bo lg, padding 24 hoặc 32. Không đổ bóng; chỉ modal, menu tài khoản và thông báo nổi (toast) có bóng nhẹ.
 - **Mỗi vùng chỉ một nút chính tô đặc**, các nút khác là nút viền hoặc nút chữ.
-- **Ô đang chọn:** nền sage, viền 1,5 px xanh rừng, kèm dấu check.
+- **Ô đang chọn:** nền sage (xám nhạt), viền 1,5 px màu chính (đen), kèm dấu check. Nút chính là nền đen đặc, nên ô đang chọn và nút chính phải nhìn khác nhau rõ.
 - **Modal** mở giữa màn hình, có nền mờ phía sau, bấm ra ngoài thì đóng. **Toast** hiện ở góc trên bên phải. **Menu tài khoản** thả xuống ngay dưới avatar.
 
 ## 5. Quy tắc câu chữ
@@ -145,26 +160,46 @@ Mọi component nằm ở trang `Foundations & Components`. Nên dựng thành c
 | Radio card, Checkbox, Toggle | Thường và đang chọn |
 | Status chip, Demo chip | Theo bảng màu trạng thái ở mục 2 |
 | Allergy alert | Dị ứng, Chưa khai, Không dị ứng |
-| Header / Khách, Header / Bệnh nhân | Mục đang mở được gạch chân; chuông có số chưa đọc |
+| Header / Khách, Header / Bệnh nhân | Menu viên thuốc, mục đang mở có viền trong 1,5 px; chuông có số chưa đọc |
 | Menu tài khoản | Hồ sơ bệnh nhân, Đăng xuất |
 | Sidebar / Bác sĩ | 6 mục đang mở; thẻ bác sĩ và Đăng xuất ở cuối |
-| Footer | Nền xanh rừng, tranh hàng cây phía trên |
+| Footer | Nền đen, tranh hàng cây phía trên |
 | Stepper | 4 bước đặt khám |
 | Booking summary | Thẻ "Lịch khám của bạn" |
 | Doctor card, Date chip, Time slot | Thẻ bác sĩ có dải ngày; ô ngày; ô khung giờ với 5 trạng thái |
-| Phiếu khám | Phiếu có cuống xanh rừng và số thứ tự lớn |
+| Phiếu khám | Phiếu có cuống đen và số thứ tự lớn |
 | Empty state | Màn trống có tranh hoặc icon, tiêu đề, một câu và một nút |
 | Toast, Modal shell | Thông báo nổi; khung hộp thoại |
-| Logo | Tone Forest (nền sáng), Tone Ivory (nền xanh rừng) |
+| Logo | Tone Forest hiện màu đen (nền sáng), Tone Ivory hiện trắng ngà (nền đen) |
+
+**Menu viên thuốc.** Mỗi mục menu là một viên bo tròn hẳn, cao 36, nền surface, chữ chính; mục đang mở có viền trong 1,5 px màu chính, không đổi kích thước. Logo ở mọi trang trỏ về `/`.
+
+```css
+.nav-pills { display: flex; gap: 6px; }
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 600 12px/16px 'Be Vietnam Pro', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nav-pill[aria-current='page'] { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+```
 
 Icon dùng bộ **Lucide** (`lucide-react`), nét 1,75.
 
 ## 7. Ảnh
 
-- **Tranh màu nước:** đôi bàn tay (trang chủ), hàng cây (trên footer), ảnh bài viết, tranh trang đăng nhập, tranh 4 bước hướng dẫn, tranh màn trống. Đặt trên nền trang với chế độ hòa trộn `multiply` (CSS `mix-blend-mode: multiply`) để nền giấy trắng của tranh hòa vào nền men ngọc.
+- **Tranh màu nước:** hàng cây (trên footer), ảnh bài viết, tranh trang đăng nhập, tranh 4 bước hướng dẫn, tranh màn trống. Đặt trên nền trang với chế độ hòa trộn `multiply` (CSS `mix-blend-mode: multiply`) để nền giấy trắng của tranh hòa vào nền xám trắng. Trang chủ không dùng tranh màu nước.
+- **Ảnh của Trang chủ:** ảnh hai bàn tay và chim bói cá nằm trong tệp `client/public/rive/serelle-home.riv`; ảnh tĩnh dự phòng là `client/public/images/hero-poster.png`. Không dùng `multiply`.
 - **Ảnh chụp:** chân dung 4 bác sĩ, sảnh chờ, phòng khám. Không dùng `multiply`.
 - Lấy ảnh: toàn bộ 18 tệp ảnh nền tảng (logo SVG, 6 ảnh chụp, 9 tranh màu nước, `qr-demo.png`) đã xuất sẵn vào `client/public/images/` (xem bảng đường dẫn ở [[Quy ước mã nguồn|Quy-uoc-ma-nguon]] mục 6).
-- Ảnh bác sĩ và phòng khám là ảnh minh họa cho bản demo, không phải người và nơi có thật.
+- Ảnh bác sĩ và phòng khám là ảnh minh họa cho bản demo, không phải người và nơi có thật. Ảnh bàn tay và chim bói cá trên Trang chủ được tạo bằng AI cho bản demo.
 
 ## 8. Quy ước bổ sung khi dựng màn hình từ Figma
 
@@ -189,7 +224,8 @@ Link mở thẳng khung trong Figma.
 
 | Chức năng | Khung |
 |---|---|
-| P0 | [P0 Trang chủ · Khách](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=283-2), [P0 · Đã đăng nhập](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=283-68), [P0b Hướng dẫn · Khách](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=283-143), [P0b · Đã đăng nhập](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=283-243) |
+| P0 | [H1 Trang chủ · Khách](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=446-2464), [H2 Đang cuộn · Khách](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=446-2541), [H3 Tuyên ngôn · Khách](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=446-2634), [H4 Toàn trang · Khách](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=446-2689), [H1b Trang chủ · Đã đăng nhập](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=446-2771), [H2b Đang cuộn · Đã đăng nhập](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=446-2874), [H3b Tuyên ngôn · Đã đăng nhập](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=446-2993), [H4b Toàn trang · Đã đăng nhập](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=446-3061), [Hero (10 biến thể)](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=444-721), [Nút Đặt lịch khám](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=443-285), [Menu](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=443-317), [Câu giới thiệu](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=443-318) |
+| P0b | [P0b Hướng dẫn · Khách](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=283-143), [P0b · Đã đăng nhập](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=283-243), [Header / Khách](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=280-159), [Header / Bệnh nhân](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=280-411), [Footer](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=280-426) |
 | P1 | [P1 Đăng nhập](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=286-489), [P1a Đăng ký](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=286-547), [P1b Quên mật khẩu](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=286-608), [T3 Đã cập nhật mật khẩu](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=311-2117), [Menu tài khoản](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=291-1872) |
 | P2 | [P2 Hồ sơ bệnh nhân](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=289-1203), [T1 Đã lưu hồ sơ](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=291-1889) |
 | P4, P5 | [P5a Chọn chuyên khoa](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=287-604), [P5b Chọn bác sĩ và giờ khám](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=287-759), [M3 Hồ sơ bác sĩ](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=291-1713), [M4 Chi tiết chuyên khoa](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=291-1789) |
@@ -215,3 +251,15 @@ Link mở thẳng khung trong Figma.
 | D6a | [D6a Danh sách bệnh nhân](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=294-314), [D6a Không tìm thấy](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=294-563) |
 | D5b | [D5b Đơn thuốc đã kê](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=295-683) |
 | D5c | [D5c Kết quả cận lâm sàng](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=295-865), [MD1 Xem ảnh cận lâm sàng](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=295-1046) |
+
+## 10. Trang chủ động (P0)
+
+Trang chủ (`/`) gồm ba phần liền nhau trên nền `#E8E8E6`: menu dính trên cùng, vùng Hero, rồi phần Tuyên ngôn và Footer. Không có khối chuyên khoa, bác sĩ hay bài viết, và chỉ có đúng một nút "Đặt lịch khám".
+
+- **Hero:** chữ SERELLE khổng lồ, hai bàn tay ảnh thật (bác sĩ từ trái, lòng bàn tay úp; bệnh nhân từ phải, lòng bàn tay ngửa) nằm trước chữ, chim bói cá đậu trên nút. Phần hình chạy trong canvas Rive; nút, khẩu hiệu và liên kết là HTML đặt lên trên.
+- **Rê chuột vào nút:** chim bay đi, hai ngón trỏ chỉ vào hai mép nút. **Bấm nút:** hai đầu ngón chạm nút, sau 400 ms chuyển trang.
+- **Cuộn:** hai bàn tay tách ra hai mép, chữ SERELLE mờ dần, rồi hiện câu tuyên ngôn "Mỗi khung giờ chỉ 15 người, để bác sĩ đủ thời gian lắng nghe bạn." từng dòng một, sau cùng là Footer.
+- **Giảm chuyển động** (`prefers-reduced-motion`): đứng yên ở trạng thái thường, tuyên ngôn hiện ngay.
+- **Hai bản:** Khách (nút đến Đăng nhập) và Đã đăng nhập (nút đến bước chọn chuyên khoa).
+
+Cách dựng, API điều khiển Rive, tọa độ và mã mẫu: xem [[Trang chủ động|Trang-chu-dong]].

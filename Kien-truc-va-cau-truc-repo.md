@@ -36,7 +36,7 @@ Bộ công cụ được chọn theo hướng **đơn giản, dễ học**, vì 
 | Truy vấn database | Prisma | Khai báo bảng trong một file, có migration và kiểu TypeScript, dễ viết file dữ liệu mẫu |
 | Xác thực | JWT lưu trong cookie httpOnly, mật khẩu băm bằng bcrypt | Đủ cho hai vai trò, không cần lưu phiên ở máy chủ |
 | Dựng giao diện | React với Vite | Khởi động nhanh, cấu hình ít |
-| Thư viện giao diện | Tailwind CSS | Khai báo bộ màu Men ngọc, kiểu chữ và bo góc thành theme dùng chung, theo [[Thiết kế giao diện\|Thiet-ke-giao-dien]] |
+| Thư viện giao diện | Tailwind CSS | Khai báo bộ màu Giấy và mực, kiểu chữ và bo góc thành theme dùng chung, theo [[Thiết kế giao diện\|Thiet-ke-giao-dien]] |
 | Icon | lucide-react | Cùng bộ icon Lucide dùng trong Figma |
 | Hiển thị bài viết (P18) | react-markdown | Hiển thị nội dung bài viết lưu dạng Markdown |
 | Gửi email | Nodemailer | Phổ biến, đơn giản. Dùng một Gmail riêng của nhóm qua mật khẩu ứng dụng (App Password); trong lúc phát triển cục bộ dùng Mailpit |

@@ -4,7 +4,7 @@
 
 ### 1.1 Bối cảnh
 
-Dự án thuộc môn SE347 – Công nghệ web và ứng dụng, do nhóm 5 thành viên thực hiện. Hệ thống có tên **SERELLE**. Giao diện dùng bộ màu **Men ngọc**: màu chính xanh rừng trên nền xanh men ngọc nhạt. Chi tiết ở [[Thiết kế giao diện|Thiet-ke-giao-dien]].
+Dự án thuộc môn SE347 – Công nghệ web và ứng dụng, do nhóm 5 thành viên thực hiện. Hệ thống có tên **SERELLE**. Giao diện dùng bộ màu **Giấy và mực**: xám trắng và đen, không có màu nhấn ngoài các màu trạng thái. Chi tiết ở [[Thiết kế giao diện|Thiet-ke-giao-dien]].
 
 Chức năng dành cho bệnh nhân tham khảo ứng dụng UMC Care của Bệnh viện Đại học Y Dược TP.HCM. Chức năng dành cho bác sĩ do nhóm đề xuất, vì UMC Care là ứng dụng dành cho người bệnh.
 
@@ -68,7 +68,7 @@ Chi tiết ở [[Quy trình Scrum|Quy-trinh-Scrum]].
 
 **Thanh toán mô phỏng.** Thanh toán không nối cổng thanh toán thật và luôn thành công.
 
-**Ảnh minh họa.** Ảnh bác sĩ, sảnh chờ, phòng khám và tranh màu nước trong thiết kế được tạo bằng AI cho bản demo, không phải người và nơi có thật. Nếu đưa vào dùng thật, phải thay bằng ảnh thật và được người trong ảnh đồng ý.
+**Ảnh minh họa.** Ảnh bác sĩ, sảnh chờ, phòng khám, tranh màu nước, ảnh bàn tay và chim bói cá trên Trang chủ trong thiết kế được tạo bằng AI cho bản demo, không phải người và nơi có thật. Nếu đưa vào dùng thật, phải thay bằng ảnh thật và được người trong ảnh đồng ý.
 
 **Cách trình diễn.** Chạy trên máy trưởng nhóm, không đưa lên mạng. Dữ liệu mẫu có sẵn 10 bệnh nhân có lịch sử khám (xem [[Danh sách API|Danh-sach-API]]). Trên phiếu khám và trang Thông báo có nút gửi thử email nhắc ngay, để không phải chờ đến ngày thật.
 

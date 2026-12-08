@@ -136,6 +136,7 @@ Toàn bộ 22 component giao diện thuần đã có sẵn và export tại `cli
 | Nhóm | Component | Màn hình sử dụng |
 |---|---|---|
 | Thương hiệu & khung | `Logo`, `Header`, `Footer`, `DoctorSidebar` | Khung `Layouts.tsx`, `P0`, `P0b`, `P18`, toàn bộ cổng bác sĩ |
+| Trang chủ động | `HomeHero`, `HomeManifesto` | `P0` (xem [[Trang chủ động\|Trang-chu-dong]]) |
 | Nút & biểu mẫu | `Button`, `Input`, `Select`, `DateField`, `TimeField`, `RadioCard`, `Checkbox`, `Toggle` | Mọi biểu mẫu (`P1`, `P2`, `P6/P7`, `P8`, `P15`, `D3`, `D5`, `D6a`, `D5b`, `D5c`) |
 | Đặt khám & phiếu | `Stepper`, `BookingSummary`, `DoctorCard`, `DateChip`, `TimeSlot`, `ExamTicket` | `P5a`, `P5b`, `P6/P7`, `P8`, `P9`, `M6`, `P10` |
 | Trạng thái & phản hồi | `StatusChip`, `DemoChip`, `AllergyAlert`, `EmptyState`, `Toast` (`useToast`), `Modal` | Toàn bộ màn bệnh nhân và bác sĩ |
@@ -149,8 +150,9 @@ Tất cả ảnh giao diện nền tảng đã xuất sẵn từ Figma (< 400 KB
   - Bác sĩ: `/images/doctors/bs-nguyen-van-an.jpg`, `bs-tran-thi-binh.jpg`, `bs-le-hoang-cuong.jpg`, `bs-hoang-minh-duc.jpg`.
   - Phòng khám: `/images/clinic/sanh-cho.jpg`, `phong-kham.jpg`.
 - **Tranh màu nước (BẮT BUỘC gắn class `mix-blend-multiply` trên nền `bg-canvas` hoặc `bg-surface`):**
-  - `/images/illustrations/doi-ban-tay.png` (`P0`), `hang-cay-footer.png` (`Footer`), `tranh-dang-nhap.png` (`P1`/`P1a`/`P1b`), `tranh-buoc-1.png`..`tranh-buoc-4.png` (`P0b`), `tranh-trong-lich-hen.png` (`P10 Trống`), `tranh-trong-ket-qua.png` (`P13 Trống`).
+  - `/images/illustrations/hang-cay-footer.png` (`Footer`), `tranh-dang-nhap.png` (`P1`/`P1a`/`P1b`), `tranh-buoc-1.png`..`tranh-buoc-4.png` (`P0b`), `tranh-trong-lich-hen.png` (`P10 Trống`), `tranh-trong-ket-qua.png` (`P13 Trống`).
 - **Ảnh QR demo (`P8`):** `/images/qr-demo.png`.
+- **Trang chủ (`P0`):** `/images/hero-poster.png` (ảnh tĩnh dự phòng, KHÔNG dùng `mix-blend-multiply`) và `/rive/serelle-home.riv` (xem [[Trang chủ động|Trang-chu-dong]]).
 - Ảnh bìa bài viết (`client/public/images/articles/*.jpg`) thuộc phạm vi `SE-65`.
 
 ### 6.6 Quy tắc hiển thị 11 mã lỗi nghiệp vụ và lỗi phiên `401`/`403`/`404`
@@ -200,5 +202,5 @@ Khớp mục "Định nghĩa 'xong'" trong [[Quy trình Scrum|Quy-trinh-Scrum]],
 1. Đáp ứng đủ tiêu chí chấp nhận (Acceptance Criteria) ghi trong ticket Jira và khớp [[Danh sách API|Danh-sach-API]].
 2. Qua toàn bộ kiểm tra tự động: `npm run lint`, `npm run typecheck`, `npm run build`, `npm test`, và CI trên Pull Request xanh.
 3. Đã kiểm thử thủ công theo kịch bản sử dụng chính và các trường hợp lỗi liên quan (không có lỗi nghiêm trọng trong Console).
-4. Với việc `Giao diện`: hiển thị đúng khung Figma (bố cục, màu Men ngọc, chữ, câu chữ) ở cả chiều rộng **1440 px** và **1280 px**.
+4. Với việc `Giao diện`: hiển thị đúng khung Figma (bố cục, màu Giấy và mực, chữ, câu chữ) ở cả chiều rộng **1440 px** và **1280 px**.
 5. Được ít nhất một thành viên khác review và gộp vào `main` bằng squash merge.
