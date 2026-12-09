@@ -26,7 +26,7 @@ Tên biến `brand/forest`, `brand/sage`, `brand/jade` được giữ từ bản
 
 | Biến Figma | Mã màu (mode Sáng) | Dùng cho |
 |---|---|---|
-| color/brand/forest | #111111 | Mực: nút chính, chữ tiêu đề, logo, vòng ô đang chọn, cuống phiếu khám |
+| color/brand/forest | #111111 | Mực: nút chính, chữ tiêu đề, logo, vòng ô đang chọn |
 | color/brand/forest-hover | #2B2B29 | Nút chính khi rê chuột |
 | color/brand/forest-raised | #2B2B29 | Đường kẻ trên nền đen |
 | color/brand/sage | #F8F9FF | Nền phụ của ô và mục đang chọn. Chỉ hơn trắng 1,05 lần nên luôn đi cùng viền mực 1,5 px |
@@ -168,7 +168,7 @@ Mọi component nằm ở trang `Foundations & Components`. Nên dựng thành c
 | Doctor card, Time slot | Thẻ bác sĩ (bấm cả thẻ là chọn, không có huy hiệu "Đang chọn"; khung giờ xếp 2 cột); ô khung giờ với 5 trạng thái: Còn chỗ, Sắp đầy, Hết chỗ, Đã qua, Đang chọn |
 | `v4/Lịch tháng`, `v4/Ngày lịch` | Lịch chọn ngày ở bước Lịch khám; ô ngày có 4 trạng thái: Thường, Hôm nay, Đang chọn, Không khả dụng |
 | Date chip | Thành phần cũ, không còn dùng ở P5b; giữ trong file Figma |
-| Phiếu khám | Phiếu có cuống đen và số thứ tự lớn |
+| Phiếu khám | Phiếu có cuống bên trái nền xanh tím nhạt `#E6EAFF` (chữ mực) và số thứ tự lớn. Màu cuống gán trực tiếp trong Figma, chưa có biến |
 | Empty state | Màn trống có tranh hoặc icon, tiêu đề, một câu và một nút |
 | Toast, Modal shell | Thông báo nổi (ba loại: Thành công, Thông tin, Lỗi); khung hộp thoại |
 | Logo | Tone Forest hiện màu đen (nền sáng), Tone Ivory hiện trắng ngà (nền đen) |
