@@ -102,10 +102,10 @@ Tên bảng là tên model Prisma. Long tạo các bảng này khi khởi tạo 
 | # | Điểm | Đã chốt | Việc liên quan |
 |---|---|---|---|
 | 5.1 | Cột "chẩn đoán" ở D3, D6, D6a, D5b | Không thêm ô mới. Chỗ nào ghi chẩn đoán thì hiện dòng đầu tiên của "Kết quả khám và điều trị", cắt còn tối đa 80 ký tự và thêm "…" nếu dài hơn. Trong API, trường này tên là `summary` | SE-69, SE-51, SE-71, SE-81, SE-83 |
-| 5.2 | Số thứ tự | Cấp khi thanh toán thành công. Phiếu chờ thanh toán chưa có số và hiện "—". Số của phiếu đã hủy không cấp lại | SE-43, SE-45, SE-53 |
+| 5.2 | Số thứ tự | Cấp khi thanh toán thành công. Đếm liên tục theo từng bác sĩ trong từng ngày, qua mọi khung giờ, bắt đầu từ 1, theo thứ tự thanh toán thành công (không đánh lại từ 1 ở mỗi khung giờ). Phiếu chờ thanh toán chưa có số và hiện "—". Số của phiếu đã hủy không cấp lại | SE-43, SE-45, SE-53 |
 | 5.3 | Con số "x/15" | **Phía bệnh nhân (P4, P5):** đếm phiếu chờ thanh toán và phiếu đã thanh toán, vì cả hai đều giữ chỗ; đây là con số quyết định Hết chỗ. **Phía bác sĩ (D1 `todayCount`, D2, D3):** chỉ đếm phiếu đã thanh toán. Danh sách bệnh nhân ở D3 chỉ hiện phiếu đã thanh toán | SE-37, SE-49, SE-51 |
 | 5.4 | "Lần khám trước" ở D3 và D5 | Lượt khám có kết quả gần nhất của bệnh nhân với bất kỳ bác sĩ nào, **không tính lượt đang mở**. Ảnh của lượt đó xem được theo 5.9 | SE-51, SE-69 |
-| 5.5 | Ngày cả 4 khung giờ đều hết chỗ | Khóa ô ngày trong dải ngày, ghi "Hết chỗ" | SE-35, SE-34 |
+| 5.5 | Bác sĩ hết lịch trong một ngày | Bác sĩ không còn khung giờ nào chọn được trong ngày đó (cả 4 khung đều Hết chỗ hoặc Đã qua) thì không có trong danh sách bác sĩ của ngày đó (`GET /api/specialties/:id/doctors?date=`). Ô ngày trên lịch không bị khóa vì lý do hết chỗ | SE-37, SE-35, SE-34 |
 | 5.6 | Lượt "Hoàn tất" chưa có kết quả | Không hiện ở P13. P13 chỉ hiện lượt đã có kết quả | SE-59 |
 | 5.7 | Nguồn thuốc của nhắc uống thuốc | Lấy từ đơn thuốc của lượt khám đang xem ở P13: nút "Bật nhắc uống thuốc" mang theo lượt khám đó. Nếu thêm nhắc ngay ở trang Thông báo thì dùng `latestPrescription` trả về từ `GET /api/me/medication-reminders`: đơn thuốc của lượt khám gần nhất **có kê thuốc**. Không có đơn nào thì ẩn nút thêm | SE-61, SE-60, SE-58 |
 | 5.8 | Giờ gửi email nhắc | Nhắc lịch khám và nhắc tái khám gửi lúc 08:00 sáng hôm trước, giờ Việt Nam. Nhắc uống thuốc gửi đúng phút đã đặt | SE-57, SE-61, SE-69 |
@@ -130,7 +130,7 @@ Tên bảng là tên model Prisma. Long tạo các bảng này khi khởi tạo 
 | 5.27 | Ngày được đổi trạng thái lượt khám | Bác sĩ chỉ đổi được trạng thái của lượt khám **hôm nay**. Ngày khác trả `VALIDATION_ERROR`. Lưu kết quả ở D5 vẫn chuyển lượt khám sang `COMPLETED` với mọi ngày | SE-67, SE-66, SE-69 |
 | 5.28 | Đổi ngày tái khám | Chặn gửi trùng theo bộ ba: phiếu, loại email và ngày tái khám. Bác sĩ đổi sang ngày mới thì hệ thống gửi email và tạo thông báo lịch tái khám mới. Email nhắc trước 1 ngày theo ngày mới | SE-69, SE-57, SE-76 |
 | 5.29 | Thông tin phòng khám và tài khoản nhận tiền | Lưu thành hằng số trong file cấu hình ở `server/`, không có bảng riêng. Địa chỉ phòng khám dùng địa chỉ UIT | SE-43, SE-45, SE-63 |
-| 5.30 | Dải ngày ở P4 | Từ hôm nay đến hôm nay cộng 30 ngày, tính cả hai đầu, chỉ Thứ 2 đến Thứ 6 | SE-35 |
+| 5.30 | Lịch chọn ngày ở P4 | Từ hôm nay đến hôm nay cộng 30 ngày, tính cả hai đầu, chỉ Thứ 2 đến Thứ 6. Giao diện tự tính để làm mờ các ô ngày không chọn được; máy chủ kiểm lại và trả `DATE_NOT_ALLOWED` | SE-35, SE-34 |
 | 5.31 | Giá trị mặc định | `GET /api/doctor/schedule` thiếu `weekStart` thì lấy Thứ 2 của tuần hiện tại. `GET /api/doctor/appointments` thiếu `date` thì lấy hôm nay. `GET /api/appointments` thiếu `status` thì lấy `ALL` | SE-49, SE-51, SE-53 |
 | 5.32 | `user.hasProfile` | Bệnh nhân: `true` khi đã có hồ sơ. Bác sĩ: luôn `true` | SE-31 |
 | 5.33 | Phiếu đã hủy | `visitStatus` chuyển về `null`, giữ nguyên số thứ tự. Ở P10, phiếu đã hủy vẫn xếp nhóm theo ngày khám (ngày tương lai nằm ở Sắp tới) | SE-55, SE-53 |
@@ -183,16 +183,14 @@ Dòng tiêu đề của mỗi chức năng ghi việc Máy chủ làm API và vi
 
 **P4 · Chọn ngày khám** · Máy chủ SE-35 (Thanh Minh) · Giao diện SE-34 (Mạnh)
 
-| API | Gửi lên | Trả về | Lỗi riêng |
-|---|---|---|---|
-| `GET /api/doctors/:doctorId/dates` | | 200 `[{ date, selectable, reason }]`: các ngày Thứ 2 đến Thứ 6 trong 30 ngày tới. `reason` là `null`, `ALL_SLOTS_PASSED` hoặc `FULL` | `NOT_FOUND` |
+Không có API riêng cho dải ngày. Lịch tháng do giao diện tự dựng theo mục 5.30. Chọn ngày xong, giao diện gọi `GET /api/specialties/:id/doctors?date=` (xem P5 bên dưới). Phần máy chủ của P4 là hàm kiểm tra ngày khám dùng chung (trả `DATE_NOT_ALLOWED`) và phần lọc bác sĩ còn lịch theo ngày mà API bác sĩ của P5 gọi.
 
 **P5 · Chuyên khoa, bác sĩ, khung giờ** · Máy chủ SE-37 (Thịnh) · Giao diện SE-36 (Mạnh)
 
 | API | Gửi lên | Trả về | Lỗi riêng |
 |---|---|---|---|
 | `GET /api/specialties` · Công khai | | 200 `[{ id, name, shortDescription, price, scope, note, doctors: [{ id, fullName, title, room }] }]`, đủ dữ liệu cho hộp M4 | |
-| `GET /api/specialties/:id/doctors` · Công khai | | 200 `[{ id, fullName, title, avatarUrl, room, floor, experience, scopeText, tags, price }]`, đủ dữ liệu cho hộp M3 | `NOT_FOUND` |
+| `GET /api/specialties/:id/doctors?date=` · Công khai | | 200 `[{ id, fullName, title, avatarUrl, room, floor, experience, scopeText, tags, price }]`, đủ dữ liệu cho hộp M3. `date` (`YYYY-MM-DD`) là tùy chọn: có `date` thì chỉ trả bác sĩ còn lịch ngày đó (mục 5.5), không có thì trả mọi bác sĩ của khoa | `NOT_FOUND`, `DATE_NOT_ALLOWED` |
 | `GET /api/doctors/:doctorId/slots?date=` | | 200 `[{ timeSlot, booked, capacity, remaining, state }]` | `DATE_NOT_ALLOWED` |
 | `POST /api/appointments` | doctorId, date, timeSlot, hasInsurance | 201 `Appointment` ở trạng thái chờ thanh toán | `TOO_MANY_PENDING`, `SLOT_FULL`, `DUPLICATE_BOOKING`, `SLOT_PASSED`, `DATE_NOT_ALLOWED`, `PROFILE_REQUIRED` |
 

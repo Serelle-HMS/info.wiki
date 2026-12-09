@@ -96,8 +96,7 @@ Mọi màn hình dùng thống nhất cùng một `queryKey` cho mỗi tài nguy
 | Hồ sơ bệnh nhân (`GET /api/me/profile`) | `['me', 'profile']` | `PUT /api/me/profile` (cùng `['auth', 'me']`) |
 | Danh sách tỉnh/thành (`GET /api/locations/provinces`) | `['locations', 'provinces']` | Không cần (dữ liệu tĩnh, đặt `staleTime: Infinity`) |
 | Danh sách chuyên khoa (`GET /api/specialties`) | `['specialties']` | Không cần (tĩnh theo phiên) |
-| Bác sĩ theo khoa (`GET /api/specialties/:id/doctors`) | `['specialties', specialtyId, 'doctors']` | Không cần |
-| Dải ngày bác sĩ (`GET /api/doctors/:id/dates`) | `['doctors', doctorId, 'dates']` | `POST /api/appointments`, `POST /api/appointments/:id/cancel` |
+| Bác sĩ theo khoa (`GET /api/specialties/:id/doctors?date=`) | `['specialties', specialtyId, 'doctors', date]` (chưa chọn ngày thì bỏ phần tử cuối) | `POST /api/appointments`, `POST /api/appointments/:id/cancel` |
 | Khung giờ bác sĩ (`GET /api/doctors/:id/slots?date=`) | `['doctors', doctorId, 'slots', date]` | `POST /api/appointments`, `POST /api/appointments/:id/cancel` |
 | Chi tiết một phiếu (`GET /api/appointments/:id`) | `['appointments', id]` | `POST /api/appointments/:id/pay`, `POST /api/appointments/:id/cancel` |
 | Thông tin thanh toán (`GET /api/appointments/:id/payment-info`) | `['appointments', id, 'payment-info']` | `POST /api/appointments/:id/pay` |
@@ -138,7 +137,7 @@ Toàn bộ 22 component giao diện thuần đã có sẵn và export tại `cli
 | Thương hiệu & khung | `Logo`, `Header`, `Footer`, `DoctorSidebar` | Khung `Layouts.tsx`, `P0`, `P0b`, `P18`, toàn bộ cổng bác sĩ |
 | Trang chủ động | `HomeHero`, `HomeManifesto` | `P0` (xem [[Trang chủ động\|Trang-chu-dong]]) |
 | Nút & biểu mẫu | `Button`, `Input`, `Select`, `DateField`, `TimeField`, `RadioCard`, `Checkbox`, `Toggle` | Mọi biểu mẫu (`P1`, `P2`, `P6/P7`, `P8`, `P15`, `D3`, `D5`, `D6a`, `D5b`, `D5c`) |
-| Đặt khám & phiếu | `Stepper`, `BookingSummary`, `DoctorCard`, `DateChip`, `TimeSlot`, `ExamTicket` | `P5a`, `P5b`, `P6/P7`, `P8`, `P9`, `M6`, `P10` |
+| Đặt khám & phiếu | `Stepper`, `BookingSummary`, `DoctorCard`, `DateChip` (không còn dùng ở `P5b` từ 09/12; lịch tháng dựng theo Figma `v4/Lịch tháng`), `TimeSlot`, `ExamTicket` | `P5a`, `P5b`, `P6/P7`, `P8`, `P9`, `M6`, `P10` |
 | Trạng thái & phản hồi | `StatusChip`, `DemoChip`, `AllergyAlert`, `EmptyState`, `Toast` (`useToast`), `Modal` | Toàn bộ màn bệnh nhân và bác sĩ |
 
 ### 6.5 Ảnh tĩnh (`client/public/images/`) và quy tắc `mix-blend-multiply`
@@ -150,7 +149,7 @@ Tất cả ảnh giao diện nền tảng đã xuất sẵn từ Figma (< 400 KB
   - Bác sĩ: `/images/doctors/bs-nguyen-van-an.jpg`, `bs-tran-thi-binh.jpg`, `bs-le-hoang-cuong.jpg`, `bs-hoang-minh-duc.jpg`.
   - Phòng khám: `/images/clinic/sanh-cho.jpg`, `phong-kham.jpg`.
 - **Tranh màu nước (BẮT BUỘC gắn class `mix-blend-multiply` trên nền `bg-canvas` hoặc `bg-surface`):**
-  - `/images/illustrations/hang-cay-footer.png` (`Footer`), `tranh-dang-nhap.png` (`P1`/`P1a`/`P1b`), `tranh-buoc-1.png`..`tranh-buoc-4.png` (`P0b`), `tranh-trong-lich-hen.png` (`P10 Trống`), `tranh-trong-ket-qua.png` (`P13 Trống`).
+  - `/images/illustrations/hang-cay-footer.png` (`Footer` trên Figma hiện không dùng tranh này), `tranh-dang-nhap.png` (`P1`/`P1a`/`P1b`), `tranh-buoc-1.png`..`tranh-buoc-4.png` (`P0b`), `tranh-trong-lich-hen.png` (`P10 Trống`), `tranh-trong-ket-qua.png` (`P13 Trống`).
 - **Ảnh QR demo (`P8`):** `/images/qr-demo.png`.
 - **Trang chủ (`P0`):** `/images/hero-poster.png` (ảnh tĩnh dự phòng, KHÔNG dùng `mix-blend-multiply`) và `/rive/serelle-home.riv` (xem [[Trang chủ động|Trang-chu-dong]]).
 - Ảnh bìa bài viết (`client/public/images/articles/*.jpg`) thuộc phạm vi `SE-65`.
@@ -161,16 +160,17 @@ Hiển thị lỗi trường biểu mẫu (`err.fields`) ngay dưới từng ô 
 
 | Mã lỗi | HTTP | Màn hình | Cách hiển thị thống nhất |
 |---|---|---|---|
-| `SLOT_FULL` | 409 | `P6/P7` (`SE-38`) | Hộp cảnh báo `bg-danger-bg text-danger-text` trên nút xác nhận + nút `"Chọn khung giờ khác"` về `P5b` |
+| `SLOT_FULL` | 409 | `P6/P7` (`SE-38`) | Hộp thoại `M7` "Khung giờ này đã hết chỗ": nút chính `"Chọn giờ khác"` quay về `P5b-2`, nút phụ `"Đóng"` |
 | `DUPLICATE_BOOKING` | 409 | `P6/P7` (`SE-38`) | Hộp cảnh báo `bg-danger-bg` ngay trên nút xác nhận (hiện nguyên `err.message`) |
 | `TOO_MANY_PENDING` | 409 | `P6/P7` (`SE-38`) | Hộp cảnh báo `bg-danger-bg` kèm link `"Xem lịch hẹn"` (`/lich-hen`) |
 | `SLOT_PASSED` | 400 | `P6/P7` (`SE-38`), `P8` (`SE-42`) | Hộp cảnh báo `bg-danger-bg` + khóa nút thanh toán (`P8`) hoặc quay về `P5b` (`P6/P7`) |
 | `DATE_NOT_ALLOWED` | 400 | `P5b`, `P6/P7`, `P8` | Hộp cảnh báo `bg-danger-bg` hoặc `Toast` tone `error` |
 | `PROFILE_REQUIRED` | 403 | `P5a`, `P6/P7` (`SE-36`, `SE-38`) | Chuyển sang `/ho-so` (`P2`) kèm `Toast` info `"Vui lòng tạo hồ sơ bệnh nhân trước khi đặt khám."` |
 | `EMAIL_TAKEN` | 409 | `P1a` (`SE-30`) | `Input.error` ngay dưới ô Email |
-| `INVALID_CREDENTIALS` | 401 | `P1` (`SE-30`) | Hộp lỗi `bg-danger-bg` ngay trên nút `"Đăng nhập"` |
+| `INVALID_CREDENTIALS` | 401 | `P1` (`SE-30`) | Ô nhập ở trạng thái `Error` kèm dòng `Caption/12` màu `danger-text` `"Email hoặc mật khẩu không đúng."` ngay dưới ô mật khẩu (khung `P1 · Đăng nhập · Sai mật khẩu`) |
 | `FILE_INVALID` | 400 | `D5` (`SE-68`) | Dòng lỗi `text-danger-text text-caption-12` dưới khung kéo thả ảnh + `Toast` error |
 | `NOT_CANCELLABLE` | 409 | `M1`/`M1b`/`M1c` (`SE-54`) | `Toast` error + đóng modal và làm mới lại danh sách lịch hẹn |
+| `INTERNAL_ERROR` | 500 | Mọi màn | `Toast` tone `error` (khung `T6`): `"Có lỗi xảy ra"`, `"Hệ thống chưa xử lý được yêu cầu. Vui lòng thử lại sau."` |
 | `401` / `403` / `404` | 401/403/404 | Mọi trang cần đăng nhập | `401` đã được `UnauthorizedSessionBridge` xử lý tự động về `/dang-nhap` + Toast `"Phiên đăng nhập đã hết hạn"`; `403`/`404` tài nguyên hiện `EmptyState` kèm nút quay về trang chính |
 
 ### 6.7 Quy tắc trạng thái màn hình
