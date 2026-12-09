@@ -148,8 +148,8 @@ Tất cả ảnh giao diện nền tảng đã xuất sẵn từ Figma (< 400 KB
 - **Ảnh chụp (KHÔNG dùng `mix-blend-multiply`):**
   - Bác sĩ: `/images/doctors/bs-nguyen-van-an.jpg`, `bs-tran-thi-binh.jpg`, `bs-le-hoang-cuong.jpg`, `bs-hoang-minh-duc.jpg`.
   - Phòng khám: `/images/clinic/sanh-cho.jpg`, `phong-kham.jpg`.
-- **Tranh màu nước (BẮT BUỘC gắn class `mix-blend-multiply` trên nền `bg-canvas` hoặc `bg-surface`):**
-  - `/images/illustrations/hang-cay-footer.png` (`Footer` trên Figma hiện không dùng tranh này), `tranh-dang-nhap.png` (`P1`/`P1a`/`P1b`), `tranh-buoc-1.png`..`tranh-buoc-4.png` (`P0b`), `tranh-trong-lich-hen.png` (`P10 Trống`), `tranh-trong-ket-qua.png` (`P13 Trống`).
+- **Tranh màu nước (đã xuất sẵn, hiện không màn nào dùng; nếu dùng lại thì BẮT BUỘC gắn class `mix-blend-multiply` trên nền `bg-canvas` hoặc `bg-surface`):**
+  - `/images/illustrations/hang-cay-footer.png`, `tranh-dang-nhap.png`, `tranh-buoc-1.png`..`tranh-buoc-4.png`, `tranh-trong-lich-hen.png`, `tranh-trong-ket-qua.png`. Figma hiện không dùng tranh nào ở Footer, Đăng nhập (`P1`, `P1a`, `P1b`), Hướng dẫn (`P0b`) hay màn trống (`P10 Trống`, `P13 Trống`).
 - **Ảnh QR demo (`P8`):** `/images/qr-demo.png`.
 - **Trang chủ (`P0`):** `/images/hero-poster.png` (ảnh tĩnh dự phòng, KHÔNG dùng `mix-blend-multiply`) và `/rive/serelle-home.riv` (xem [[Trang chủ động|Trang-chu-dong]]).
 - Ảnh bìa bài viết (`client/public/images/articles/*.jpg`) thuộc phạm vi `SE-65`.
@@ -177,7 +177,7 @@ Hiển thị lỗi trường biểu mẫu (`err.fields`) ngay dưới từng ô 
 
 Mọi màn hình có gọi API đều phải xử lý đủ 3 trạng thái ngoài trạng thái có dữ liệu:
 1. **Đang tải:** skeleton hoặc spinner gọn trong vùng nội dung; nút gửi biểu mẫu bật `isLoading`.
-2. **Trống:** dùng component `EmptyState` (có tranh `mix-blend-multiply` cho `P10 Trống`, `P13 Trống`, hoặc vòng icon `64px` cho tab/danh sách rỗng và tìm không thấy).
+2. **Trống:** dùng component `EmptyState` (khung thẻ có tiêu đề, một câu và một nút, không có tranh, cho `P10 Trống`, `P13 Trống`; vòng icon `64px` cho tab/danh sách rỗng và tìm không thấy).
 3. **Lỗi tải API:** khung lỗi rõ ràng bằng tiếng Việt kèm nút `"Thử lại"` gọi `refetch()`.
 
 ### 6.8 Quy tắc nút Sprint 2 trên màn hình Sprint 1

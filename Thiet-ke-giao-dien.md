@@ -20,7 +20,7 @@ Trang này là nơi người làm việc **Giao diện** tra cứu khi dựng m�
 
 ## 2. Bộ màu Giấy và mực
 
-Cả web dùng một tông trắng và đen. Bộ biến `SERELLE Tokens` có hai mode: **`Sáng`** cho mọi màn chức năng (nền trắng) và **`Light`** cho Trang chủ (nền xám trắng `#E8E8E6`, xem [[Trang chủ động|Trang-chu-dong]]). Bảng dưới ghi giá trị mode `Sáng`; giá trị trong file Figma là sự thật. Không có màu nhấn: điểm nhấn chỉ là độ đậm và cỡ chữ. Màu trạng thái (xanh lá, vàng, đỏ) giữ nguyên vì mang ý nghĩa. Không dùng xanh dương, xám lạnh hay bảng màu mặc định của Tailwind. Mọi màu trong Figma đều là biến, tên biến dưới đây trùng với Figma.
+Cả web dùng một tông trắng và đen. Bộ biến `SERELLE Tokens` có hai mode: **`Sáng`** cho mọi màn chức năng (nền trắng) và **`Light`** cho Trang chủ (nền xám trắng `#E8E8E6`, xem [[Trang chủ động|Trang-chu-dong]]). Bảng dưới ghi giá trị mode `Sáng`; giá trị trong file Figma là sự thật. Không có màu nhấn: điểm nhấn chỉ là độ đậm và cỡ chữ. Màu trạng thái (xanh lá, vàng, đỏ) giữ nguyên vì mang ý nghĩa. Không dùng xám lạnh hay bảng màu mặc định của Tailwind. Xanh dương chỉ xuất hiện ở nền cuống Phiếu khám (`#E6EAFF`, xanh tím nhạt). Mọi màu trong Figma đều là biến, trừ màu cuống Phiếu khám đang gán trực tiếp; tên biến dưới đây trùng với Figma.
 
 Tên biến `brand/forest`, `brand/sage`, `brand/jade` được giữ từ bản trước để code không phải đổi tên; giá trị hiện là mực (đen) và trắng pha xanh rất nhạt.
 
@@ -169,7 +169,7 @@ Mọi component nằm ở trang `Foundations & Components`. Nên dựng thành c
 | `v4/Lịch tháng`, `v4/Ngày lịch` | Lịch chọn ngày ở bước Lịch khám; ô ngày có 4 trạng thái: Thường, Hôm nay, Đang chọn, Không khả dụng |
 | Date chip | Thành phần cũ, không còn dùng ở P5b; giữ trong file Figma |
 | Phiếu khám | Phiếu có cuống bên trái nền xanh tím nhạt `#E6EAFF` (chữ mực) và số thứ tự lớn. Màu cuống gán trực tiếp trong Figma, chưa có biến |
-| Empty state | Màn trống có tranh hoặc icon, tiêu đề, một câu và một nút |
+| Empty state | Màn trống là khung thẻ có tiêu đề, một câu và một nút, không có tranh; tab hoặc danh sách rỗng dùng vòng icon |
 | Toast, Modal shell | Thông báo nổi (ba loại: Thành công, Thông tin, Lỗi); khung hộp thoại |
 | Logo | Tone Forest hiện màu đen (nền sáng), Tone Ivory hiện trắng ngà (nền đen) |
 
@@ -196,10 +196,10 @@ Icon dùng bộ **Lucide** (`lucide-react`), nét 1,75.
 
 ## 7. Ảnh
 
-- **Tranh màu nước:** ảnh bài viết, tranh trang đăng nhập, tranh 4 bước hướng dẫn, tranh màn trống (hàng cây phía trên footer không còn trong thiết kế). Đặt trên nền trang với chế độ hòa trộn `multiply` (CSS `mix-blend-mode: multiply`) để nền giấy trắng của tranh hòa vào nền trang. Trang chủ không dùng tranh màu nước.
+- **Tranh màu nước:** hiện không màn nào trong Figma dùng, kể cả Trang chủ. Đăng nhập, Hướng dẫn đặt lịch, Bài viết và các màn trống chỉ có chữ và thẻ; hàng cây phía trên footer cũng không còn trong thiết kế. Chín tệp tranh đã xuất sẵn vào `client/public/images/illustrations/` nhưng chưa dùng. Nếu dùng lại thì đặt trên nền trang với chế độ hòa trộn `multiply` (CSS `mix-blend-mode: multiply`) để nền giấy trắng của tranh hòa vào nền trang.
 - **Ảnh của Trang chủ:** ảnh hai bàn tay và chim bói cá nằm trong tệp `client/public/rive/serelle-home.riv`; ảnh tĩnh dự phòng là `client/public/images/hero-poster.png`. Không dùng `multiply`.
 - **Ảnh chụp:** chân dung 4 bác sĩ, sảnh chờ, phòng khám. Không dùng `multiply`.
-- Lấy ảnh: toàn bộ 18 tệp ảnh nền tảng (logo SVG, 6 ảnh chụp, 9 tranh màu nước, `qr-demo.png`) đã xuất sẵn vào `client/public/images/` (xem bảng đường dẫn ở [[Quy ước mã nguồn|Quy-uoc-ma-nguon]] mục 6).
+- Lấy ảnh: toàn bộ 18 tệp ảnh nền tảng (logo SVG, 6 ảnh chụp, 9 tranh màu nước chưa dùng, `qr-demo.png`) đã xuất sẵn vào `client/public/images/` (xem bảng đường dẫn ở [[Quy ước mã nguồn|Quy-uoc-ma-nguon]] mục 6).
 - Ảnh bác sĩ và phòng khám là ảnh minh họa cho bản demo, không phải người và nơi có thật. Ảnh bàn tay và chim bói cá trên Trang chủ được tạo bằng AI cho bản demo.
 
 ## 8. Quy ước bổ sung khi dựng màn hình từ Figma

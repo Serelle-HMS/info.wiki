@@ -68,7 +68,7 @@ Chi tiết ở [[Quy trình Scrum|Quy-trinh-Scrum]].
 
 **Thanh toán mô phỏng.** Thanh toán không nối cổng thanh toán thật và luôn thành công.
 
-**Ảnh minh họa.** Ảnh bác sĩ, sảnh chờ, phòng khám, tranh màu nước, ảnh bàn tay và chim bói cá trên Trang chủ trong thiết kế được tạo bằng AI cho bản demo, không phải người và nơi có thật. Nếu đưa vào dùng thật, phải thay bằng ảnh thật và được người trong ảnh đồng ý.
+**Ảnh minh họa.** Ảnh bác sĩ, sảnh chờ, phòng khám, ảnh bàn tay và chim bói cá trên Trang chủ trong thiết kế được tạo bằng AI cho bản demo, không phải người và nơi có thật. Nếu đưa vào dùng thật, phải thay bằng ảnh thật và được người trong ảnh đồng ý.
 
 **Cách trình diễn.** Chạy trên máy trưởng nhóm, không đưa lên mạng. Dữ liệu mẫu có sẵn 10 bệnh nhân có lịch sử khám (xem [[Danh sách API|Danh-sach-API]]). Trên phiếu khám và trang Thông báo có nút gửi thử email nhắc ngay, để không phải chờ đến ngày thật.
 
