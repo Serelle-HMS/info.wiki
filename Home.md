@@ -5,14 +5,14 @@ Dự án nhóm môn **SE347 – Công nghệ web và ứng dụng**. Đây là w
 | Mục | Nội dung |
 |---|---|
 | Tên hệ thống | SERELLE |
-| Vai trò người dùng | Bệnh nhân, Bác sĩ |
-| Phạm vi | 25 chức năng: 16 của bệnh nhân, 9 của bác sĩ |
+| Vai trò người dùng | Bệnh nhân, Bác sĩ, Quản trị viên |
+| Phạm vi | 32 chức năng: 16 của bệnh nhân, 9 của bác sĩ, 7 của quản trị viên |
 | Công nghệ | TypeScript, React, Node.js, PostgreSQL |
-| Quy trình | Scrum, 2 sprint |
-| Thời gian code | Sprint 1 đến 10/12/2026, Sprint 2 từ 11/12 đến 17/12/2026, đệm đến hạn 21/12/2026 |
-| Thiết kế | Figma, bộ màu Giấy và mực (3 trang: `Foundations & Components`, `Luồng bệnh nhân`, `Luồng bác sĩ`). Xem [[Thiết kế giao diện|Thiet-ke-giao-dien]] |
+| Quy trình | Scrum, 3 sprint |
+| Thời gian code | Sprint 1 đến 10/12/2026, Sprint 2 từ 11/12 đến 17/12/2026, đệm đến 21/12/2026, Sprint 3 (cổng quản trị) từ 22/12 đến 25/12/2026. Báo cáo ngày 28/12/2026 |
+| Thiết kế | Figma, bộ màu Giấy và mực cho bệnh nhân và bác sĩ, bộ màu riêng cho cổng quản trị (4 trang: `Foundations & Components`, `Luồng bệnh nhân`, `Luồng bác sĩ`, `Luồng Admin`). Xem [[Thiết kế giao diện|Thiet-ke-giao-dien]] |
 | Công cụ | Jira (project SE), GitHub (mã nguồn ở repo `web`) |
-| Trạng thái | Nền tảng đã khởi tạo ngày 03/12/2026. Sprint 1 đang code. |
+| Trạng thái | Nền tảng đã khởi tạo ngày 03/12/2026. Sprint 3 (cổng quản trị) đang code. |
 
 ## Mục lục
 

@@ -1,17 +1,18 @@
 # Thiết kế giao diện
 
-Trang này là nơi người làm việc **Giao diện** tra cứu khi dựng màn hình: lấy màu, chữ, khoảng cách và link khung Figma của từng chức năng. Thiết kế hoàn tất ngày 02/12/2026; bộ màu **Giấy và mực** và **Trang chủ động** được cập nhật ngày 08/12/2026; luật phong cách **v4** (một họ phông, nút ba cỡ, chip chấm và chữ, nền trắng) và luồng chọn lịch mới (ngày, rồi bác sĩ, rồi giờ) được cập nhật ngày 09/12/2026. Người làm giao diện **không tự thiết kế lại** bố cục, màu hay câu chữ.
+Trang này là nơi người làm việc **Giao diện** tra cứu khi dựng màn hình: lấy màu, chữ, khoảng cách và link khung Figma của từng chức năng. Thiết kế hoàn tất ngày 02/12/2026; bộ màu **Giấy và mực** và **Trang chủ động** được cập nhật ngày 08/12/2026; luật phong cách **v4** (một họ phông, nút ba cỡ, chip chấm và chữ, nền trắng) và luồng chọn lịch mới (ngày, rồi bác sĩ, rồi giờ) được cập nhật ngày 09/12/2026; **cổng quản trị** (mục 11) được bổ sung ngày 22/12/2026. Người làm giao diện **không tự thiết kế lại** bố cục, màu hay câu chữ.
 
 ## 1. Nguồn thiết kế
 
 - File Figma: [Serelle UX/UI prototype](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype)
-- File gồm ba trang:
+- File gồm bốn trang:
 
 | Trang Figma | Nội dung |
 |---|---|
 | [Foundations & Components](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=276-2) | Biến màu, kiểu chữ, logo, icon, component |
 | [Luồng bệnh nhân](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=276-3) | Mọi màn của khách và bệnh nhân |
 | [Luồng bác sĩ](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=276-4) | Mọi màn của bác sĩ |
+| [Luồng Admin](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=814-576) | Mọi màn của quản trị viên (mục 11) |
 
 - Prototype bấm thử được: luồng "Luồng bệnh nhân" bắt đầu ở P0 Khách. Bác sĩ không có màn đăng nhập riêng mà dùng chung P1 (khung D0 đã lưu trữ, không code).
 - **Phân xử khi khác nhau:** về giao diện thì theo Figma, về nghiệp vụ thì theo [[Danh sách chức năng|Danh-sach-chuc-nang]]. Thấy Figma thiếu một trạng thái (ví dụ lỗi nhập liệu) thì dựng theo component có sẵn và báo nhóm trưởng.
@@ -267,3 +268,74 @@ Trang chủ (`/`) gồm ba phần liền nhau trên nền `#E8E8E6`: menu dính 
 - **Hai bản:** Khách (nút đến Đăng nhập) và Đã đăng nhập (nút đến bước chọn chuyên khoa).
 
 Cách dựng, API điều khiển Rive, tọa độ và mã mẫu: xem [[Trang chủ động|Trang-chu-dong]].
+
+## 11. Cổng quản trị
+
+Cổng quản trị (A1 đến A7) nằm ở trang Figma [Luồng Admin](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=814-576). Cổng này dùng **bộ màu và phông riêng**, khác bộ Giấy và mực của bệnh nhân và bác sĩ; chỉ logo chữ SERELLE và màu trạng thái lấy từ `SERELLE Tokens`. Giá trị trong file Figma là sự thật; bảng dưới ghi giá trị ngày 22/12/2026.
+
+### 11.1 Biến màu `admin/*`
+
+| Biến Figma | Mã màu | Dùng cho |
+|---|---|---|
+| admin/accent | #1E293B | Nút chính, chip trạng thái đang chọn, trang hiện tại ở phân trang, công tắc bật, loạt dữ liệu 1 của biểu đồ |
+| admin/accent-soft | #F1F5F9 | Nền mục đang chọn ở thanh bên, nền icon thẻ số |
+| admin/on-accent | #FFFFFF | Chữ và icon trên nền accent |
+| admin/bg | #F8F8F6 | Nền vùng nội dung |
+| admin/surface | #FFFFFF | Thanh bên, thanh trên cùng, thẻ, hộp thoại |
+| admin/border | #E2E2DE | Viền thẻ, đường kẻ bảng |
+| admin/border-soft | #ECECE8 | Đường kẻ phụ, nền hàng đầu bảng |
+| admin/border-strong | #D0D0CB | Viền nút phụ, viền ô nhập |
+| admin/text | #111111 | Chữ chính |
+| admin/text-secondary | #575752 | Chữ phụ, nhãn |
+| admin/slate-mid | #334155 | Đầu thanh gradient (loạt Đã khám) |
+| admin/slate-light | #64748B | Cuối thanh gradient, trục biểu đồ |
+| admin/slate-track | #E2E8F0 | Nền thanh tiến độ, nền đồng hồ |
+| admin/chart-2 | #E11D48 | Loạt dữ liệu 2 (Đã hủy, Tái khám) |
+| admin/chart-3 | #FBBF24 | Phần Lịch đặt ở ô Lượt khám theo chuyên khoa |
+| admin/age-1 đến admin/age-5 | #0F172A, #334155, #64748B, #94A3B8, #CBD5E1 | 5 nhóm tuổi, từ Trên 60 đến Dưới 18 |
+| admin/trend-up-text, -bg, -border | #15803D, #DCFCE7, #4ADE80 | Chip tăng (kèm ▲) |
+| admin/trend-down-text, -bg, -border | #B91C1C, #FEE2E2, #F87171 | Chip giảm (kèm ▼) |
+
+Chip trạng thái của bảng (Hoạt động, Đã khóa, Hoàn tất, Đã hủy, Vắng, Đã thanh toán…) dùng `color/status/*` của `SERELLE Tokens` như mục 2.
+
+### 11.2 Kiểu chữ
+
+Phông **Google Sans Flex** cho mọi chữ của cổng quản trị; riêng logo chữ SERELLE dùng `v3/Logo/20` (Plus Jakarta Sans) như các cổng khác. Text style tiền tố `Admin/`:
+
+| Style | Cỡ / dòng | Dùng cho |
+|---|---|---|
+| Admin/PageTitle/22 | SemiBold 22 / 28 | Tiêu đề trang ở thanh trên cùng |
+| Admin/Greeting/18 | Medium 19 / 24 | Lời chào ở A1 |
+| Admin/CardTitle/15 | Medium 15 / 20 | Tiêu đề thẻ |
+| Admin/Hero/40 | Medium 40 / 46 | Số lớn ở ô A1 |
+| Admin/Number/34 | Medium 34 / 38 | Số lớn phụ |
+| Admin/Metric/22 | SemiBold 22 / 26 | Số của thẻ số |
+| Admin/SubMetric/18 | SemiBold 18 / 22 | Số ở ô con |
+| Admin/Nav/13, Admin/Nav/13 SemiBold | 13 / 18 | Mục thanh bên (thường, đang chọn) |
+| Admin/Body/13 | Regular 13 / 19 | Chữ nội dung, câu trong hộp thoại |
+| Admin/Table/12, Admin/Table/12 Medium | 12 / 17 | Ô bảng, tiêu đề cột |
+| Admin/Label/12, Admin/Badge/12 | 12 / 16 | Nhãn, chip |
+
+Không có chữ nhỏ hơn 12 px.
+
+### 11.3 Khung chung và component
+
+- Khung 1440 × 900. Thanh bên rộng 248, thanh trên cùng cao 68 (chỉ tiêu đề trang). Vùng nội dung nền `admin/bg`, lề 22.
+- Component: [Admin/Sidebar](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=810-794) (một biến thể cho mỗi mục đang chọn), [Admin/Topbar](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=810-501). Thẻ số, chip thay đổi, bộ lọc dạng nút, bảng, phân trang, hộp xác nhận và màn trống dựng thành component dùng chung trong `client/src/components/admin/`.
+- Mục đang chọn ở thanh bên: nền `admin/accent-soft`, chữ `Admin/Nav/13 SemiBold`.
+- Số viết kiểu Việt Nam: dấu chấm ngăn nghìn, dấu phẩy thập phân; tiền ghi "150.000 đ".
+
+### 11.4 Khung Figma theo chức năng
+
+Tên khung trên Figma giữ tên cũ, bảng dưới ghi khung nào thuộc chức năng nào.
+
+| Chức năng | Khung |
+|---|---|
+| A0 (đăng nhập) | [P1 · Đăng nhập · Tài khoản bị khóa](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=817-4529) (trang Luồng bệnh nhân) |
+| A1 Tổng quan | [A1 · Tổng quan](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=814-577) |
+| A2 Lịch đặt khám | [A5 · Lịch đặt khám](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=878-2196) |
+| A3 Bệnh nhân | [A2 · Bệnh nhân](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=864-1793), [A2b · Xác nhận khóa tài khoản](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=815-1444) |
+| A4 Chuyên khoa | [A3 · Chuyên khoa](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=816-1292), [A3b · Sửa chuyên khoa](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=816-1812) |
+| A5 Bác sĩ | [A2 · Tài khoản (tab Tài khoản)](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=815-746), [A2a · Tạo tài khoản bác sĩ](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=815-1050), [A2b · Xác nhận khóa tài khoản](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=815-1444), [A2c · Không tìm thấy](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=815-1767), [A3a · Bác sĩ (tab Nhận khám)](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=816-1479) |
+| A6 Thanh toán | [A6 · Thanh toán](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=878-2532) |
+| A7 Nhật ký hoạt động | [A4 · Nhật ký hoạt động](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=817-1593), [A4a · Nhật ký trống](https://www.figma.com/design/fwN2v5uhZpaPByGMBOjHCW/Serelle-UX-UI-prototype?node-id=817-1851) |

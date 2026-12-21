@@ -1,6 +1,6 @@
 # Danh sách API
 
-Trang này do **nhóm trưởng chốt** ngày 02/12/2026. Việc `Giao diện` và việc `Máy chủ` làm đúng theo trang này. Không tự đặt đường dẫn hay tên trường, và hai người không tự thống nhất riêng với nhau. Thấy thiếu hoặc vướng thì báo nhóm trưởng để bổ sung vào trang.
+Trang này do **nhóm trưởng chốt** ngày 02/12/2026, bổ sung cổng quản trị ngày 22/12/2026. Việc `Giao diện` và việc `Máy chủ` làm đúng theo trang này. Không tự đặt đường dẫn hay tên trường, và hai người không tự thống nhất riêng với nhau. Thấy thiếu hoặc vướng thì báo nhóm trưởng để bổ sung vào trang.
 
 Quy tắc chung cho mọi API vẫn theo [[Quy ước API|Quy-uoc-API]]. Nghiệp vụ theo [[Danh sách chức năng|Danh-sach-chuc-nang]]. Mục 5 dưới đây chốt thêm những điểm mà trang đó chưa nói rõ.
 
@@ -23,13 +23,13 @@ Quy tắc chung cho mọi API vẫn theo [[Quy ước API|Quy-uoc-API]]. Nghiệ
 
 | Hạng mục | Đã chốt |
 |---|---|
-| Tiền tố đường dẫn | Mọi API bắt đầu bằng `/api`. API chỉ dành cho bác sĩ bắt đầu bằng `/api/doctor/`. API của bệnh nhân về chính mình bắt đầu bằng `/api/me/` |
+| Tiền tố đường dẫn | Mọi API bắt đầu bằng `/api`. API chỉ dành cho bác sĩ bắt đầu bằng `/api/doctor/`. API của bệnh nhân về chính mình bắt đầu bằng `/api/me/`. API chỉ dành cho quản trị viên bắt đầu bằng `/api/admin/` |
 | Dạng lỗi | `{ "error": { "code": "SLOT_FULL", "message": "Khung giờ đã đủ 15 người.", "fields": { "phone": "Số điện thoại phải có 10 chữ số." } } }`. `fields` chỉ có khi lỗi 400 ở biểu mẫu |
 | Phân trang | `{ "items": [...], "page": 1, "pageSize": 10, "total": 37 }`, tham số `?page=1` |
-| Mã định danh | `id` là số nguyên tự tăng. Mã người bệnh dạng `BN000001`. Số hóa đơn dạng `HD-2026-000131` |
+| Mã định danh | `id` là số nguyên tự tăng. Mã người bệnh dạng `BN000001`. Số hóa đơn dạng `HD-2026-000131`. Mã phiếu (`LK-2026-055450`) và mã giao dịch (`GD-2026-061650`) chỉ để hiển thị, xem 5.41 |
 | Ngày và giờ | Ngày khám, ngày sinh và ngày tái khám gửi dạng `YYYY-MM-DD`, hiểu theo giờ Việt Nam. Các thời điểm (tạo, thanh toán, hủy) gửi dạng ISO 8601 theo UTC |
 | Khung giờ | `timeSlot` là giờ bắt đầu: `"07:00"`, `"09:00"`, `"13:00"`, `"15:00"`. Giao diện tự hiện thành "07:00 – 09:00" |
-| Phân quyền | Bác sĩ chỉ xem dữ liệu của bệnh nhân từng có lịch hẹn với mình. **Ngoại lệ:** lịch sử khám ở D6 và "Lần khám trước" ở D3, D5 lấy lượt khám của **mọi** bác sĩ (xem 5.4) |
+| Phân quyền | Bác sĩ chỉ xem dữ liệu của bệnh nhân từng có lịch hẹn với mình. **Ngoại lệ:** lịch sử khám ở D6 và "Lần khám trước" ở D3, D5 lấy lượt khám của **mọi** bác sĩ (xem 5.4). Quản trị viên chỉ gọi API `/api/auth/` và `/api/admin/`, không đọc nội dung lâm sàng (xem 5.37, 5.47) |
 
 ### Mã lỗi
 
@@ -50,6 +50,8 @@ Quy tắc chung cho mọi API vẫn theo [[Quy ước API|Quy-uoc-API]]. Nghiệ
 | 409 | `NOT_PENDING_PAYMENT` | Thanh toán phiếu không còn ở trạng thái chờ thanh toán |
 | 409 | `TOO_MANY_PENDING` | Bệnh nhân đã có một phiếu chờ thanh toán. Thông báo: "Bạn còn một phiếu chờ thanh toán. Hãy thanh toán hoặc hủy phiếu đó trước." |
 | 409 | `NOT_CANCELLABLE` | Phiếu không thuộc trường hợp được hủy (xem 5.25) |
+| 403 | `ACCOUNT_LOCKED` | Tài khoản đã bị khóa. Thông báo: "Tài khoản đã bị khóa. Liên hệ phòng khám để được hỗ trợ." (xem 5.38) |
+| 409 | `NOT_ACCEPTING` | Bác sĩ hoặc chuyên khoa đang tạm ngưng nhận khám. Thông báo: "Bác sĩ hoặc chuyên khoa này đang tạm ngưng nhận khám." (xem 5.39) |
 | 500 | `INTERNAL_ERROR` | Lỗi máy chủ |
 
 ## 3. Giá trị cố định
@@ -58,7 +60,8 @@ API dùng mã tiếng Anh viết hoa. Giao diện đổi mã sang chữ tiếng 
 
 | Trường | Giá trị | Hiển thị |
 |---|---|---|
-| `role` | `PATIENT`, `DOCTOR` | Bệnh nhân, Bác sĩ |
+| `role` | `PATIENT`, `DOCTOR`, `ADMIN` | Bệnh nhân, Bác sĩ, Quản trị viên |
+| `action` của nhật ký | `LOGIN`, `LOCK_ACCOUNT`, `UNLOCK_ACCOUNT`, `CREATE_DOCTOR`, `UPDATE_CATALOG`, `CREATE_RECORD`, `UPDATE_RECORD`, `COMPLETE_RECORD`, `OPEN_PATIENT_RECORD` | Đăng nhập, Khóa tài khoản, Mở khóa tài khoản, Tạo tài khoản bác sĩ, Sửa danh mục, Tạo hồ sơ khám, Sửa hồ sơ, Hoàn tất hồ sơ, Mở hồ sơ bệnh nhân (nhóm ở 5.45) |
 | `gender` | `MALE`, `FEMALE` | Nam, Nữ |
 | `allergyStatus` | `NONE`, `HAS`, `UNDECLARED` | Không dị ứng, tên chất dị ứng, Chưa khai |
 | `status` của phiếu | `PENDING_PAYMENT`, `PAID`, `CANCELLED` | Chờ thanh toán, Đã thanh toán, Đã hủy |
@@ -83,10 +86,10 @@ Tên bảng là tên model Prisma. Long tạo các bảng này khi khởi tạo 
 
 | Bảng | Cột chính |
 |---|---|
-| `User` | id, email, passwordHash, role, createdAt |
-| `Patient` | id, userId, patientCode, fullName, dateOfBirth, gender, phone, provinceCode, ward, street, allergyStatus, allergyNote |
-| `Specialty` | id, name, shortDescription (một dòng dưới tên khoa ở P5a), price, scope (danh sách gạch đầu dòng), note (lưu ý trước khi khám) |
-| `Doctor` | id, userId, specialtyId, fullName, title ("BS.", "ThS. BS."), avatarUrl, room, floor, experience ("Hơn 12 năm"), scopeText, tags |
+| `User` | id, email, passwordHash, role, isActive (mặc định `true`, `false` là đã khóa), createdAt |
+| `Patient` | id, userId, patientCode, fullName, dateOfBirth, gender, phone, provinceCode, ward, street, allergyStatus, allergyNote, createdAt (lúc khai hồ sơ) |
+| `Specialty` | id, name, isActive (đang nhận khám, mặc định `true`), shortDescription (một dòng dưới tên khoa ở P5a; ở A4 gọi là "Phạm vi khám"), price, scope (danh sách gạch đầu dòng), note (lưu ý trước khi khám) |
+| `Doctor` | id, userId, specialtyId, isAcceptingBookings (mặc định `true`), fullName, title ("BS.", "ThS. BS."), avatarUrl, room, floor, experience ("Hơn 12 năm"), scopeText, tags |
 | `Appointment` | id, patientId, doctorId, date, timeSlot, status, visitStatus, hasInsurance, price (giá chốt lúc đặt), ticketNumber, createdAt, cancelledAt |
 | `Payment` | id, appointmentId, method, status, amount, invoiceNumber, paidAt, refundedAt |
 | `ExamResult` | id, appointmentId, resultText, labResults, followUpDate, createdAt, updatedAt |
@@ -96,6 +99,7 @@ Tên bảng là tên model Prisma. Long tạo các bảng này khi khởi tạo 
 | `Notification` | id, patientId, type, title, body, targetType, targetId, readAt, createdAt |
 | `Article` | id, slug, title, excerpt, content, coverImageUrl, specialtyId, readingMinutes, isFeatured, publishedAt |
 | `EmailLog` | id, kind, appointmentId (có thể rỗng), medicationReminderId (có thể rỗng), refDate, sentAt. Dùng để không gửi trùng email. `refDate` là ngày khám, ngày tái khám hoặc ngày gửi nhắc thuốc. `kind`: `BOOKING_CONFIRMED`, `CANCELLED`, `APPOINTMENT_REMINDER`, `FOLLOW_UP_NOTICE`, `FOLLOW_UP_REMINDER`, `MEDICATION_REMINDER` |
+| `AuditLog` | id, actorUserId, action, targetLabel, createdAt. Chỉ mục trên `createdAt`, `action`, `actorUserId`. Không chứa nội dung lâm sàng (xem 5.45) |
 
 ## 5. Nghiệp vụ chốt thêm
 
@@ -113,7 +117,7 @@ Tên bảng là tên model Prisma. Long tạo các bảng này khi khởi tạo 
 | 5.10 | Địa chỉ 3 cấp | Tỉnh hoặc Thành phố chọn từ danh sách 34 tỉnh, thành mới. Phường hoặc Xã và Số nhà, tên đường thì nhập tay | SE-33, SE-32 |
 | 5.11 | Kiểm tra dữ liệu hồ sơ | Số điện thoại đủ 10 chữ số, bắt đầu bằng 0. Ngày sinh không được ở tương lai | SE-33, SE-32 |
 | 5.12 | Sau khi đăng ký | Tự đăng nhập và vào thẳng trang khai hồ sơ | SE-31, SE-30 |
-| 5.13 | Quên mật khẩu | Chỉ áp dụng cho tài khoản bệnh nhân. Email chưa đăng ký hoặc email của bác sĩ đều báo "Email này chưa được đăng ký." | SE-31, SE-30 |
+| 5.13 | Quên mật khẩu | Chỉ áp dụng cho tài khoản bệnh nhân. Email chưa đăng ký, email của bác sĩ hoặc của quản trị viên đều báo "Email này chưa được đăng ký." | SE-31, SE-30 |
 | 5.14 | Hoàn tiền khi hủy phiếu đã thanh toán | Hoàn đủ 100% số tiền đã trả | SE-55, SE-54 |
 | 5.15 | Thông báo trong ứng dụng | Đúng 4 loại theo Figma: thanh toán thành công, đã có kết quả khám, lịch tái khám, nhắc uống thuốc. Hủy phiếu chỉ gửi email, không tạo thông báo. Trang Thông báo hiện 20 thông báo mới nhất | SE-76, SE-43, SE-69, SE-61 |
 | 5.16 | Nội dung chuyển khoản | `SERELLE BN000001 04122026` (mã người bệnh và ngày khám). Không cần duy nhất vì thanh toán là mô phỏng | SE-43 |
@@ -137,15 +141,28 @@ Tên bảng là tên model Prisma. Long tạo các bảng này khi khởi tạo 
 | 5.34 | "Bệnh nhân của bác sĩ" | Bệnh nhân có ít nhất một phiếu **đã thanh toán** với bác sĩ đó, kể cả phiếu sau này bị hủy. Dùng cho D6a, D6, D5b và quyền xem ở mục 2 | SE-81, SE-71 |
 | 5.35 | Lọc "Hẹn tái khám" | Lượt khám có `followUpDate` từ hôm nay trở đi (D6a, D5c) | SE-81, SE-85 |
 | 5.36 | Sửa kết quả khám | Lưu lần đầu tạo thông báo `RESULT_READY`. Sửa lần sau không tạo thêm. Ngày tái khám xử lý theo 5.28 | SE-69, SE-76 |
+| 5.37 | Vai trò quản trị viên | Vai trò `ADMIN`. Đăng nhập ở `POST /api/auth/login` như mọi vai trò; giao diện chuyển tới `/admin`. Mọi API `/api/admin/` dùng `requireAuth` và `requireRole('ADMIN')`. Quản trị viên gọi API của bệnh nhân (`/api/me/`, đặt khám) hoặc của bác sĩ (`/api/doctor/`) nhận `FORBIDDEN`. `user.fullName` của quản trị viên là "Quản trị viên", `hasProfile` luôn `true` | SE-96, SE-97 |
+| 5.38 | Khóa tài khoản | `User.isActive = false`. Tài khoản bị khóa: `POST /api/auth/login` trả `ACCOUNT_LOCKED` (kiểm mật khẩu trước, sai mật khẩu vẫn trả `INVALID_CREDENTIALS`); `requireAuth` kiểm `isActive` ở mỗi lần gọi, bị khóa thì trả `ACCOUNT_LOCKED` và xóa cookie. Không khóa được tài khoản quản trị (`VALIDATION_ERROR`). Khóa tài khoản bác sĩ thì đặt luôn `isAcceptingBookings = false`; mở khóa không tự bật lại. Khóa không xóa phiếu, hồ sơ hay kết quả khám đã có | SE-96, SE-103, SE-107 |
+| 5.39 | Tạm ngưng nhận khám | `Specialty.isActive = false`: khoa không có trong `GET /api/specialties`. `Doctor.isAcceptingBookings = false` hoặc tài khoản bác sĩ bị khóa: bác sĩ không có trong `GET /api/specialties/:id/doctors`. Gọi `GET /api/doctors/:doctorId/slots` hoặc `POST /api/appointments` với bác sĩ hoặc khoa tạm ngưng trả `NOT_ACCEPTING`. Phiếu đã có không đổi: vẫn thanh toán, khám, hủy như thường. Bài viết P18 của khoa tạm ngưng vẫn hiện | SE-96, SE-105, SE-107 |
+| 5.40 | Đổi giá khám | Quản trị viên sửa `Specialty.price` ở A4. Giá mới chỉ dùng cho phiếu tạo sau khi lưu; phiếu đã có giữ `Appointment.price` và `Payment.amount`. Ở A6, giao dịch có `amount` khác giá hiện tại của khoa trả `isOldPrice: true` (giao diện hiện "Áp dụng giá cũ") | SE-105, SE-109 |
+| 5.41 | Mã phiếu và mã giao dịch | Không thêm cột. Máy chủ tạo khi trả dữ liệu. **Mã phiếu:** `LK-<năm tạo phiếu>-<id phiếu, đủ 6 chữ số>`, ví dụ phiếu `id = 55450` tạo năm 2026 là `LK-2026-055450`. **Mã giao dịch:** `GD-<năm thanh toán>-<id Payment, đủ 6 chữ số>`. Ô tìm nhận đủ mã hoặc chỉ phần số. Nhật ký ghi lượt khám bằng mã phiếu. Số hóa đơn `HD-…` của P17 giữ nguyên | SE-101, SE-109, SE-96 |
+| 5.42 | Kỳ thống kê | Ngày tính theo giờ Việt Nam. `WEEK`: Thứ 2 đến Chủ nhật của tuần chứa hôm nay. `NEXT_WEEK`: tuần kế tiếp. `MONTH`: ngày 1 đến ngày cuối của tháng này. `LAST_7_DAYS`: hôm nay và 6 ngày trước. `LAST_30_DAYS`: hôm nay và 29 ngày trước. Năm: 01/01 đến 31/12. `CUSTOM`: `from` đến `to` (`YYYY-MM-DD`, tính cả hai đầu, tối đa 366 ngày). **Kỳ trước:** kỳ liền trước có cùng độ dài; riêng ô Lượt khám theo năm so với cùng kỳ năm trước (01/01 đến cùng ngày). **Thay đổi** = (kỳ này − kỳ trước) / kỳ trước × 100, làm tròn 1 chữ số thập phân; kỳ trước bằng 0 thì trả `null` và giao diện không hiện chip. Tỷ lệ (%) làm tròn 1 chữ số thập phân. Kỳ của A2 tính theo ngày khám; kỳ của A6 tính theo thời điểm thanh toán | SE-99, SE-101, SE-109, SE-111 |
+| 5.43 | Định nghĩa số liệu | **Phiếu đã đặt:** phiếu đã từng thanh toán, tức có bản ghi `Payment` (`PAID` hoặc `REFUNDED`). **Lượt khám trong kỳ:** phiếu đã đặt có ngày khám trong kỳ, gồm cả phiếu hủy sau khi thanh toán. **Đã khám:** `visitStatus = COMPLETED`. **Vắng:** `NO_SHOW`. **Đã hủy:** phiếu đã đặt rồi hủy (`status = CANCELLED`). **Chờ khám (A2):** `status = PAID` và `visitStatus` là `WAITING`, `ARRIVED` hoặc `IN_PROGRESS`. **Tái khám:** lượt khám của người bệnh đã có ít nhất một lượt Đã khám ở cùng chuyên khoa, với ngày khám trước ngày của lượt này. **Mới:** các lượt còn lại. **Hồ sơ đã khai:** bản ghi `Patient`. **Chưa khai hồ sơ:** tài khoản `PATIENT` chưa có bản ghi `Patient`. **Hồ sơ mới trong kỳ:** `Patient.createdAt` trong kỳ. **Nhóm tuổi** (tuổi tròn tính đến hôm nay): Dưới 18, 18–30 (18 đến 29), 30–45 (30 đến 44), 45–60 (45 đến 59), Trên 60 (từ 60); thay đổi của từng nhóm so với số hồ sơ của nhóm đó tính đến cuối tháng trước. **Tổng bệnh nhân (A3):** tài khoản `PATIENT`; thay đổi so với số tài khoản 30 ngày trước | SE-99, SE-101, SE-103 |
+| 5.44 | Sức chứa | **Bác sĩ đang nhận khám:** `isAcceptingBookings = true` và tài khoản hoạt động. **Sức chứa của kỳ** = số bác sĩ đang nhận khám (tại lúc xem) × 4 khung × số ngày Thứ 2 đến Thứ 6 trong kỳ × 15. Mỗi bác sĩ có 300 chỗ một tuần. **Đã đặt** = số lượt khám trong kỳ (5.43). **Tỷ lệ lấp đầy** = Đã đặt / Sức chứa. Sức chứa kỳ trước tính bằng số bác sĩ đang nhận khám tại lúc xem, vì hệ thống không lưu lịch sử bật, tắt nhận khám | SE-99, SE-107 |
+| 5.45 | Nhật ký hoạt động | Hàm `writeAudit(actorUserId, action, targetLabel)` trong `server/src/lib/audit.ts`. Chín hành động, chia ba nhóm: **Tài khoản** gồm `LOGIN` "Đăng nhập" (đăng nhập thành công, mọi vai trò), `LOCK_ACCOUNT` "Khóa tài khoản", `UNLOCK_ACCOUNT` "Mở khóa tài khoản", `CREATE_DOCTOR` "Tạo tài khoản bác sĩ"; **Danh mục** gồm `UPDATE_CATALOG` "Sửa danh mục" (lưu chuyên khoa ở A4, bật hoặc tắt nhận khám của khoa ở A4 hoặc của bác sĩ ở A5; việc tự tắt nhận khám khi khóa bác sĩ không ghi thêm dòng); **Hồ sơ** gồm `CREATE_RECORD` "Tạo hồ sơ khám" (D5 lưu kết quả lần đầu), `UPDATE_RECORD` "Sửa hồ sơ" (D5 lưu từ lần thứ hai), `COMPLETE_RECORD` "Hoàn tất hồ sơ" (lượt khám chuyển sang `COMPLETED` ở D4 hoặc D5), `OPEN_PATIENT_RECORD` "Mở hồ sơ bệnh nhân" (bác sĩ mở D6; mỗi bác sĩ, mỗi bệnh nhân ghi tối đa một dòng trong 10 phút). **Đối tượng (`targetLabel`):** "Tài khoản <email>", "Chuyên khoa <tên>", "Bác sĩ <tên>", "Lượt khám <mã phiếu> · <mã BN>", "Hồ sơ bệnh nhân <mã BN>". Không ghi chẩn đoán, kết quả, đơn thuốc hay dị ứng. Lỗi khi ghi nhật ký không làm hỏng thao tác chính | SE-96, SE-111 |
+| 5.46 | Phân trang cổng quản trị | Dạng phân trang như mục 2. A2, A3, A6 và tab Tài khoản của A5: 8 dòng mỗi trang. A7: 10 dòng mỗi trang. Tab Nhận khám của A5 và A4: không phân trang | SE-101, SE-103, SE-107, SE-109, SE-111 |
+| 5.47 | Quản trị viên và nội dung lâm sàng | API `/api/admin/` không trả kết quả khám, chẩn đoán, đơn thuốc, ảnh, dị ứng hay tên người bệnh trong danh sách phiếu và giao dịch (chỉ mã người bệnh). Riêng A3 trả họ tên, email, ngày sinh, số điện thoại để quản lý tài khoản | Mọi việc Sprint 3 |
+| 5.48 | Tạo tài khoản bác sĩ | `fullName` 2 đến 100 ký tự. `title` là `BS.`, `ThS. BS.` hoặc `TS. BS.`. `email` đúng dạng, chưa dùng (trùng thì `EMAIL_TAKEN`). `tempPassword` từ 6 ký tự (như P1). `specialtyId` phải tồn tại. `room`, `floor` bắt buộc. Tài khoản mới hoạt động và đang nhận khám; `avatarUrl`, `experience`, `tags` để trống (giao diện hiện chữ viết tắt tên). Bác sĩ đăng nhập bằng mật khẩu tạm thời; hệ thống không bắt đổi mật khẩu | SE-107, SE-108 |
+| 5.49 | Dữ liệu demo quy mô lớn | Lệnh `npm run seed:demo`, chạy sau `npm run seed`, không xóa dữ liệu mẫu nhỏ. Khoảng 18.500 tài khoản bệnh nhân (khoảng 42 chưa khai hồ sơ, khoảng 7 bị khóa), khoảng 1.350 phiếu đã thanh toán mỗi tuần từ 01/01/2025 đến 30 ngày tới, khoảng 9% vắng hoặc hủy, khoảng 1/3 lượt là tái khám, nhật ký tương ứng. Phân bố tuổi: Trên 60 khoảng 18%, 45–60 khoảng 24%, 30–45 khoảng 27%, 18–30 khoảng 22%, Dưới 18 khoảng 9%. Không khung nào quá 15 phiếu mỗi bác sĩ, không có phiếu Thứ 7, Chủ nhật. Hạt giống ngẫu nhiên cố định; chạy lại không nhân đôi. Dữ liệu sinh thêm không có kết quả khám, đơn thuốc hay ảnh | SE-98, SE-86 |
 
 ### Phân công phần dùng chung
 
 | Điểm | Đã chốt |
 |---|---|
 | API tạo phiếu | SE-37 (Thịnh) làm `POST /api/appointments`. Phần kiểm tra ngày, khung giờ, trùng phiếu và đếm chỗ nằm trong một giao dịch. SE-39 (Thanh Minh) làm sau SE-37 và thêm phần BHYT vào chính API đó: trường `hasInsurance` bắt buộc, được lưu và trả về |
-| Nội dung dữ liệu mẫu | Long dựng khung. Thịnh viết 6 chuyên khoa và 12 bác sĩ (SE-37, SE-41). Long viết từ 10 bài viết trở lên (SE-65). Thanh Minh tạo 10 bệnh nhân mẫu có sẵn lịch sử khám, kết quả, đơn thuốc và ảnh, xong trong Sprint 1 để D3 và D6a có dữ liệu (SE-81). **Hạn nộp nội dung dữ liệu mẫu: 06/12/2026, dạng file JSON trong `server/prisma/seed/data/`.** |
+| Nội dung dữ liệu mẫu | Long dựng khung. Thịnh viết 6 chuyên khoa và 12 bác sĩ (SE-37, SE-41); SE-86 nâng lên 30 bác sĩ, 5 người mỗi khoa. Dữ liệu demo quy mô lớn cho cổng quản trị ở SE-98 (xem 5.49). Long viết từ 10 bài viết trở lên (SE-65). Thanh Minh tạo 10 bệnh nhân mẫu có sẵn lịch sử khám, kết quả, đơn thuốc và ảnh, xong trong Sprint 1 để D3 và D6a có dữ liệu (SE-81). **Hạn nộp nội dung dữ liệu mẫu: 06/12/2026, dạng file JSON trong `server/prisma/seed/data/`.** |
 | Hàm dùng chung | Nền tảng viết khung chạy được cho `toAppointmentDto`, `createNotification`, `sendEmail` (cùng `toSummary`, `isDoctorsPatient` và `PROVINCES`). Thịnh hoàn thiện `toAppointmentDto` (SE-45) và `sendEmail` (SE-57). Thanh Minh hoàn thiện `createNotification` (SE-76). Các việc khác gọi lại các hàm này, không viết riêng và không đổi chữ ký hàm |
-| Tài khoản demo | Bệnh nhân: `benhnhan@serelle.test`. Bác sĩ: `bs.<mã khoa><số>@serelle.test`, ví dụ `bs.tieuhoa1@serelle.test`, `bs.tieuhoa2@serelle.test`. Mật khẩu chung: `serelle123` |
+| Tài khoản demo | Bệnh nhân: `benhnhan@serelle.test`. Bác sĩ: `bs.<mã khoa><số>@serelle.test`, số từ 1 đến 5, ví dụ `bs.tieuhoa1@serelle.test`. Quản trị viên: `admin@serelle.test`. Mật khẩu chung: `serelle123` |
 
 ## 6. API theo chức năng
 
@@ -351,3 +368,67 @@ Mọi API của D5 chỉ dùng với phiếu đã thanh toán của chính bác 
 |---|---|---|---|
 | `GET /api/doctor/lab-results?filter=&page=` | `filter`: `ALL`, `HAS_IMAGES`, `FOLLOW_UP` | 200 `{ counts: { all, hasImages, followUp }, items: [{ appointmentId, date, patient {id, fullName, patientCode}, labResults, images: [{ id, name, url, size }], followUpDate }], page, pageSize, total }` | |
 
+
+### Sprint 3 · Cổng quản trị
+
+Mọi API dưới đây cần vai trò `ADMIN` (5.37); bệnh nhân hoặc bác sĩ gọi nhận `FORBIDDEN`. Tham số kỳ theo 5.42, định nghĩa số liệu theo 5.43, 5.44. Trường `...Change` là phần trăm thay đổi so với kỳ trước, có thể `null`.
+
+**A0 · Nền tảng** · Máy chủ SE-96 (Long) · Giao diện SE-97 (Long) · Dữ liệu demo SE-98 (Long)
+
+Không có API riêng. Sửa `POST /api/auth/login`, `requireAuth` (5.38), `GET /api/specialties`, `GET /api/specialties/:id/doctors`, `GET /api/doctors/:doctorId/slots`, `POST /api/appointments` (5.39) và gắn `writeAudit()` vào P1, D4, D5, D6 (5.45).
+
+**A1 · Tổng quan** · Máy chủ SE-99 (Long) · Giao diện SE-100 (Long)
+
+| API | Gửi lên | Trả về | Lỗi riêng |
+|---|---|---|---|
+| `GET /api/admin/stats/capacity?period=` | `period`: `WEEK` (mặc định), `MONTH` | 200 `{ from, to, booked, capacity, rate, bookedChange, capacityChange, acceptingDoctors }` | `VALIDATION_ERROR` |
+| `GET /api/admin/stats/patients?period=` | `period`: `LAST_7_DAYS` (mặc định), `LAST_30_DAYS` | 200 `{ totalProfiles, newProfiles }` | `VALIDATION_ERROR` |
+| `GET /api/admin/stats/return-rate?period=` | `period`: `LAST_7_DAYS` (mặc định), `LAST_30_DAYS` | 200 `{ returnVisits, totalVisits, rate, updatedAt }` | `VALIDATION_ERROR` |
+| `GET /api/admin/stats/visits-by-month?year=` | `year`: mặc định năm nay | 200 `{ year, months: [{ month, completed, cancelled }], totalCompleted, totalCancelled, completedChange, cancelledChange }`. Đủ 12 tháng; tháng chưa tới trả 0 | `VALIDATION_ERROR` |
+| `GET /api/admin/stats/visits-by-specialty?period=` | `period`: `LAST_7_DAYS` (mặc định), `LAST_30_DAYS` | 200 `[{ specialtyId, name, booked, completed }]`, đủ 6 khoa | `VALIDATION_ERROR` |
+| `GET /api/admin/stats/upcoming?period=` | `period`: `WEEK` (mặc định, từ hôm nay đến Chủ nhật), `NEXT_WEEK` | 200 `[{ doctor {id, fullName, title}, specialty {id, name}, date, count }]`, tối đa 3 dòng, theo ngày tăng dần rồi số phiếu giảm dần. `count` là số phiếu `PAID` chưa hủy | `VALIDATION_ERROR` |
+| `GET /api/admin/stats/patients-by-week?weeks=` | `weeks`: `6` (mặc định) hoặc `12`, tính cả tuần này | 200 `[{ weekStart, newVisits, returnVisits }]` | `VALIDATION_ERROR` |
+| `GET /api/admin/stats/age-groups` | | 200 `[{ group, count, percent, change }]`, `group` là `OVER_60`, `45_60`, `30_45`, `18_30`, `UNDER_18` | |
+
+**A2 · Lịch đặt khám** · Máy chủ SE-101 (Long) · Giao diện SE-102 (Long)
+
+| API | Gửi lên | Trả về | Lỗi riêng |
+|---|---|---|---|
+| `GET /api/admin/appointments?status=&period=&from=&to=&specialtyId=&doctorId=&q=&sort=&order=&page=` | `status`: `ALL` (mặc định), `WAITING`, `COMPLETED`, `CANCELLED`, `NO_SHOW`. `period`: `WEEK` (mặc định), `MONTH`, `CUSTOM`. `q`: mã phiếu hoặc mã người bệnh. `sort`: `code` (mặc định), `date`, `specialty`, `doctor`, `patientCode`, `price`, `status`. `order`: `desc` (mặc định), `asc` | 200 `{ summary { from, to, total, totalChange, waiting, completed, noShowOrCancelled }, items: [{ id, code, date, timeSlot, specialty {id, name}, doctor {id, fullName, title}, patientCode, price, status }], page, pageSize, total }`. `status` của dòng: `WAITING`, `ARRIVED`, `IN_PROGRESS`, `COMPLETED`, `NO_SHOW`, `CANCELLED`. `summary` tính theo kỳ, chuyên khoa, bác sĩ đang lọc, không theo `status` và `q` | `VALIDATION_ERROR` |
+
+**A3 · Bệnh nhân** · Máy chủ SE-103 (Long) · Giao diện SE-104 (Long)
+
+| API | Gửi lên | Trả về | Lỗi riêng |
+|---|---|---|---|
+| `GET /api/admin/patients?status=&profile=&q=&page=` | `status`: `ALL`, `ACTIVE`, `LOCKED`. `profile`: `ALL`, `DECLARED`, `UNDECLARED`. `q`: tên, email hoặc mã người bệnh | 200 `{ summary { total, totalChange, active, locked, undeclared }, items: [{ userId, email, fullName, patientCode, dateOfBirth, phone, registeredAt, isActive }], page, pageSize, total }`. Tài khoản chưa khai hồ sơ có `fullName`, `patientCode`, `dateOfBirth`, `phone` là `null`. Mới đăng ký ở trên | `VALIDATION_ERROR` |
+| `PATCH /api/admin/users/:userId/lock` | `{ locked: true \| false }` | 200 `{ userId, isActive, isAcceptingBookings }` (`isAcceptingBookings` chỉ có với bác sĩ). Dùng chung cho A3 và A5 | `VALIDATION_ERROR`, `NOT_FOUND` |
+
+**A4 · Chuyên khoa** · Máy chủ SE-105 (Long) · Giao diện SE-106 (Long)
+
+| API | Gửi lên | Trả về | Lỗi riêng |
+|---|---|---|---|
+| `GET /api/admin/specialties?accepting=` | `accepting`: `ALL` (mặc định), `ACTIVE`, `PAUSED` | 200 `{ summary { activeSpecialties, totalSpecialties, acceptingDoctors, totalDoctors, minPrice, maxPrice }, items: [{ id, name, shortDescription, note, price, doctorCount, isActive }] }` | `VALIDATION_ERROR` |
+| `PATCH /api/admin/specialties/:id` | Một phần của `{ name, shortDescription, note, price, isActive }`. `name` không rỗng, không trùng khoa khác; `price` là số nguyên từ 1.000 đến 10.000.000 | 200 một `item` như trên | `VALIDATION_ERROR`, `NOT_FOUND` |
+
+**A5 · Bác sĩ** · Máy chủ SE-107 (Long) · Giao diện SE-108 (Long)
+
+| API | Gửi lên | Trả về | Lỗi riêng |
+|---|---|---|---|
+| `GET /api/admin/doctors?status=&accepting=&specialtyId=&q=&page=` | `status`: `ALL`, `ACTIVE`, `LOCKED`. `accepting`: `ALL`, `ACCEPTING`, `PAUSED`. `q`: họ tên, email hoặc phòng. Có `page` thì 8 dòng mỗi trang (tab Tài khoản); không có `page` thì trả tất cả (tab Nhận khám) | 200 `{ summary { total, specialtyCount, active, locked, accepting, paused, pausedLocked, weeklyCapacity }, items: [{ doctorId, userId, fullName, title, email, avatarUrl, specialty {id, name}, room, floor, experience, createdAt, isActive, isAcceptingBookings }], page, pageSize, total }` | `VALIDATION_ERROR` |
+| `POST /api/admin/doctors` | `{ fullName, title, email, tempPassword, specialtyId, room, floor }` (5.48) | 201 một `item` như trên | `VALIDATION_ERROR`, `EMAIL_TAKEN` |
+| `PATCH /api/admin/doctors/:id/accepting` | `{ isAcceptingBookings }`. Bác sĩ đang bị khóa không bật được | 200 một `item` như trên | `VALIDATION_ERROR`, `NOT_FOUND` |
+
+Khóa và mở khóa bác sĩ dùng `PATCH /api/admin/users/:userId/lock` của A3.
+
+**A6 · Thanh toán** · Máy chủ SE-109 (Long) · Giao diện SE-110 (Long)
+
+| API | Gửi lên | Trả về | Lỗi riêng |
+|---|---|---|---|
+| `GET /api/admin/payments?status=&period=&from=&to=&specialtyId=&q=&sort=&order=&page=` | `status`: `ALL` (mặc định), `PAID`, `REFUNDED`. `period`: `WEEK` (mặc định), `MONTH`, `CUSTOM`, tính theo `paidAt`. `q`: mã giao dịch hoặc mã phiếu. `sort`: `code` (mặc định), `paidAt`, `appointmentCode`, `specialty`, `patientCode`, `amount`, `status`. `order`: `desc` (mặc định), `asc` | 200 `{ summary { netRevenue, netRevenueChange, paidCount, paidRate, refundedCount, refundedRate, refundedAmount }, items: [{ id, code, paidAt, appointmentCode, specialty {id, name}, patientCode, amount, status, isOldPrice }], page, pageSize, total }`. `netRevenue` = tổng `amount` trong kỳ trừ tổng `amount` đã hoàn. `summary` tính theo kỳ và chuyên khoa đang lọc | `VALIDATION_ERROR` |
+
+**A7 · Nhật ký hoạt động** · Máy chủ SE-111 (Long) · Giao diện SE-112 (Long)
+
+| API | Gửi lên | Trả về | Lỗi riêng |
+|---|---|---|---|
+| `GET /api/admin/audit-logs?group=&period=&from=&to=&actorUserId=&page=` | `group`: `ALL` (mặc định), `ACCOUNT`, `RECORD`, `CATALOG`. `period`: `TODAY`, `LAST_7_DAYS` (mặc định), `CUSTOM` | 200 `{ items: [{ id, createdAt, actor { userId, name, role, subtitle }, action, targetLabel }], page, pageSize, total }`, mới nhất ở trên. `subtitle`: "Quản trị hệ thống", "Bác sĩ · <khoa>" hoặc "Bệnh nhân · <mã BN>" | `VALIDATION_ERROR` |
+| `GET /api/admin/audit-logs/actors` | | 200 `[{ userId, name, role }]`: quản trị viên và mọi bác sĩ | |

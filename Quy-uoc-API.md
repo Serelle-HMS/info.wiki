@@ -42,4 +42,5 @@ Mọi lỗi trả về cùng một dạng, gồm một mã lỗi ngắn và mộ
 - Mọi API đều yêu cầu đã đăng nhập, trừ các API công khai ghi rõ trong [[Danh sách API|Danh-sach-API]] (đăng ký, đăng nhập, đặt lại mật khẩu, tỉnh/thành, chuyên khoa, bác sĩ, bài viết).
 - Bệnh nhân chỉ xem và sửa dữ liệu của chính mình.
 - Bác sĩ chỉ xem dữ liệu liên quan đến lịch hẹn của mình.
+- Quản trị viên chỉ gọi API `/api/auth/` và `/api/admin/`; không đọc nội dung lâm sàng (kết quả, chẩn đoán, đơn thuốc, ảnh, dị ứng). Tài khoản bị khóa nhận 403 `ACCOUNT_LOCKED` ở mọi API cần đăng nhập. Chi tiết ở [[Danh sách API|Danh-sach-API]] mục 5.37, 5.38, 5.47.
 - Ngoại lệ ở chức năng D6 và mục "Lần khám trước" ở D3, D5 (kèm ảnh kết quả của các lượt đó): bác sĩ xem được lịch sử khám của bệnh nhân của mình (theo [[Danh sách API|Danh-sach-API]] mục 5.34), kể cả các lượt khám với bác sĩ khác. Ngoại lệ chỉ áp dụng cho việc xem lịch sử. Nhập kết quả khám (D5) và cập nhật trạng thái lượt khám (D4) vẫn chỉ dành cho bác sĩ của lịch hẹn đó.

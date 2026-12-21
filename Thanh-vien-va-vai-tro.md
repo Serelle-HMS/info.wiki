@@ -27,3 +27,5 @@ Mỗi chức năng có hai việc nhỏ là giao diện và máy chủ (P0 chỉ
 | Võ Hữu Bảo Long | Cả hai (5 giao diện, 4 máy chủ) | 4 việc nhỏ | 5 việc nhỏ | 9 |
 
 Tổng cộng 51 việc nhỏ (25 ở Sprint 1, 26 ở Sprint 2).
+
+**Sprint 3 (22/12 đến 25/12/2026).** Toàn bộ 17 việc nhỏ của cổng quản trị (giao diện, máy chủ và dữ liệu demo quy mô lớn, `SE-96` đến `SE-112`) giao cho Võ Hữu Bảo Long. Việc `SE-86` (nâng dữ liệu mẫu lên 30 bác sĩ) chưa có người nhận. Chi tiết ở [[Bản đồ công việc|Ban-do-cong-viec]].

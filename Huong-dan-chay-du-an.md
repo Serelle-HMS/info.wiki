@@ -77,7 +77,8 @@ npm run db:setup
 
 Lệnh này chạy tuần tự `prisma migrate dev` và `npm run seed`:
 - `prisma migrate dev`: áp toàn bộ migration tạo 13 bảng theo `server/prisma/schema.prisma` và sinh Prisma Client.
-- `npm run seed`: đọc các file JSON trong `server/prisma/seed/data/` để nạp 6 chuyên khoa, 12 bác sĩ và tài khoản bệnh nhân mẫu. Có thể chạy lại nhiều lần không bị trùng dữ liệu.
+- `npm run seed`: đọc các file JSON trong `server/prisma/seed/data/` để nạp 6 chuyên khoa, các bác sĩ (30 người sau khi xong `SE-86`), tài khoản bệnh nhân mẫu và tài khoản quản trị `admin@serelle.test`. Có thể chạy lại nhiều lần không bị trùng dữ liệu.
+- `npm run seed:demo` (sau khi xong `SE-98`): nạp thêm dữ liệu demo quy mô lớn cho cổng quản trị (xem [[Danh sách API|Danh-sach-API]] mục 5.49). Chạy sau `npm run seed`.
 
 ## 6. Chạy Mailpit, kiểm tra email thử và khởi động ứng dụng
 

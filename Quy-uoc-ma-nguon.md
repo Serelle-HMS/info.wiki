@@ -113,6 +113,8 @@ Mọi màn hình dùng thống nhất cùng một `queryKey` cho mỗi tài nguy
 | Kết quả lượt khám (`GET /api/doctor/appointments/:id/exam-result`) | `['doctor', 'exam-result', appointmentId]` | `PUT .../exam-result`, `POST/DELETE .../images` |
 | Danh sách & hồ sơ BN (`GET /api/doctor/patients`, `/:patientId`) | `['doctor', 'patients', { q, filter, page }]`, `['doctor', 'patients', patientId]` | `PUT .../exam-result`, `POST/DELETE .../images` (invalidate prefix `['doctor', 'patients']`) |
 | Đơn thuốc & Cận lâm sàng (`D5b`, `D5c`) | `['doctor', 'prescriptions', { q, filter, page }]`, `['doctor', 'lab-results', { filter, page }]` | `PUT .../exam-result`, `POST/DELETE .../images` |
+| Thống kê Tổng quan (`GET /api/admin/stats/*`) | `['admin', 'stats', <tên ô>, <kỳ>]` | `PATCH /api/admin/specialties/:id`, `PATCH /api/admin/doctors/:id/accepting`, `PATCH /api/admin/users/:userId/lock` (invalidate prefix `['admin', 'stats']`) |
+| Danh sách quản trị (`GET /api/admin/appointments`, `/patients`, `/specialties`, `/doctors`, `/payments`, `/audit-logs`) | `['admin', '<tài nguyên>', filters]` | Mutation của chính tài nguyên đó; khóa hoặc mở khóa làm mới cả `['admin', 'patients']` và `['admin', 'doctors']` |
 
 ### 6.3 Cách dùng dữ liệu giả tạm (`VITE_USE_MOCKS`)
 
